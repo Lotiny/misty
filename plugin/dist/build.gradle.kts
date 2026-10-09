@@ -7,7 +7,7 @@ version = rootProperties("version")
 fairy {
     name.set(rootProperties("name"))
     mainPackage.set(rootProperties("group"))
-    fairyPackage.set(rootProperties("group") + ".fairy")
+    fairyPackage.set("io.fairyproject")
 
     // Plugin Dependencies
     bukkitProperties().depends.add("fairy-lib-plugin")

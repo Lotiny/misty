@@ -54,7 +54,8 @@ subprojects {
 
     // Configure dependencies
     dependencies {
-        api("io.fairyproject:bukkit-bundles")
+        api("io.fairyproject:bukkit-bootstrap")
+        compileOnlyApi("io.fairyproject:bukkit-platform")
         compileOnlyApi("io.fairyproject:bukkit-command")
         compileOnlyApi("io.fairyproject:bukkit-gui")
         compileOnlyApi("io.fairyproject:bukkit-xseries")
@@ -97,15 +98,19 @@ subprojects {
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
 
         // Relocate fairy to avoid plugin conflict
-        relocate("io.fairyproject", "${properties("group")}.fairy")
+        // Only bootstrap is shaded, the rest of fairy comes from fairy-lib-plugin
+        relocate("io.fairyproject.bootstrap", "${properties("group")}.fairy.bootstrap")
         relocate("io.fairyproject.bukkit.menu", "${properties("group")}.fairy.menu")
+        relocate("io.fairyproject.bukkit.storage", "${properties("group")}.fairy.storage")
 
-        relocate("net.kyori", "${properties("group")}.libs.kyori")
-        relocate("com.cryptomorin.xseries", "${properties("group")}.libs.xseries")
-        relocate("org.yaml.snakeyaml", "${properties("group")}.libs.snakeyaml")
-        relocate("com.google.gson", "${properties("group")}.libs.gson")
-        relocate("com.github.retrooper.packetevents", "${properties("group")}.libs.packetevents")
-        relocate("io.github.retrooper.packetevents", "${properties("group")}.libs.packetevents")
+        // Must match fairy-lib-plugin's relocations
+        relocate("net.kyori", "io.fairyproject.libs.kyori")
+        relocate("com.cryptomorin.xseries", "io.fairyproject.libs.xseries")
+        relocate("org.yaml.snakeyaml", "io.fairyproject.libs.snakeyaml")
+        relocate("com.google.gson", "io.fairyproject.libs.gson")
+        relocate("com.github.retrooper.packetevents", "io.fairyproject.libs.packetevents")
+        relocate("io.github.retrooper.packetevents", "io.fairyproject.libs.packetevents")
+
         relocate("net.wesjd.anvilgui", "${properties("group")}.libs.anvilgui")
         relocate("de.exlll.configlib", "${properties("group")}.libs.configlib")
 
