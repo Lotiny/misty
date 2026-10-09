@@ -18,6 +18,7 @@ public class Misty extends Plugin {
             loadLibrary("org.mongodb:mongodb-driver-sync:5.11.0");
             loadLibrary("org.mongodb:mongodb-driver-core:5.11.0");
             loadLibrary("org.mongodb:bson:5.11.0");
+            loadLibrary("org.slf4j:slf4j-api:2.0.17");
             loadLibrary("com.zaxxer:HikariCP:7.1.0");
             loadLibrary("de.maxhenkel.voicechat:voicechat-api:2.5.36", "https://maven.maxhenkel.de/repository/public");
         } catch (Exception e) {
@@ -31,11 +32,11 @@ public class Misty extends Plugin {
         SpigotUtil.init();
     }
 
-    private void loadLibrary(String gradle) {
+    public static void loadLibrary(String gradle) {
         loadLibrary(gradle, null);
     }
 
-    private void loadLibrary(String gradle, @Nullable String repository) {
+    public static void loadLibrary(String gradle, @Nullable String repository) {
         Library.Builder builder = Library.builder().gradle(gradle);
         if (repository != null) {
             builder.repository(repository);

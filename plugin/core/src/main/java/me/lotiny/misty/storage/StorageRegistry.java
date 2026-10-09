@@ -20,6 +20,7 @@ import io.fairyproject.container.PreDestroy;
 import io.fairyproject.log.Log;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import me.lotiny.misty.Misty;
 import me.lotiny.misty.api.profile.Profile;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.ConfigManager;
@@ -158,7 +159,7 @@ public class StorageRegistry {
         StorageConfig.SQL sql = Config.getStorageConfig().getSql();
         HikariConfig config = new HikariConfig();
 
-        config.setDriverClassName(driver);
+        config.setDriverClassName(ensureDriver(driver));
         config.setJdbcUrl(url);
         config.setUsername(sql.getUsername());
         config.setPassword(sql.getPassword());
@@ -219,9 +220,28 @@ public class StorageRegistry {
         String url = "jdbc:h2:" + dbFile.getAbsolutePath() + ";MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE";
 
         HikariConfig config = new HikariConfig();
-        config.setDriverClassName("org.h2.Driver");
+        config.setDriverClassName(ensureDriver("org.h2.Driver"));
         config.setJdbcUrl(url);
         config.setMaximumPoolSize(10);
         return config;
+    }
+
+    private String ensureDriver(String driver) {
+        try {
+            Class.forName(driver);
+            return driver;
+        } catch (ClassNotFoundException ignored) {
+
+        }
+
+        Misty.loadLibrary(
+                switch (driver) {
+                    case "com.mysql.cj.jdbc.Driver" -> "com.mysql:mysql-connector-j:9.3.0";
+                    case "org.mariadb.jdbc.Driver" -> "org.mariadb.jdbc:mariadb-java-client:3.5.3";
+                    case "org.postgresql.Driver" -> "org.postgresql:postgresql:42.7.7";
+                    case "org.h2.Driver" -> "com.h2database:h2:2.3.232";
+                    default -> throw new IllegalArgumentException("Unknown driver " + driver);
+                });
+        return driver;
     }
 }
