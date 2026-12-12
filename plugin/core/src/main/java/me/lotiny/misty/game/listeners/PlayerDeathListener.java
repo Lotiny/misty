@@ -3,7 +3,6 @@ package me.lotiny.misty.game.listeners;
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.metadata.Metadata;
 import io.fairyproject.bukkit.util.Players;
-import io.fairyproject.bukkit.util.SpigotUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.metadata.MetadataMap;
@@ -18,9 +17,9 @@ import me.lotiny.misty.api.team.TeamManager;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.ConfigManager;
 import me.lotiny.misty.config.impl.MainConfig;
-import me.lotiny.misty.paper.MistyPaper;
 import me.lotiny.misty.provider.hotbar.HotBar;
 import me.lotiny.misty.storage.StorageRegistry;
+import me.lotiny.misty.utils.GoldenHead;
 import me.lotiny.misty.utils.KeyEx;
 import me.lotiny.misty.utils.Snapshot;
 import me.lotiny.misty.utils.TeamEx;
@@ -207,8 +206,8 @@ public class PlayerDeathListener implements Listener {
         ItemStack itemToDrop =
                 ItemBuilder.of(XMaterial.PLAYER_HEAD).skull(player).build();
 
-        if (playerHeadEnabled && SpigotUtil.SPIGOT_TYPE == SpigotUtil.SpigotType.PAPER) {
-            MistyPaper.applyConsumable(itemToDrop, playerHeadConsumeTime, playerHeadConsumeEffects);
+        if (playerHeadEnabled) {
+            GoldenHead.applyConsumable(itemToDrop, playerHeadConsumeTime, playerHeadConsumeEffects);
         }
 
         UHCUtils.dropItem(player.getLocation(), itemToDrop);

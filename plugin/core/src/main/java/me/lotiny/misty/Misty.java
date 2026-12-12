@@ -2,7 +2,6 @@ package me.lotiny.misty;
 
 import io.fairyproject.Fairy;
 import io.fairyproject.FairyLaunch;
-import io.fairyproject.bukkit.util.SpigotUtil;
 import io.fairyproject.library.Library;
 import io.fairyproject.log.Log;
 import io.fairyproject.plugin.Plugin;
@@ -15,6 +14,14 @@ public class Misty extends Plugin {
     @Override
     public void onPreEnable() {
         try {
+            Class.forName("io.papermc.paper.datacomponent.DataComponentTypes");
+        } catch (ClassNotFoundException e) {
+            Log.error("Misty requires Paper 1.21.11 or newer. Disabling plugin.");
+            Utilities.disable();
+            return;
+        }
+
+        try {
             loadLibrary("org.mongodb:mongodb-driver-sync:5.11.0");
             loadLibrary("org.mongodb:mongodb-driver-core:5.11.0");
             loadLibrary("org.mongodb:bson:5.11.0");
@@ -25,11 +32,6 @@ public class Misty extends Plugin {
             Log.error("Failed to load required libraries. Disabling plugin.", e);
             Utilities.disable();
         }
-    }
-
-    @Override
-    public void onPluginEnable() {
-        SpigotUtil.init();
     }
 
     public static void loadLibrary(String gradle) {

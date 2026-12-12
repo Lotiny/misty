@@ -14,10 +14,9 @@ repositories {
 // Dependencies
 dependencies {
     implementation(project(":plugin:api"))
-    implementation(project(":plugin:paper"))
 
-    // Spigot dependency
-    compileOnly("org.spigotmc:spigot-api:1.21.11-R0.1-SNAPSHOT")
+    // Paper dependency
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     // AquaCore dependency
     compileOnly(files("${rootProject.projectDir}/libs/core/AquaCoreAPI.jar"))
     // Simple Voice Chat dependency

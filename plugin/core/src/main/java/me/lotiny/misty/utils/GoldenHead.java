@@ -1,16 +1,22 @@
 package me.lotiny.misty.utils;
 
 import com.cryptomorin.xseries.XMaterial;
-import io.fairyproject.bukkit.util.SpigotUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.DependsOn;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.util.ConditionUtils;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.Consumable;
+import io.papermc.paper.datacomponent.item.consumable.ConsumeEffect;
+import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.ConfigManager;
-import me.lotiny.misty.paper.MistyPaper;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.components.FoodComponent;
+import org.bukkit.potion.PotionEffect;
+
+import java.util.List;
 
 @DependsOn(ConfigManager.class)
 @InjectableComponent
@@ -38,10 +44,30 @@ public class GoldenHead {
 
         ConditionUtils.notNull(tempItem, "Failed to create a GoldenHead");
 
-        if (SpigotUtil.SPIGOT_TYPE == SpigotUtil.SpigotType.PAPER) {
-            MistyPaper.applyConsumable(tempItem, config.getTime(), config.getPotionEffects());
-        }
+        applyConsumable(tempItem, config.getTime(), config.getPotionEffects());
 
         cachedItem = tempItem;
+    }
+
+    @SuppressWarnings("UnstableApiUsage")
+    public static void applyConsumable(ItemStack item, float time, List<PotionEffect> effects) {
+        item.editMeta(meta -> {
+            if (!meta.hasFood()) {
+                FoodComponent food = meta.getFood();
+                food.setCanAlwaysEat(true);
+                food.setNutrition(4);
+                food.setSaturation(9.6F);
+                meta.setFood(food);
+            }
+        });
+
+        item.setData(
+                DataComponentTypes.CONSUMABLE,
+                Consumable.consumable()
+                        .consumeSeconds(time)
+                        .animation(ItemUseAnimation.EAT)
+                        .hasConsumeParticles(true)
+                        .addEffect(ConsumeEffect.applyStatusEffects(effects, 1))
+                        .build());
     }
 }

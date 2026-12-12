@@ -24,12 +24,11 @@ fairy {
     // Plugin Description
     bukkitProperties().authors.add("Lotiny")
     bukkitProperties().website = "https://github.com/Lotiny/misty"
-    bukkitProperties().description = "An open-sourced & powerful Minecraft UHC Plugin. Supports Paper 1.21.11 and 26.x+"
+    bukkitProperties().description = "An open-sourced & powerful Minecraft UHC Plugin. Paper-only, supports 1.21.11 and 26.x+"
     bukkitProperties().bukkitApi = "1.21.11"
 }
 
 dependencies {
     implementation(project(":plugin:api"))
     implementation(project(":plugin:core"))
-    implementation(project(":plugin:paper"))
 }

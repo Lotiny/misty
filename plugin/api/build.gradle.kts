@@ -8,6 +8,6 @@ base {
 }
 
 dependencies {
-    // Spigot dependency
-    compileOnly("org.spigotmc:spigot-api:1.21.11-R0.1-SNAPSHOT")
+    // Paper dependency
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
 }
