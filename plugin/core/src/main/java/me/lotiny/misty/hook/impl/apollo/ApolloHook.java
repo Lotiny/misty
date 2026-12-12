@@ -37,9 +37,10 @@ public class ApolloHook implements PluginHook {
                 .map(this::createTeamMember)
                 .collect(Collectors.toList());
 
-        team.getMembers(true).forEach(uuid -> Apollo.getPlayerManager()
-                .getPlayer(uuid)
-                .ifPresent(apolloPlayer -> teamModule.updateTeamMembers(apolloPlayer, teammates)));
+        team.getMembers(true)
+                .forEach(uuid -> Apollo.getPlayerManager()
+                        .getPlayer(uuid)
+                        .ifPresent(apolloPlayer -> teamModule.updateTeamMembers(apolloPlayer, teammates)));
     }
 
     private TeamMember createTeamMember(Player member) {

@@ -28,8 +28,9 @@ public class RebootTask extends AbstractScheduleTask {
                 sendCountdownMessage();
 
                 if (getSeconds() == 5) {
-                    MCSchedulers.getGlobalScheduler().schedule(() -> Bukkit.getOnlinePlayers()
-                            .forEach((player) -> player.kickPlayer(CC.RED + "The game has been ended!")));
+                    MCSchedulers.getGlobalScheduler()
+                            .schedule(() -> Bukkit.getOnlinePlayers()
+                                    .forEach((player) -> player.kickPlayer(CC.RED + "The game has been ended!")));
                 }
             }
         };

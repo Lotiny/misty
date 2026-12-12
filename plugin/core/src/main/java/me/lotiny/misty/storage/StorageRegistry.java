@@ -65,14 +65,13 @@ public class StorageRegistry {
     public void onPostInit() {
         StorageType storageType = Config.getStorageConfig().getStorageType();
 
-        boolean connected =
-                switch (storageType) {
-                    case MONGODB -> connectMongoDB();
-                    case MYSQL -> connectSql("MySQL", createMySqlConfig());
-                    case MARIADB -> connectSql("MariaDB", createMariaDbConfig());
-                    case POSTGRES -> connectSql("PostgreSQL", createPostgresqlConfig());
-                    case H2 -> connectSql("H2", createH2Config());
-                };
+        boolean connected = switch (storageType) {
+            case MONGODB -> connectMongoDB();
+            case MYSQL -> connectSql("MySQL", createMySqlConfig());
+            case MARIADB -> connectSql("MariaDB", createMariaDbConfig());
+            case POSTGRES -> connectSql("PostgreSQL", createPostgresqlConfig());
+            case H2 -> connectSql("H2", createH2Config());
+        };
 
         if (!connected) {
             Utilities.disable();
