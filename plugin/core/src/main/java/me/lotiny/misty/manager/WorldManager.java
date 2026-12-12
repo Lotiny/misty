@@ -13,7 +13,6 @@ import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.ConfigManager;
 import me.lotiny.misty.config.impl.MainConfig;
 import me.lotiny.misty.hook.PluginHookManager;
-import me.lotiny.misty.nms.NMS;
 import me.lotiny.misty.utils.LocationEx;
 import me.lotiny.misty.utils.Utilities;
 import org.bukkit.Bukkit;
@@ -67,7 +66,7 @@ public class WorldManager {
         if (world != null) {
             clearEntities(world);
             world.setTime(1000);
-            NMS.getInstance().setGameRule(world, "doDaylightCycle", false);
+            Utilities.setGameRule(world, "advance_time", false);
         }
     }
 
@@ -81,8 +80,8 @@ public class WorldManager {
             world.setDifficulty(Difficulty.EASY);
             world.setTime(0);
             world.setThundering(false);
-            NMS.getInstance().setGameRule(world, "naturalRegeneration", false);
-            NMS.getInstance().setGameRule(world, "doDaylightCycle", false);
+            Utilities.setGameRule(world, "natural_health_regeneration", false);
+            Utilities.setGameRule(world, "advance_time", false);
         }
 
         Utilities.broadcast("&fFinished creating the world &b" + worldName + "&f!");

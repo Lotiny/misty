@@ -18,7 +18,6 @@ import me.lotiny.misty.config.impl.MainConfig;
 import me.lotiny.misty.manager.PracticeManager;
 import me.lotiny.misty.manager.WorldManager;
 import me.lotiny.misty.manager.border.BorderManager;
-import me.lotiny.misty.nms.NMS;
 import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.TeamEx;
@@ -144,7 +143,7 @@ public class StartTask extends AbstractScheduleTask {
         MCSchedulers.getGlobalScheduler()
                 .schedule(
                         () -> {
-                            NMS.getInstance().setGameRule(world, "doDaylightCycle", false);
+                            Utilities.setGameRule(world, "advance_time", false);
                             worldManager.unloadUnusedWorld();
 
                             processPlayersForScattering(world, borderSize);

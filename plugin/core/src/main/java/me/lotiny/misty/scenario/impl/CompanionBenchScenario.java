@@ -7,7 +7,6 @@ import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.util.CC;
 import me.lotiny.misty.api.event.PlayerScatterEvent;
 import me.lotiny.misty.api.scenario.Scenario;
-import me.lotiny.misty.nms.helper.event.PlayerPickupItemEvent;
 import me.lotiny.misty.utils.ItemStackUtils;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -18,6 +17,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.ItemSpawnEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
@@ -68,7 +68,9 @@ public class CompanionBenchScenario extends Scenario {
     }
 
     @EventHandler
-    public void handlePlayerPickup(PlayerPickupItemEvent event) {
+    public void handlePlayerPickup(EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player)) return;
+
         ItemStack item = event.getItem().getItemStack();
 
         if (item.getType() != XMaterial.CRAFTING_TABLE.get()) return;

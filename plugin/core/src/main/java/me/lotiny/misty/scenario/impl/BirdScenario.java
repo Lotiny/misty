@@ -5,7 +5,6 @@ import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.event.PlayerScatterEvent;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.utils.ItemStackUtils;
-import me.lotiny.misty.utils.VersionUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -24,11 +23,6 @@ public class BirdScenario extends Scenario {
                 .name("&b" + getName())
                 .lore("&7Everyone get the elytra at start!")
                 .build();
-    }
-
-    @Override
-    public boolean shouldRegister() {
-        return VersionUtils.isHigher(9, 0);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)

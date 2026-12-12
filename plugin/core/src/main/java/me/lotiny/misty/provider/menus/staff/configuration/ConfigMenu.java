@@ -21,7 +21,6 @@ import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
 import me.lotiny.misty.utils.UHCUtils;
 import me.lotiny.misty.utils.Utilities;
-import me.lotiny.misty.utils.VersionUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -163,39 +162,29 @@ public class ConfigMenu extends MistyPaginatedMenu {
     }
 
     private ItemStack buildPotionConfigItem(PotionConfig potion, boolean config) {
-        if (VersionUtils.isHigher(9, 0)) {
-            ItemStack item = ItemBuilder.of(XMaterial.POTION)
-                    .name("&b" + potion.getName() + VALUE_SEPARATOR + config)
-                    .build();
-
-            PotionMeta meta = (PotionMeta) item.getItemMeta();
-            if (meta != null) {
-                PotionEffect effect = potion.getPotion().buildPotionEffect(20 * 30, 1);
-                if (effect != null) {
-                    meta.addCustomEffect(effect, true);
-                    item.setItemMeta(meta);
-                }
-            }
-            return item;
-        }
-
-        return ItemBuilder.of(XMaterial.POTION)
-                .data(potion.getLegacyData())
+        ItemStack item = ItemBuilder.of(XMaterial.POTION)
                 .name("&b" + potion.getName() + VALUE_SEPARATOR + config)
                 .build();
+
+        PotionMeta meta = (PotionMeta) item.getItemMeta();
+        if (meta != null) {
+            PotionEffect effect = potion.getPotion().buildPotionEffect(20 * 30, 1);
+            if (effect != null) {
+                meta.addCustomEffect(effect, true);
+                item.setItemMeta(meta);
+            }
+        }
+        return item;
     }
 
     @RequiredArgsConstructor
     private enum PotionConfig {
-        SPEED_1(8194, XPotion.SPEED, "Speed 1", ConfigType.SPEED_1, GameSetting::isSpeed1),
-        SPEED_2(8226, XPotion.SPEED, "Speed 2", ConfigType.SPEED_2, GameSetting::isSpeed2),
-        STRENGTH_1(8201, XPotion.STRENGTH, "Strength 1", ConfigType.STRENGTH_1, GameSetting::isStrength1),
-        STRENGTH_2(8233, XPotion.STRENGTH, "Strength 2", ConfigType.STRENGTH_2, GameSetting::isStrength2),
-        POISON(8196, XPotion.POISON, "Poison", ConfigType.POISON, GameSetting::isPoison),
-        INVISIBLE(8238, XPotion.INVISIBILITY, "Invisible", ConfigType.INVISIBLE, GameSetting::isInvisible);
-
-        @Getter
-        private final int legacyData;
+        SPEED_1(XPotion.SPEED, "Speed 1", ConfigType.SPEED_1, GameSetting::isSpeed1),
+        SPEED_2(XPotion.SPEED, "Speed 2", ConfigType.SPEED_2, GameSetting::isSpeed2),
+        STRENGTH_1(XPotion.STRENGTH, "Strength 1", ConfigType.STRENGTH_1, GameSetting::isStrength1),
+        STRENGTH_2(XPotion.STRENGTH, "Strength 2", ConfigType.STRENGTH_2, GameSetting::isStrength2),
+        POISON(XPotion.POISON, "Poison", ConfigType.POISON, GameSetting::isPoison),
+        INVISIBLE(XPotion.INVISIBILITY, "Invisible", ConfigType.INVISIBLE, GameSetting::isInvisible);
 
         @Getter
         private final XPotion potion;

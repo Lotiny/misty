@@ -1,6 +1,5 @@
 package me.lotiny.misty.command.impl;
 
-import com.cryptomorin.xseries.inventory.XInventoryView;
 import io.fairyproject.bukkit.command.event.BukkitCommandContext;
 import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
@@ -11,12 +10,11 @@ import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.customitem.CustomItem;
 import me.lotiny.misty.api.customitem.CustomItemRegistry;
 import me.lotiny.misty.command.AbstractCommand;
-import me.lotiny.misty.nms.NMS;
 import me.lotiny.misty.utils.ItemStackUtils;
-import me.lotiny.misty.utils.VersionUtils;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.MenuType;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
@@ -48,12 +46,10 @@ public class CraftCommand extends AbstractCommand {
                 return;
             }
 
-            InventoryView view = NMS.getInstance().openWorkbench(player);
-            if (VersionUtils.isHigher(21, 4)) {
-                player.openInventory(view);
-            }
+            InventoryView view = MenuType.CRAFTING.create(player, "Crafting");
+            player.openInventory(view);
 
-            Inventory inventory = XInventoryView.of(view).getTopInventory();
+            Inventory inventory = view.getTopInventory();
             ItemStack[] contents = player.getInventory().getContents();
             if (foundRecipe instanceof ShapedRecipe shapedRecipe) {
                 Map<Character, ItemStack> ingredientMap = shapedRecipe.getIngredientMap();

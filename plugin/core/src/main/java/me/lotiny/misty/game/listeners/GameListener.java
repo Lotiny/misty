@@ -15,7 +15,6 @@ import me.lotiny.misty.api.game.registry.GameRegistry;
 import me.lotiny.misty.api.profile.Profile;
 import me.lotiny.misty.api.profile.stats.StatType;
 import me.lotiny.misty.manager.WorldManager;
-import me.lotiny.misty.nms.NMS;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.task.GameTask;
 import me.lotiny.misty.utils.ItemStackUtils;
@@ -48,6 +47,10 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.vehicle.VehicleEnterEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.potion.PotionType;
+
+import java.util.stream.Stream;
 
 public class GameListener implements Listener {
 
@@ -85,12 +88,20 @@ public class GameListener implements Listener {
             return;
         }
 
-        XPotion xPotion = NMS.getInstance().getPotionEffect(item);
+        XPotion xPotion = ItemStackUtils.getPotionEffect(item);
         if (xPotion == null) {
             return;
         }
 
-        int level = NMS.getInstance().getPotionEffectLevel(item);
+        // Strength II etc. are base types (STRONG_*) on modern versions, not custom effects.
+        PotionMeta meta = (PotionMeta) item.getItemMeta();
+        PotionType base = meta.getBasePotionType();
+        int level = Stream.concat(
+                        meta.getCustomEffects().stream(),
+                        base == null ? Stream.empty() : base.getPotionEffects().stream())
+                .mapToInt(effect -> effect.getAmplifier() + 1)
+                .max()
+                .orElse(1);
         boolean shouldRemove = isPotionShouldRemove(xPotion, level);
 
         if (shouldRemove) {
@@ -312,12 +323,18 @@ public class GameListener implements Listener {
         }
 
         if (event.getCause() == PlayerTeleportEvent.TeleportCause.NETHER_PORTAL) {
-            NMS.getInstance()
-                    .handleNetherPortal(
-                            event,
-                            Bukkit.getWorld(uhcWorld),
-                            Bukkit.getWorld(uhcNether),
-                            worldManager.getNetherScale());
+            Location location = event.getFrom();
+            int scale = worldManager.getNetherScale();
+            if (location.getWorld().getEnvironment() == World.Environment.NETHER) {
+                location.setWorld(Bukkit.getWorld(uhcWorld));
+                location.setX(location.getX() * scale);
+                location.setZ(location.getZ() * scale);
+            } else {
+                location.setWorld(Bukkit.getWorld(uhcNether));
+                location.setX(location.getX() / scale);
+                location.setZ(location.getZ() / scale);
+            }
+            event.setTo(location);
         }
     }
 

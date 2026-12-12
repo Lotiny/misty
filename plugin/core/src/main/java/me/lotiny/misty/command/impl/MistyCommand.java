@@ -1,5 +1,6 @@
 package me.lotiny.misty.command.impl;
 
+import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.bukkit.command.event.BukkitCommandContext;
 import io.fairyproject.command.CommandContext;
 import io.fairyproject.command.MessageType;
@@ -18,7 +19,6 @@ import me.lotiny.misty.command.MistyPresenceProvider;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.utils.Permission;
 import me.lotiny.misty.utils.UHCUtils;
-import me.lotiny.misty.utils.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -41,7 +41,7 @@ public class MistyCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 " ",
-                "&aMisty &fversion &a" + VersionUtils.getPluginVersion(),
+                "&aMisty &fversion &a" + BukkitPlugin.INSTANCE.getDescription().getVersion(),
                 "&fAuthor: &aLotiny",
                 "&fWebsite: &ahttps://github.com/Lotiny",
                 " ");

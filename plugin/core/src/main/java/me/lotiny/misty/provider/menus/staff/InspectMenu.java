@@ -10,7 +10,6 @@ import me.lotiny.misty.provider.menus.MenuItem;
 import me.lotiny.misty.provider.menus.MistyMenu;
 import me.lotiny.misty.utils.ItemStackUtils;
 import me.lotiny.misty.utils.PlayerUtils;
-import me.lotiny.misty.utils.VersionUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
@@ -66,9 +65,7 @@ public class InspectMenu extends MistyMenu {
         putIfNotNull(buttons, SLOT_LEGGINGS, inventory.getLeggings());
         putIfNotNull(buttons, SLOT_BOOTS, inventory.getBoots());
 
-        if (VersionUtils.isHigher(9, 0)) {
-            putIfNotNull(buttons, SLOT_OFFHAND, inventory.getItem(EquipmentSlot.OFF_HAND));
-        }
+        putIfNotNull(buttons, SLOT_OFFHAND, inventory.getItem(EquipmentSlot.OFF_HAND));
 
         buttons.put(
                 SLOT_POTIONS,

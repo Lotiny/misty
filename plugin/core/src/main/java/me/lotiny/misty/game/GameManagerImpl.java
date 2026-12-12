@@ -33,11 +33,10 @@ import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.ConfigManager;
 import me.lotiny.misty.config.impl.MainConfig;
 import me.lotiny.misty.config.impl.UHCConfig;
+import me.lotiny.misty.customitem.CustomItemRecipeCreatorImpl;
 import me.lotiny.misty.game.registry.GameRegistryImpl;
 import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.hook.impl.apollo.ApolloHook;
-import me.lotiny.misty.nms.NMS;
-import me.lotiny.misty.nms.helper.recipe.MistyShapedRecipe;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.task.AnnounceTask;
 import me.lotiny.misty.utils.GoldenHead;
@@ -52,8 +51,10 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
+import org.bukkit.scoreboard.RenderType;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
 
@@ -169,7 +170,7 @@ public class GameManagerImpl implements GameManager {
     private Objective getOrCreateObjective(Scoreboard board) {
         Objective objective = board.getObjective(DisplaySlot.BELOW_NAME);
         if (objective == null) {
-            objective = NMS.getInstance().registerHealthObjective(board);
+            objective = board.registerNewObjective("showHealth", Criteria.HEALTH, "Health", RenderType.HEARTS);
         }
         return objective;
     }
@@ -284,15 +285,11 @@ public class GameManagerImpl implements GameManager {
     @Override
     public void addGoldenHeadRecipe() {
         Bukkit.getServer()
-                .addRecipe(NMS.getInstance()
-                        .createShapedRecipe(MistyShapedRecipe.builder()
-                                .namespace("golden-head")
-                                .result(GoldenHead.getItem())
-                                .shape("AAAABAAAA")
-                                .ingredients(Map.of(
-                                        'A', XMaterial.GOLD_INGOT,
-                                        'B', XMaterial.PLAYER_HEAD))
-                                .build()));
+                .addRecipe(CustomItemRecipeCreatorImpl.shaped(
+                        "golden-head",
+                        GoldenHead.getItem(),
+                        "AAAABAAAA",
+                        Map.of('A', XMaterial.GOLD_INGOT, 'B', XMaterial.PLAYER_HEAD)));
     }
 
     @Override

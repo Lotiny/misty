@@ -18,8 +18,6 @@ dependencies {
 
     // Spigot dependency
     compileOnly("org.spigotmc:spigot-api:1.21.11-R0.1-SNAPSHOT")
-    // WorldBorder dependency
-    compileOnly(files("${rootProject.projectDir}/libs/WorldBorder.jar"))
     // AquaCore dependency
     compileOnly(files("${rootProject.projectDir}/libs/core/AquaCoreAPI.jar"))
     // Simple Voice Chat dependency

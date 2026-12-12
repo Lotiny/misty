@@ -19,7 +19,6 @@ import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.UHCUtils;
 import me.lotiny.misty.utils.Utilities;
-import me.lotiny.misty.utils.VersionUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
@@ -61,9 +60,7 @@ public class Coffin {
             anotherChest = chest.getRelative(BlockFace.EAST);
             anotherChest.setType(Material.CHEST);
             anotherChest.getRelative(BlockFace.UP).setType(Material.AIR);
-            if (VersionUtils.isHigher(21, 0)) {
-                new DoubleChestConnector(chest, anotherChest).connect();
-            }
+            new DoubleChestConnector(chest, anotherChest).connect();
 
             Metadata.provideForBlock(anotherChest).put(TimebombScenario.CHEST_KEY, anotherChest.getLocation());
             if (scenarioManager.isEnabled("Safeloot") && killer != null) {

@@ -2,9 +2,9 @@ package me.lotiny.misty.utils;
 
 import com.cryptomorin.xseries.XSound;
 import lombok.experimental.UtilityClass;
-import me.lotiny.misty.nms.NMS;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -16,27 +16,27 @@ public class PlayerUtils {
     }
 
     public double getMaxHealth(Player player) {
-        return NMS.getInstance().getMaxHealth(player);
+        return player.getAttribute(Attribute.MAX_HEALTH).getValue();
     }
 
     public void setMaxHealth(Player player, double health) {
-        NMS.getInstance().setMaxHealth(player, health);
+        player.getAttribute(Attribute.MAX_HEALTH).setBaseValue(health);
     }
 
     public ItemStack getItemInHand(Player player) {
-        return NMS.getInstance().getItemInHand(player);
+        return player.getInventory().getItemInMainHand();
     }
 
     public void setItemInHand(Player player, ItemStack item) {
-        NMS.getInstance().setItemInHand(player, item);
+        player.getInventory().setItemInMainHand(item);
     }
 
     public ItemStack getItemInOffHand(Player player) {
-        return NMS.getInstance().getItemInOffHand(player);
+        return player.getInventory().getItemInOffHand();
     }
 
     public void setItemInOffHand(Player player, ItemStack item) {
-        NMS.getInstance().setItemInOffHand(player, item);
+        player.getInventory().setItemInOffHand(item);
     }
 
     public void playSound(XSound sound, XSound fallback) {

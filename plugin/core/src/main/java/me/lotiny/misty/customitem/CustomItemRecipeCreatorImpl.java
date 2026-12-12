@@ -1,13 +1,19 @@
 package me.lotiny.misty.customitem;
 
+import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
+import io.fairyproject.util.ConditionUtils;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.customitem.CustomItem;
 import me.lotiny.misty.api.customitem.CustomItemRecipeCreator;
 import me.lotiny.misty.api.customitem.CustomItemRegistry;
-import me.lotiny.misty.nms.NMS;
-import me.lotiny.misty.nms.helper.recipe.MistyShapedRecipe;
-import me.lotiny.misty.nms.helper.recipe.MistyShapelessRecipe;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.RecipeChoice;
+import org.bukkit.inventory.ShapedRecipe;
+import org.bukkit.inventory.ShapelessRecipe;
 
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -25,23 +31,49 @@ public class CustomItemRecipeCreatorImpl implements CustomItemRecipeCreator {
             throw new IllegalArgumentException("Invalid shape length: " + customItem.getId());
         }
 
-        return NMS.getInstance()
-                .createShapedRecipe(MistyShapedRecipe.builder()
-                        .namespace(generateNamespace())
-                        .result(customItemRegistry.createResult(customItem))
-                        .shape(shape)
-                        .ingredients(ingredients)
-                        .build());
+        return shaped(generateNamespace(), customItemRegistry.createResult(customItem), shape, ingredients);
     }
 
     @Override
     public Recipe createShapeless(Map<Object, Integer> ingredients) {
-        return NMS.getInstance()
-                .createShapelessRecipe(MistyShapelessRecipe.builder()
-                        .namespace(generateNamespace())
-                        .result(customItemRegistry.createResult(customItem))
-                        .ingredients(ingredients)
-                        .build());
+        ShapelessRecipe recipe = new ShapelessRecipe(
+                new NamespacedKey(BukkitPlugin.INSTANCE, generateNamespace()),
+                customItemRegistry.createResult(customItem));
+
+        ingredients.forEach((ingredient, count) -> {
+            RecipeChoice choice = toChoice(ingredient);
+            for (int i = 0; i < count; i++) {
+                recipe.addIngredient(choice);
+            }
+        });
+
+        return recipe;
+    }
+
+    public static ShapedRecipe shaped(
+            String namespace, ItemStack result, String shape, Map<Character, Object> ingredients) {
+        ShapedRecipe recipe = new ShapedRecipe(new NamespacedKey(BukkitPlugin.INSTANCE, namespace), result);
+        recipe.shape(shape.substring(0, 3), shape.substring(3, 6), shape.substring(6));
+        ingredients.forEach((key, ingredient) -> recipe.setIngredient(key, toChoice(ingredient)));
+        return recipe;
+    }
+
+    private static RecipeChoice toChoice(Object ingredient) {
+        ItemStack item = switch (ingredient) {
+            case XMaterial xMat -> {
+                ItemStack parsed = xMat.parseItem();
+                ConditionUtils.notNull(parsed, "Material '" + xMat + "' could not be parsed into an item.");
+                yield parsed;
+            }
+            case ItemStack itemStack -> itemStack.clone();
+            case Material material -> new ItemStack(material);
+            case null -> throw new IllegalArgumentException("Ingredient object cannot be null.");
+            default ->
+                throw new IllegalArgumentException(
+                        "Unsupported ingredient type: " + ingredient.getClass().getName());
+        };
+
+        return new RecipeChoice.ExactChoice(item);
     }
 
     private String generateNamespace() {

@@ -2,6 +2,7 @@ package me.lotiny.misty.listener;
 
 import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;
+import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.bukkit.events.BukkitEventFilter;
 import io.fairyproject.bukkit.events.BukkitEventNode;
 import io.fairyproject.bukkit.events.player.PlayerDamageByPlayerEvent;
@@ -24,7 +25,6 @@ import me.lotiny.misty.api.scenario.ScenarioManager;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.MainConfig;
 import me.lotiny.misty.manager.PracticeManager;
-import me.lotiny.misty.nms.helper.event.PlayerPickupItemEvent;
 import me.lotiny.misty.provider.hotbar.HotBar;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.task.StartTask;
@@ -32,7 +32,6 @@ import me.lotiny.misty.utils.GoldenHead;
 import me.lotiny.misty.utils.LocationEx;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.UHCUtils;
-import me.lotiny.misty.utils.VersionUtils;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
@@ -41,6 +40,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
@@ -166,11 +166,10 @@ public class PlayerListener {
 
         eventNode.addListener(blockPlaceEvent);
 
-        EventListener<PlayerPickupItemEvent> playerPickupItemEvent = EventListener.builder(PlayerPickupItemEvent.class)
+        EventListener<EntityPickupItemEvent> playerPickupItemEvent = EventListener.builder(EntityPickupItemEvent.class)
                 .expireWhen(event -> gameManager.getRegistry().getState() == GameState.INGAME)
                 .handler(event -> {
-                    Player player = event.getPlayer();
-                    if (player.getGameMode() != GameMode.CREATIVE) {
+                    if (event.getEntity() instanceof Player player && player.getGameMode() != GameMode.CREATIVE) {
                         event.setCancelled(true);
                     }
                 })
@@ -291,7 +290,9 @@ public class PlayerListener {
                     .resolvers(
                             Placeholder.parsed("player", player.getName()),
                             Placeholder.parsed("host", gameManager.getRegistry().getHostName()),
-                            Placeholder.parsed("version", VersionUtils.getPluginVersion()),
+                            Placeholder.parsed(
+                                    "version",
+                                    BukkitPlugin.INSTANCE.getDescription().getVersion()),
                             Placeholder.parsed(
                                     "border",
                                     String.valueOf(

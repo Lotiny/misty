@@ -8,11 +8,8 @@ import io.fairyproject.container.PostInitialize;
 import io.fairyproject.util.ConditionUtils;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.utils.ItemStackUtils;
 import me.lotiny.misty.utils.LootTableHelper;
-import me.lotiny.misty.utils.MaterialUtils;
-import me.lotiny.misty.utils.VersionUtils;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.EntityType;
@@ -33,8 +30,6 @@ public class RandomizerUtils {
 
     @Autowired
     private static RandomizerUtils instance;
-
-    private final PluginHookManager pluginHookManager;
 
     private Set<ItemStack> available;
     private Map<XMaterial, Object> partneredBlock;
@@ -57,11 +52,7 @@ public class RandomizerUtils {
 
     private void registerPartner() {
         for (XMaterial xMaterial : XMaterial.values()) {
-            if (xMaterial.isSupported() && MaterialUtils.isItem(xMaterial.get())) {
-                if (pluginHookManager.isLegacySupport() && MaterialUtils.isModern(xMaterial)) {
-                    continue;
-                }
-
+            if (xMaterial.isSupported() && xMaterial.get().isItem()) {
                 available.add(ItemStackUtils.of(xMaterial));
             }
         }
@@ -70,19 +61,15 @@ public class RandomizerUtils {
         List<XMaterial> materials = new ArrayList<>(Arrays.asList(XMaterial.values()));
         Collections.shuffle(materials);
 
-        if (VersionUtils.isHigher(16, 5)) {
-            lootTableHelper = new LootTableHelper();
-            for (int i = 0; i < lootTableHelper.getLootTables().size(); i++) {
-                XMaterial xMaterial = materials.removeFirst();
+        lootTableHelper = new LootTableHelper();
+        for (int i = 0; i < lootTableHelper.getLootTables().size(); i++) {
+            XMaterial xMaterial = materials.removeFirst();
+            if (!xMaterial.isSupported()) continue;
 
-                if (!xMaterial.isSupported()
-                        || pluginHookManager.isLegacySupport() && MaterialUtils.isModern(xMaterial)) continue;
+            Material material = xMaterial.get();
+            if (material == null || !material.isBlock()) continue;
 
-                Material material = xMaterial.get();
-                if (material == null || !material.isBlock()) continue;
-
-                partneredBlock.put(xMaterial, i);
-            }
+            partneredBlock.put(xMaterial, i);
         }
 
         for (XMaterial xMaterial : materials) {
@@ -91,8 +78,7 @@ public class RandomizerUtils {
                 Collections.shuffle(remaining);
             }
 
-            if (!xMaterial.isSupported() || pluginHookManager.isLegacySupport() && MaterialUtils.isModern(xMaterial))
-                continue;
+            if (!xMaterial.isSupported()) continue;
 
             Material material = xMaterial.get();
             if (material == null || !material.isBlock()) continue;

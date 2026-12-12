@@ -12,9 +12,7 @@ import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.ScenarioConfig;
-import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.utils.ItemStackUtils;
-import me.lotiny.misty.utils.MaterialUtils;
 import me.lotiny.misty.utils.RandomSelector;
 import org.bukkit.inventory.ItemStack;
 
@@ -28,7 +26,6 @@ public class FlowerPowerUtils {
     @Autowired
     private static FlowerPowerUtils instance;
 
-    private final PluginHookManager pluginHookManager;
     private final GameManager gameManager;
 
     private ScenarioConfig config;
@@ -53,8 +50,7 @@ public class FlowerPowerUtils {
 
     private void registerMaterials() {
         for (XMaterial xMaterial : XMaterial.values()) {
-            if (xMaterial.isSupported() && MaterialUtils.isItem(xMaterial.get())) {
-                if (pluginHookManager.isLegacySupport() && MaterialUtils.isModern(xMaterial)) continue;
+            if (xMaterial.isSupported() && xMaterial.get().isItem()) {
                 if (config.getFlowerPower().getBanned().contains(xMaterial)) continue;
 
                 items.add(ItemStackUtils.of(xMaterial));

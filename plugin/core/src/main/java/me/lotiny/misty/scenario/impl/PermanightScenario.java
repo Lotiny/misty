@@ -7,7 +7,7 @@ import me.lotiny.misty.api.event.UHCStartEvent;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameState;
 import me.lotiny.misty.api.scenario.Scenario;
-import me.lotiny.misty.nms.NMS;
+import me.lotiny.misty.utils.Utilities;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.event.EventHandler;
@@ -48,7 +48,7 @@ public class PermanightScenario extends Scenario {
         World world = Bukkit.getWorld(gameManager.getRegistry().getUhcWorld());
         if (world != null) {
             world.setTime(16000);
-            NMS.getInstance().setGameRule(world, "doDaylightCycle", false);
+            Utilities.setGameRule(world, "advance_time", false);
         }
     }
 }

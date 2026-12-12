@@ -10,11 +10,10 @@ Misty is an open-sourced & powerful UHC plugin that come with many features.
 </div>
 
 ## Requirements
-- [Paper](https://papermc.io/)
+- [Paper](https://papermc.io/) 1.21.11 or 26.x+
 - [fairy-lib-plugin](https://github.com/FairyProject/fairy-lib-plugin)
-- [Chunky](https://modrinth.com/plugin/chunky) (For 1.16.5+)
-- [Chunky Border](https://modrinth.com/plugin/chunkyborder) (For 1.16.5+)
-- [WorldBorder](https://dev.bukkit.org/projects/worldborder) (For 1.8.8, 1.12.2)
+- [Chunky](https://modrinth.com/plugin/chunky)
+- [Chunky Border](https://modrinth.com/plugin/chunkyborder)
 
 Optional
 - [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
@@ -72,7 +71,7 @@ public class ExampleItem extends CustomItem {
                 getRecipeCreator().createShaped(
                         "XAXXAXXBX",
                         Map.of(
-                                // Support only XMaterial, ItemStack and MaterialData
+                                // Support only XMaterial, ItemStack and Material
                                 'A', XMaterial.SUGAR,
                                 'B', new ItemStack(Material.STICK)
                         )
@@ -80,7 +79,7 @@ public class ExampleItem extends CustomItem {
                 // Shapeless Recipe
                 getRecipeCreator().createShapeless(
                         Map.of(
-                                // Support only XMaterial, ItemStack and MaterialData
+                                // Support only XMaterial, ItemStack and Material
                                 XMaterial.SUGAR, 2,
                                 XMaterial.STICK, 1
                         )

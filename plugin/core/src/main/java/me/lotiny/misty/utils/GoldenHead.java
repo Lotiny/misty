@@ -38,7 +38,7 @@ public class GoldenHead {
 
         ConditionUtils.notNull(tempItem, "Failed to create a GoldenHead");
 
-        if (VersionUtils.isHigher(21, 4) && SpigotUtil.SPIGOT_TYPE == SpigotUtil.SpigotType.PAPER) {
+        if (SpigotUtil.SPIGOT_TYPE == SpigotUtil.SpigotType.PAPER) {
             MistyPaper.applyConsumable(tempItem, config.getTime(), config.getPotionEffects());
         }
 

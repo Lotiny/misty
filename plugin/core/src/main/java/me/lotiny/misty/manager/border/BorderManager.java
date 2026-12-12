@@ -21,11 +21,9 @@ import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.MainConfig;
 import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.manager.WorldManager;
-import me.lotiny.misty.nms.NMS;
 import me.lotiny.misty.utils.MaterialUtils;
 import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Utilities;
-import me.lotiny.misty.utils.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
@@ -128,7 +126,7 @@ public class BorderManager {
                 }
             } else if (size == 100 && !scenarioManager.isEnabled("Permanight")) {
                 world.setTime(1000);
-                NMS.getInstance().setGameRule(world, "doDaylightCycle", false);
+                Utilities.setGameRule(world, "advance_time", false);
                 Utilities.broadcast("&bPermanently Day &ehas been enabled!");
             } else if (size == lastBorderSize
                     && gameManager.getGame().getSetting().isLastBorderFlat()) {
@@ -276,9 +274,7 @@ public class BorderManager {
         if (world == null) return;
 
         Block block = world.getHighestBlockAt(x, z);
-        if (VersionUtils.isHigher(21, 4)) {
-            block = block.getRelative(BlockFace.UP);
-        }
+        block = block.getRelative(BlockFace.UP);
 
         Block below = block.getRelative(BlockFace.DOWN);
         XMaterial material = XMaterial.matchXMaterial(below.getType());

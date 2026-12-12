@@ -13,6 +13,10 @@ import io.fairyproject.mc.scheduler.MCSchedulers;
 import io.fairyproject.util.CC;
 import lombok.experimental.UtilityClass;
 import org.bukkit.Bukkit;
+import org.bukkit.GameRule;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
+import org.bukkit.World;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Random;
@@ -43,6 +47,12 @@ public class Utilities {
     public void stop(long delayTicks) {
         MCSchedulers.getGlobalScheduler()
                 .schedule(() -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "stop"), delayTicks);
+    }
+
+    // GameRule constants moved to GameRules in 26.x; registry keys work on 1.21.11 and 26.x.
+    @SuppressWarnings("unchecked")
+    public void setGameRule(World world, String key, boolean value) {
+        world.setGameRule((GameRule<Boolean>) Registry.GAME_RULE.getOrThrow(NamespacedKey.minecraft(key)), value);
     }
 
     public void disable() {

@@ -14,12 +14,10 @@ import me.lotiny.misty.api.customitem.CustomItemRegistry;
 import me.lotiny.misty.api.event.CustomItemCraftEvent;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.api.scenario.ScenarioManager;
-import me.lotiny.misty.nms.helper.event.PlayerPickupItemEvent;
 import me.lotiny.misty.scenario.annotations.IncompatibleWith;
 import me.lotiny.misty.utils.ItemStackUtils;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.Utilities;
-import me.lotiny.misty.utils.VersionUtils;
 import me.lotiny.misty.utils.chat.message.MessageUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -30,6 +28,7 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
@@ -40,7 +39,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
-import org.bukkit.material.MaterialData;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -195,10 +193,9 @@ public class CustomCraftScenario extends Scenario {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void handleEntityPickup(PlayerPickupItemEvent event) {
-        if (event.isCancelled()) return;
+    public void handleEntityPickup(EntityPickupItemEvent event) {
+        if (event.isCancelled() || !(event.getEntity() instanceof Player player)) return;
 
-        Player player = event.getPlayer();
         if (player.getInventory().firstEmpty() == -1) return;
 
         Item item = event.getItem();
@@ -289,11 +286,7 @@ public class CustomCraftScenario extends Scenario {
                                 ItemStack item = entry.getValue();
                                 if (item == null) continue;
 
-                                if (XMaterial.matchXMaterial(item) == XMaterial.POTION && VersionUtils.isLower(12, 2)) {
-                                    ingredientMap.put(entry.getKey(), new MaterialData(item.getType(), (byte) -1));
-                                } else {
-                                    ingredientMap.put(entry.getKey(), item);
-                                }
+                                ingredientMap.put(entry.getKey(), item);
                             }
 
                             Recipe fixedRecipe = customItemRegistry
@@ -313,13 +306,7 @@ public class CustomCraftScenario extends Scenario {
                             Map<Object, Integer> ingredientMap = new HashMap<>();
 
                             for (ItemStack ingredient : shapelessRecipe.getIngredientList()) {
-                                if (XMaterial.matchXMaterial(ingredient) == XMaterial.POTION
-                                        && VersionUtils.isLower(12, 2)) {
-                                    ingredientMap.put(
-                                            new MaterialData(ingredient.getType(), (byte) -1), ingredient.getAmount());
-                                } else {
-                                    ingredientMap.put(ingredient, ingredient.getAmount());
-                                }
+                                ingredientMap.put(ingredient, ingredient.getAmount());
                             }
 
                             Recipe fixedRecipe = customItemRegistry

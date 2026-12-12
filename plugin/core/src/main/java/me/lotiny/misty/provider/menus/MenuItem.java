@@ -8,7 +8,6 @@ import io.fairyproject.bukkit.gui.slot.GuiSlot;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import lombok.Getter;
 import lombok.Setter;
-import me.lotiny.misty.utils.VersionUtils;
 import me.lotiny.misty.utils.scenario.Tools;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
@@ -80,7 +79,6 @@ public class MenuItem {
     }
 
     private void handleItemAttribute(ItemMeta meta) {
-        if (!VersionUtils.isHigher(21, 0)) return;
         XAttribute xAttribute = XAttribute.ATTACK_DAMAGE;
         if (xAttribute.isSupported() && xAttribute.get() != null) {
             meta.addAttributeModifier(

@@ -1,6 +1,7 @@
 package me.lotiny.misty.hook.impl.placeholderapi;
 
 import com.github.retrooper.packetevents.util.ColorUtil;
+import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.container.Containers;
 import io.fairyproject.util.CC;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
@@ -17,7 +18,6 @@ import me.lotiny.misty.manager.leaderboard.Leaderboard;
 import me.lotiny.misty.manager.leaderboard.LeaderboardManager;
 import me.lotiny.misty.manager.leaderboard.LeaderboardPlayer;
 import me.lotiny.misty.utils.UHCUtils;
-import me.lotiny.misty.utils.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -52,7 +52,7 @@ public class MistyPlaceholderAPIExpansion extends PlaceholderExpansion {
 
     @Override
     public @NotNull String getVersion() {
-        return VersionUtils.getPluginVersion();
+        return BukkitPlugin.INSTANCE.getDescription().getVersion();
     }
 
     @Override

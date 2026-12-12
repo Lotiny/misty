@@ -25,7 +25,6 @@ import me.lotiny.misty.utils.KeyEx;
 import me.lotiny.misty.utils.Snapshot;
 import me.lotiny.misty.utils.TeamEx;
 import me.lotiny.misty.utils.UHCUtils;
-import me.lotiny.misty.utils.VersionUtils;
 import me.lotiny.misty.utils.elo.EloUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -208,9 +207,7 @@ public class PlayerDeathListener implements Listener {
         ItemStack itemToDrop =
                 ItemBuilder.of(XMaterial.PLAYER_HEAD).skull(player).build();
 
-        if (playerHeadEnabled
-                && VersionUtils.isHigher(21, 4)
-                && SpigotUtil.SPIGOT_TYPE == SpigotUtil.SpigotType.PAPER) {
+        if (playerHeadEnabled && SpigotUtil.SPIGOT_TYPE == SpigotUtil.SpigotType.PAPER) {
             MistyPaper.applyConsumable(itemToDrop, playerHeadConsumeTime, playerHeadConsumeEffects);
         }
 
