@@ -7,19 +7,19 @@ plugins {
     id("java-library")
 
     // Fairy framework plugin
-    id("io.fairyproject") version "0.8.7b2-SNAPSHOT" apply false
+    id("io.fairyproject") version "0.8.8b2-SNAPSHOT" apply false
 
     // Dependency management plugin
     id("io.spring.dependency-management") version "1.1.7"
 
     // Shadow plugin, provides the ability to shade fairy and other dependencies to compiled jar
-    id("com.gradleup.shadow") version "9.5.1" apply false
+    id("com.gradleup.shadow") version "9.6.1" apply false
 
     // Lombok plugin
-    id("io.freefair.lombok") version "9.5.0" apply false
+    id("io.freefair.lombok") version "9.8.3" apply false
 
     // Spotless plugin
-    id("com.diffplug.spotless") version "8.10.1"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 allprojects {

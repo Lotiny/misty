@@ -5,7 +5,7 @@ version = rootProperties("version")
 
 // Repositories
 repositories {
-    maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
+    maven("https://repo.extendedclip.com/releases/")
     maven("https://maven.maxhenkel.de/repository/public")
     maven("https://repo.lunarclient.dev")
     maven("https://libraries.minecraft.net/")
@@ -23,19 +23,19 @@ dependencies {
     // AquaCore dependency
     compileOnly(files("${rootProject.projectDir}/libs/core/AquaCoreAPI.jar"))
     // Simple Voice Chat dependency
-    compileOnly("de.maxhenkel.voicechat:voicechat-api:2.5.36")
+    compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.27")
     // Chunky dependency
-    compileOnly("org.popcraft:chunky-common:1.3.38")
+    compileOnly("org.popcraft:chunky-common:1.5.120")
     // LuckPerms dependency
-    compileOnly("net.luckperms:api:5.4")
+    compileOnly("net.luckperms:api:5.5")
     // PlaceholderAPI dependency
-    compileOnly("me.clip:placeholderapi:2.11.6")
+    compileOnly("me.clip:placeholderapi:2.12.3")
     // MongoDB dependency
-    compileOnly("org.mongodb:mongodb-driver-sync:5.11.0")
+    compileOnly("org.mongodb:mongodb-driver-sync:5.17.0")
     // HikariCP dependency
     compileOnly("com.zaxxer:HikariCP:7.1.0")
     // Apollo dependency
-    compileOnly("com.lunarclient:apollo-api:1.2.9")
+    compileOnly("com.lunarclient:apollo-api:1.3.0")
     // Mojang Auth
     compileOnly("com.mojang:authlib:6.0.54")
     // Anvil GUI
