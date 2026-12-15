@@ -66,7 +66,7 @@ public class ScoreboardProvider extends PlaceholderProvider implements SidebarPr
 
                     for (int i = 0; i < Math.min(maxLines, enabledScenarios.size()); i++) {
                         String scenarioLine =
-                                "<white>- <aqua>" + enabledScenarios.get(i).getName();
+                                "<white>- <#74D2ED>" + enabledScenarios.get(i).getName();
                         sidebarLines.add(SidebarLine.of(decode(mcPlayer, scenarioLine, resolver)));
                     }
 

@@ -16,20 +16,20 @@ public final class ScoreboardConfig extends BaseConfig {
     @Configuration
     public static class Scoreboard {
 
-        private String title = "<aqua><b>Misty <white><b>UHC";
+        private String title = "<gradient:#74D2ED:#8B5CF6><b>Misty UHC</b></gradient>";
         private Placeholder placeholder = new Placeholder();
         private List<String> loadChunk = List.of(
                 "<gray><st>------------------",
-                "<aqua>Chunks Loading...",
+                "<#74D2ED>Chunks Loading...",
                 " ",
-                "<white>World<gray>: <aqua><world>",
-                "<white>Total Chunks<gray>: <aqua><chunks>",
-                "<white>Progress<gray>: <aqua><progress>%",
+                "<white>World<gray>: <#74D2ED><world>",
+                "<white>Total Chunks<gray>: <#74D2ED><chunks>",
+                "<white>Progress<gray>: <#74D2ED><progress>%",
                 "<gray><st>------------------");
         private List<String> lobby = List.of(
                 "<gray><st>------------------",
-                "<white>Players<gray>: <aqua><players>",
-                "<white>Type<gray>: <aqua><game_type>",
+                "<white>Players<gray>: <#74D2ED><players>",
+                "<white>Type<gray>: <#74D2ED><game_type>",
                 "<start_timer>",
                 " ",
                 "<white>Scenarios:",
@@ -37,33 +37,33 @@ public final class ScoreboardConfig extends BaseConfig {
                 "<gray><st>------------------");
         private List<String> scatter = List.of(
                 "<gray><st>------------------",
-                "<white>Players<gray>: <aqua><players>",
-                "<white>Type<gray>: <aqua><game_type>",
+                "<white>Players<gray>: <#74D2ED><players>",
+                "<white>Type<gray>: <#74D2ED><game_type>",
                 " ",
-                "<white>Scatter<gray>: <aqua><scatter_percentage>",
+                "<white>Scatter<gray>: <#74D2ED><scatter_percentage>",
                 "<gray><st>------------------");
         private List<String> gameFFA = List.of(
                 "<gray><st>------------------",
-                "<white>Game Time<gray>: <aqua><game_timer>",
-                "<white>Players<gray>: <aqua><players>/<total_players>",
-                "<white>Kills<gray>: <aqua><kills>",
-                "<white>Border<gray>: <aqua><border> <gray>(<red><shrink_in><gray>)",
+                "<white>Game Time<gray>: <#74D2ED><game_timer>",
+                "<white>Players<gray>: <#74D2ED><players>/<total_players>",
+                "<white>Kills<gray>: <#74D2ED><kills>",
+                "<white>Border<gray>: <#74D2ED><border> <gray>(<red><shrink_in><gray>)",
                 "<dnd>",
                 "<no_clean>",
                 "<gray><st>------------------");
         private List<String> gameTeam = List.of(
                 "<gray><st>------------------",
-                "<white>Game Time<gray>: <aqua><game_timer>",
-                "<white>Players<gray>: <aqua><players>/<total_players>",
-                "<white>Kills<gray>: <aqua><kills>",
-                "<white>Team Kills<gray>: <aqua><team_kills>",
-                "<white>Border<gray>: <aqua><border> <gray>(<red><shrink_in><gray>)",
+                "<white>Game Time<gray>: <#74D2ED><game_timer>",
+                "<white>Players<gray>: <#74D2ED><players>/<total_players>",
+                "<white>Kills<gray>: <#74D2ED><kills>",
+                "<white>Team Kills<gray>: <#74D2ED><team_kills>",
+                "<white>Border<gray>: <#74D2ED><border> <gray>(<red><shrink_in><gray>)",
                 "<dnd>",
                 "<no_clean>",
                 "<gray><st>------------------");
         private List<String> end = List.of(
                 "<gray><st>------------------",
-                "<white>Game Time<gray>: <aqua><game_time>",
+                "<white>Game Time<gray>: <#74D2ED><game_time>",
                 " ",
                 "<red>Reboot in <dark_red><b><reboot_time>",
                 "<gray><st>------------------");
@@ -73,8 +73,8 @@ public final class ScoreboardConfig extends BaseConfig {
     @Configuration
     public static class Placeholder {
 
-        private String startTime = "<white>Start in <aqua><time>";
-        private String noClean = "<white>No Clean<gray>: <aqua><time>s";
-        private String doNotDisturb = "<white>DnD<gray>: <aqua><time>s";
+        private String startTime = "<white>Start in <#74D2ED><time>";
+        private String noClean = "<white>No Clean<gray>: <#74D2ED><time>s";
+        private String doNotDisturb = "<white>DnD<gray>: <#74D2ED><time>s";
     }
 }
