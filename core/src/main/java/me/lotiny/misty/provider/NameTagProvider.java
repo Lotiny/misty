@@ -18,6 +18,7 @@ import me.lotiny.misty.config.ConfigManager;
 import me.lotiny.misty.config.impl.MainConfig;
 import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.utils.UHCUtils;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 
@@ -35,6 +36,11 @@ public class NameTagProvider extends NameTagAdapter {
     private static ScenarioManager scenarioManager;
 
     private String teamPrefix;
+    private NamedTextColor spectatorColor;
+    private NamedTextColor noCleanColor;
+    private NamedTextColor doNotDisturbColor;
+    private NamedTextColor friendlyColor;
+    private NamedTextColor enemyColor;
 
     public NameTagProvider() {
         super("misty-nametag", 100);
@@ -42,7 +48,13 @@ public class NameTagProvider extends NameTagAdapter {
 
     @PostInitialize
     public void onPostInit() {
-        this.teamPrefix = Config.getMainConfig().getNameTag().getTeamPrefix();
+        MainConfig.NameTag nameTag = Config.getMainConfig().getNameTag();
+        this.teamPrefix = nameTag.getTeamPrefix();
+        this.spectatorColor = nameTag.getSpectator();
+        this.noCleanColor = nameTag.getNoClean();
+        this.doNotDisturbColor = nameTag.getDoNotDisturb();
+        this.friendlyColor = nameTag.getFriendly();
+        this.enemyColor = nameTag.getEnemy();
     }
 
     @Override
@@ -53,60 +65,48 @@ public class NameTagProvider extends NameTagAdapter {
 
         Player targetPlayer = target.as(Player.class);
         Player sourcePlayer = player.as(Player.class);
+        boolean redVsBlue = scenarioManager.isEnabled("Red vs Blue");
+        Team targetTeam = UHCUtils.getTeam(targetPlayer);
 
-        NamedTextColor color = determineColor(sourcePlayer, targetPlayer);
-        String prefix = "";
+        NamedTextColor color = determineColor(sourcePlayer, targetPlayer, targetTeam, redVsBlue);
+        Component prefix = Component.empty();
 
         boolean isTeamGame = gameManager.getGame().getSetting().getTeamSize() > 1;
-        Team team = UHCUtils.getTeam(targetPlayer);
-
-        if (isTeamGame && team != null && !scenarioManager.isEnabled("Red vs Blue")) {
-            prefix = teamPrefix.replace("<team>", String.valueOf(team.getId()));
+        if (isTeamGame && targetTeam != null && !redVsBlue) {
+            prefix = LegacyAdventureUtil.decode(teamPrefix.replace("<team>", String.valueOf(targetTeam.getId())));
         }
 
-        return NameTag.builder()
-                .color(color)
-                .prefix(LegacyAdventureUtil.decode(prefix))
-                .build();
+        return NameTag.builder().color(color).prefix(prefix).build();
     }
 
-    private NamedTextColor determineColor(Player player, Player target) {
-        MainConfig config = Config.getMainConfig();
+    private NamedTextColor determineColor(Player player, Player target, Team targetTeam, boolean redVsBlue) {
         if (!UHCUtils.isAlive(target.getUniqueId())) {
-            return config.getNameTag().getSpectator();
+            return spectatorColor;
         }
 
-        Team targetTeam = UHCUtils.getTeam(target);
-        Team profileTeam = UHCUtils.getTeam(player);
         if (gameManager.getRegistry().getState() != GameState.INGAME) {
             String rankColor = pluginHookManager.getRankHook().getRankColor(target.getUniqueId());
             return fromCode(rankColor);
         }
 
         if (UHCUtils.hasNoClean(target)) {
-            return config.getNameTag().getNoClean();
+            return noCleanColor;
         }
 
-        if (scenarioManager.isEnabled("Red vs Blue")) {
-            if (targetTeam.getId() == 0) {
-                return NamedTextColor.RED;
-            } else {
-                return NamedTextColor.BLUE;
+        if (redVsBlue) {
+            return targetTeam.getId() == 0 ? NamedTextColor.RED : NamedTextColor.BLUE;
+        }
+
+        Team profileTeam = UHCUtils.getTeam(player);
+        if (scenarioManager.isEnabled("Do Not Disturb")) {
+            boolean targetInCombat = UHCUtils.isInCombat(targetTeam);
+            if (targetInCombat
+                    && (!UHCUtils.isInCombat(profileTeam) || UHCUtils.isCombatWith(targetTeam, profileTeam))) {
+                return doNotDisturbColor;
             }
         }
 
-        boolean targetInCombat = UHCUtils.isInCombat(targetTeam);
-        boolean profileInCombat = UHCUtils.isInCombat(profileTeam);
-        boolean combatWith = UHCUtils.isCombatWith(targetTeam, profileTeam);
-        if (scenarioManager.isEnabled("Do Not Disturb") && targetInCombat && (!profileInCombat || combatWith)) {
-            return config.getNameTag().getDoNotDisturb();
-        }
-
-        if (targetTeam.isSame(profileTeam)) {
-            return config.getNameTag().getFriendly();
-        } else {
-            return config.getNameTag().getEnemy();
-        }
+        return targetTeam.isSame(profileTeam) ? friendlyColor : enemyColor;
     }
 
     private NamedTextColor fromCode(String code) {

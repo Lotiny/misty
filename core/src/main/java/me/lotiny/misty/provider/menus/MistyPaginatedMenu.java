@@ -13,11 +13,22 @@ import io.fairyproject.container.Autowired;
 import me.lotiny.misty.utils.PlayerUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 import java.util.Map;
 
 public abstract class MistyPaginatedMenu {
+
+    private static final GuiSlot FILLER = GuiSlot.of(XMaterial.GRAY_STAINED_GLASS_PANE, " ");
+    private static final ItemStack PREVIOUS_PAGE_ITEM = ItemBuilder.of(XMaterial.ARROW)
+            .name("&aPrevious Page")
+            .lore(" ", "&7Click to go to previous page.", " ")
+            .build();
+    private static final ItemStack NEXT_PAGE_ITEM = ItemBuilder.of(XMaterial.ARROW)
+            .name("&aNext Page")
+            .lore(" ", "&7Click to go to next page.", " ")
+            .build();
 
     @Autowired
     private static GuiFactory guiFactory;
@@ -58,29 +69,15 @@ public abstract class MistyPaginatedMenu {
         centerPane.setPage(Math.min(centerPane.getMaxPage(), page));
 
         if (centerPane.getMaxPage() > 1) {
-            GuiSlot prev = GuiSlot.previousPage(
-                    centerPane,
-                    ItemBuilder.of(XMaterial.ARROW)
-                            .name("&aPrevious Page")
-                            .lore(" ", "&7Click to go to previous page.", " ")
-                            .build());
-            GuiSlot next = GuiSlot.nextPage(
-                    centerPane,
-                    ItemBuilder.of(XMaterial.ARROW)
-                            .name("&aNext Page")
-                            .lore(" ", "&7Click to go to next page.", " ")
-                            .build());
-
-            topPane.setSlot(0, prev);
-            topPane.setSlot(8, next);
+            topPane.setSlot(0, GuiSlot.previousPage(centerPane, PREVIOUS_PAGE_ITEM));
+            topPane.setSlot(8, GuiSlot.nextPage(centerPane, NEXT_PAGE_ITEM));
         }
 
         if (isFilled(player)) {
-            GuiSlot filler = GuiSlot.of(XMaterial.GRAY_STAINED_GLASS_PANE, " ");
-            topPane.fillEmptySlots(filler);
-            bottomPane.fillEmptySlots(filler);
-            leftPane.fillEmptySlots(filler);
-            rightPane.fillEmptySlots(filler);
+            topPane.fillEmptySlots(FILLER);
+            bottomPane.fillEmptySlots(FILLER);
+            leftPane.fillEmptySlots(FILLER);
+            rightPane.fillEmptySlots(FILLER);
         }
 
         gui.addPane(topPane);

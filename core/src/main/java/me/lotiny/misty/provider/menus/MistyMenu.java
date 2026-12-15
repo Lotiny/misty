@@ -16,6 +16,8 @@ import java.util.Map;
 
 public abstract class MistyMenu {
 
+    private static final GuiSlot FILLER = GuiSlot.of(XMaterial.GRAY_STAINED_GLASS_PANE, " ");
+
     @Autowired
     private static GuiFactory factory;
 
@@ -36,7 +38,7 @@ public abstract class MistyMenu {
         getButtons(player, pane, gui).forEach((slot, menuItem) -> pane.setSlot(slot, menuItem.build()));
 
         if (isFilled(player)) {
-            pane.fillEmptySlots(GuiSlot.of(XMaterial.GRAY_STAINED_GLASS_PANE, " "));
+            pane.fillEmptySlots(FILLER);
         }
 
         gui.addPane(pane);

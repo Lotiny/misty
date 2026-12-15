@@ -27,39 +27,49 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ScoreboardProvider extends PlaceholderProvider implements SidebarProvider {
 
+    private static final SidebarLine NO_SCENARIOS_LINE =
+            SidebarLine.of(LegacyAdventureUtil.decode("<white>- <red>None"));
+
     private final GameManager gameManager;
     private final ScenarioManager scenarioManager;
     private final PluginHookManager pluginHookManager;
 
+    private String cachedTitleRaw;
+    private Component cachedTitle;
+
     @Override
     public @Nullable Component getTitle(@NotNull MCPlayer mcPlayer) {
-        return LegacyAdventureUtil.decode(
-                Config.getScoreboardConfig().getScoreboard().getTitle());
+        String rawTitle = Config.getScoreboardConfig().getScoreboard().getTitle();
+        if (cachedTitle == null || !rawTitle.equals(cachedTitleRaw)) {
+            cachedTitleRaw = rawTitle;
+            cachedTitle = LegacyAdventureUtil.decode(rawTitle);
+        }
+        return cachedTitle;
     }
 
     @Override
     public @Nullable List<SidebarLine> getLines(@NotNull MCPlayer mcPlayer) {
-        List<SidebarLine> sidebarLines = new ArrayList<>();
         List<String> lines = getScoreboardLines();
+        List<SidebarLine> sidebarLines = new ArrayList<>(lines.size());
 
         TagResolver resolver = tagResolver(mcPlayer);
         Player player = mcPlayer.as(Player.class);
         Team team = UHCUtils.getTeam(player);
+        boolean hasStartTask = gameManager.getRegistry().getStartTask() != null;
+        boolean noCleanActive = scenarioManager.isEnabled("No Clean") && UHCUtils.hasNoClean(player);
+        boolean dndActive = scenarioManager.isEnabled("Do Not Disturb") && team != null && UHCUtils.isInCombat(team);
 
         for (String line : lines) {
-            if (line.equals("<start_timer>") && gameManager.getRegistry().getStartTask() == null) continue;
+            if (line.equals("<start_timer>") && !hasStartTask) continue;
 
-            if (line.equals("<no_clean>") && (!scenarioManager.isEnabled("No Clean") || !UHCUtils.hasNoClean(player)))
-                continue;
+            if (line.equals("<no_clean>") && !noCleanActive) continue;
 
-            if (line.equals("<dnd>")
-                    && (!scenarioManager.isEnabled("Do Not Disturb") || team == null || !UHCUtils.isInCombat(team)))
-                continue;
+            if (line.equals("<dnd>") && !dndActive) continue;
 
             if (line.equals("<scenarios>")) {
                 List<Scenario> enabledScenarios = scenarioManager.getEnabledScenarios();
                 if (enabledScenarios.isEmpty()) {
-                    sidebarLines.add(SidebarLine.of(decode(mcPlayer, "<white>- <red>None", resolver)));
+                    sidebarLines.add(NO_SCENARIOS_LINE);
                 } else {
                     int maxLines = 2;
                     int more = Math.max(0, enabledScenarios.size() - maxLines);
@@ -67,11 +77,11 @@ public class ScoreboardProvider extends PlaceholderProvider implements SidebarPr
                     for (int i = 0; i < Math.min(maxLines, enabledScenarios.size()); i++) {
                         String scenarioLine =
                                 "<white>- <#74D2ED>" + enabledScenarios.get(i).getName();
-                        sidebarLines.add(SidebarLine.of(decode(mcPlayer, scenarioLine, resolver)));
+                        sidebarLines.add(SidebarLine.of(LegacyAdventureUtil.decode(scenarioLine)));
                     }
 
                     if (more > 0) {
-                        sidebarLines.add(SidebarLine.of(decode(mcPlayer, "<white>- " + more + " more...", resolver)));
+                        sidebarLines.add(SidebarLine.of(LegacyAdventureUtil.decode("<white>- " + more + " more...")));
                     }
                 }
                 continue;
@@ -85,23 +95,17 @@ public class ScoreboardProvider extends PlaceholderProvider implements SidebarPr
 
     private List<String> getScoreboardLines() {
         ScoreboardConfig config = Config.getScoreboardConfig();
-        List<String> lines = new ArrayList<>();
         if (!pluginHookManager.getChunkyHook().isCompleted()) {
-            lines = config.getScoreboard().getLoadChunk();
-        } else {
-            switch (gameManager.getRegistry().getState()) {
-                case LOBBY -> lines = config.getScoreboard().getLobby();
-                case SCATTERING -> lines = config.getScoreboard().getScatter();
-                case ENDING -> lines = config.getScoreboard().getEnd();
-                case INGAME -> {
-                    if (gameManager.getGame().getSetting().getTeamSize() > 1) {
-                        lines = config.getScoreboard().getGameTeam();
-                    } else {
-                        lines = config.getScoreboard().getGameFFA();
-                    }
-                }
-            }
+            return config.getScoreboard().getLoadChunk();
         }
-        return lines;
+        return switch (gameManager.getRegistry().getState()) {
+            case LOBBY -> config.getScoreboard().getLobby();
+            case SCATTERING -> config.getScoreboard().getScatter();
+            case ENDING -> config.getScoreboard().getEnd();
+            case INGAME ->
+                gameManager.getGame().getSetting().getTeamSize() > 1
+                        ? config.getScoreboard().getGameTeam()
+                        : config.getScoreboard().getGameFFA();
+        };
     }
 }

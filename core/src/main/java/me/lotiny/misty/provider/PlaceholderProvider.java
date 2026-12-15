@@ -51,7 +51,14 @@ public abstract class PlaceholderProvider {
         TagResolver.Builder tagResolver = TagResolver.builder();
         GameRegistry registry = gameManager.getRegistry();
 
-        tagResolver.resolver(parsed("players", registry.getAlivePlayers().size()));
+        int aliveCount = 0;
+        for (Boolean alive : registry.getPlayers().values()) {
+            if (Boolean.TRUE.equals(alive)) {
+                aliveCount++;
+            }
+        }
+
+        tagResolver.resolver(parsed("players", aliveCount));
         tagResolver.resolver(parsed("total_players", registry.getPlayers().size()));
         tagResolver.resolver(parsed("host", registry.getHostName()));
         tagResolver.resolver(parsed("border", gameManager.getGame().getSetting().getBorderSize()));
@@ -72,7 +79,7 @@ public abstract class PlaceholderProvider {
                 Config.getScoreboardConfig().getScoreboard().getPlaceholder();
         addStartTimerTag(tagResolver, placeholder, registry);
         addNoCleanTag(tagResolver, placeholder, player);
-        addDoNotDisturbTag(tagResolver, placeholder, player);
+        addDoNotDisturbTag(tagResolver, placeholder, team);
         addChunkLoaderTag(tagResolver);
         addScatterTag(tagResolver, registry);
 
@@ -106,11 +113,8 @@ public abstract class PlaceholderProvider {
     }
 
     private void addDoNotDisturbTag(
-            TagResolver.Builder tagResolver, ScoreboardConfig.Placeholder placeholder, Player player) {
-        if (scenarioManager.isEnabled("Do Not Disturb")) {
-            Team team = UHCUtils.getTeam(player);
-            if (team == null) return;
-
+            TagResolver.Builder tagResolver, ScoreboardConfig.Placeholder placeholder, Team team) {
+        if (team != null && scenarioManager.isEnabled("Do Not Disturb")) {
             CombatCooldown cooldown = team.getStorage().getOrNull(KeyEx.COMBAT_COOLDOWN_KEY);
             if (cooldown == null) return;
 
@@ -136,9 +140,10 @@ public abstract class PlaceholderProvider {
     }
 
     private void addScatterTag(TagResolver.Builder tagResolver, GameRegistry registry) {
-        int scatterPercent = Math.round((float) registry.getPlayersScattered().size()
-                / registry.getPlayers().size()
-                * 100);
+        int totalPlayers = registry.getPlayers().size();
+        int scatterPercent = totalPlayers == 0
+                ? 0
+                : Math.round((float) registry.getPlayersScattered().size() / totalPlayers * 100);
         tagResolver.resolver(parsed("scatter_percentage", scatterPercent + "%"));
     }
 
