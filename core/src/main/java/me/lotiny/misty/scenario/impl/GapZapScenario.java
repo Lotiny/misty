@@ -2,6 +2,7 @@ package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.events.player.PlayerDamageEvent;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.scenario.Scenario;
 import org.bukkit.entity.Player;
@@ -19,7 +20,7 @@ public class GapZapScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.GOLD_NUGGET)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7When you take damage while you have regeneration", "&7effect the effect will be cancel.")
                 .build();
     }

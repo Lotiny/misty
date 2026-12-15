@@ -1,6 +1,7 @@
 package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.event.PlayerScatterEvent;
 import me.lotiny.misty.api.scenario.Scenario;
@@ -21,7 +22,7 @@ public class PuppyPowerScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.BONE)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7Player start with 64 rotten flesh, 64 bone and", "&764 wolf spawn egg.")
                 .build();
     }

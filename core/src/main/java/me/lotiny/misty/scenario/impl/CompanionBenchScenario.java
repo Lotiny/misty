@@ -3,6 +3,7 @@ package me.lotiny.misty.scenario.impl;
 import com.cryptomorin.xseries.XBlock;
 import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.event.PlayerScatterEvent;
 import me.lotiny.misty.api.scenario.Scenario;
@@ -40,7 +41,7 @@ public class CompanionBenchScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.CRAFTING_TABLE)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore(
                         "&7You will get a Crafting Table at the game start",
                         "&7you cannot craft another crafting table or use",

@@ -1,6 +1,7 @@
 package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.scenario.annotations.IncompatibleWith;
@@ -21,7 +22,7 @@ public class AbsorptionlessScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.GOLDEN_APPLE)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7You cannot get Absorption effect.")
                 .build();
     }

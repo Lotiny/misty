@@ -4,6 +4,7 @@ import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;
 import com.cryptomorin.xseries.XTag;
 import io.fairyproject.Fairy;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.config.Config;
@@ -38,7 +39,7 @@ public class ForbiddenAlchemyScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.BREWING_STAND)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7Mining a Redstone Ore has a chance to drop", "&7a brewing ingredient.")
                 .build();
     }

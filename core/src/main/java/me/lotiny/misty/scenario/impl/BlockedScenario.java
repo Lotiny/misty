@@ -2,6 +2,7 @@ package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.metadata.Metadata;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.metadata.MetadataKey;
 import io.fairyproject.metadata.MetadataMap;
@@ -27,7 +28,7 @@ public class BlockedScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.BRICKS)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7You cannot break block that you placed!")
                 .build();
     }

@@ -2,6 +2,7 @@ package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XBlock;
 import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.utils.Message;
@@ -23,7 +24,7 @@ public class BetterEnchantScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.ENCHANTED_BOOK)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore(
                         "&7When you left-click the enchanting table",
                         "&7while holding enchanted book the enchant will",

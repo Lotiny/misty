@@ -39,7 +39,7 @@ public class TrackerScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.COMPASS)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore(
                         "&7When PVP Enabled all players will receive a Tracker Compass",
                         "&7that track closest player location.")

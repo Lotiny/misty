@@ -1,6 +1,7 @@
 package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.scenario.Scenario;
 import org.bukkit.event.EventHandler;
@@ -17,7 +18,7 @@ public class DoubleExpScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.EXPERIENCE_BOTTLE)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7The experience you get from everything is doubled.")
                 .build();
     }

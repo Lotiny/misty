@@ -1,6 +1,7 @@
 package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.scenario.annotations.IncompatibleWith;
@@ -22,7 +23,7 @@ public class SwitcherooScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.BOW)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore(
                         "&7Everytime you shoot an arrow and hit the player",
                         "&7you and that player will switch the location.")

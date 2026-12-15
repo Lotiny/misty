@@ -2,6 +2,7 @@ package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.events.player.PlayerDamageByPlayerEvent;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.utils.PlayerUtils;
@@ -20,7 +21,7 @@ public class CupidScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.BOW)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7Every time you shoot and hit a player with your", "&7bow, you gain 1% of your health back.")
                 .build();
     }

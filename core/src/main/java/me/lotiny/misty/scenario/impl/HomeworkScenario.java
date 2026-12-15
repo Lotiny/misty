@@ -4,6 +4,7 @@ import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;
 import io.fairyproject.Fairy;
 import io.fairyproject.bukkit.metadata.Metadata;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.metadata.MetadataKey;
@@ -42,7 +43,7 @@ public class HomeworkScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.WRITABLE_BOOK)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore(
                         "&7Every 10 minutes player will get assigned item",
                         "&7you much collect and have it in inventory.",

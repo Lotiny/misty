@@ -66,7 +66,7 @@ public class CustomCraftScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.CRAFTING_TABLE)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7Added Custom Craft to the game!", "&7You can view the recipes by /recipes")
                 .build();
     }

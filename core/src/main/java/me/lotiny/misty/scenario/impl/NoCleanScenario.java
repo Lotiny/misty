@@ -4,6 +4,7 @@ import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.events.player.PlayerDamageByPlayerEvent;
 import io.fairyproject.bukkit.events.player.PlayerDamageEvent;
 import io.fairyproject.bukkit.metadata.Metadata;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.metadata.MetadataKey;
 import me.lotiny.misty.api.scenario.Scenario;
@@ -27,7 +28,7 @@ public class NoCleanScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.DIAMOND_SWORD)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7When you get a kill you will take no damage for 20 seconds.")
                 .build();
     }

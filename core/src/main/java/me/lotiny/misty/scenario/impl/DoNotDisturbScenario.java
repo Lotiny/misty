@@ -2,6 +2,7 @@ package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.events.player.PlayerDamageByPlayerEvent;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import me.lotiny.misty.api.game.GameManager;
@@ -26,7 +27,7 @@ public class DoNotDisturbScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.RED_BED)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore(
                         "&7If you hit a player, it will lock you with that",
                         "&7player or team for 30 seconds. Every time you hit",

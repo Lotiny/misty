@@ -1,6 +1,7 @@
 package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.mc.scheduler.MCSchedulers;
 import me.lotiny.misty.api.scenario.Scenario;
@@ -25,7 +26,7 @@ public class WebcageScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.COBWEB)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7Whenever a player dies, a sphere of cobwebs", "&7will spawn on where the player has died.")
                 .build();
     }

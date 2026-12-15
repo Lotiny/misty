@@ -3,6 +3,7 @@ package me.lotiny.misty.scenario.impl;
 import com.cryptomorin.xseries.XBlock;
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.metadata.Metadata;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.metadata.MetadataKey;
 import me.lotiny.misty.api.scenario.Scenario;
@@ -30,7 +31,7 @@ public class SafelootScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.LEVER)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7The Timebomb chest will be locked to the killer.")
                 .build();
     }

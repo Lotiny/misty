@@ -3,6 +3,7 @@ package me.lotiny.misty.scenario.impl;
 import com.cryptomorin.xseries.XBlock;
 import com.cryptomorin.xseries.XEntityType;
 import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.scenario.Scenario;
 import org.bukkit.block.Block;
@@ -22,7 +23,7 @@ public class FrozenInTimeScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.ICE)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore(
                         "&7Water and Lava will not flow.",
                         "&7Sand and Gravel will not fall from gravity.",

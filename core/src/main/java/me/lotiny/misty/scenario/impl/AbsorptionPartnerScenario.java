@@ -2,6 +2,7 @@ package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XPotion;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.util.ConditionUtils;
 import me.lotiny.misty.api.scenario.Scenario;
@@ -28,7 +29,7 @@ public class AbsorptionPartnerScenario extends Scenario {
     @Override
     public ItemStack getIcon() {
         return ItemBuilder.of(XMaterial.GOLDEN_CARROT)
-                .name("&b" + getName())
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + getName()))
                 .lore("&7Whenever you eat a golden apple, your teammate", "&7will gain an absorption heart.")
                 .build();
     }

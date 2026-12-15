@@ -3,6 +3,7 @@ package me.lotiny.misty.provider.menus.staff;
 import io.fairyproject.bukkit.gui.Gui;
 import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.gui.pane.PaginatedPane;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import me.lotiny.misty.api.game.GameManager;
@@ -70,7 +71,7 @@ public class ScenariosAdminMenu extends MistyPaginatedMenu {
     private ItemStack buildScenarioItem(Scenario scenario) {
         ItemBuilder item = ItemBuilder.of(scenario.getIcon());
 
-        item.name("&b" + scenario.getName());
+        item.name(LegacyAdventureUtil.decode("<#74D2ED>" + scenario.getName()));
         item.lore(getToggleLore(scenario.isEnabled()));
 
         return item.build();
