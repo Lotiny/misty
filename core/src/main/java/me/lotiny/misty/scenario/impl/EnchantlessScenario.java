@@ -3,7 +3,6 @@ package me.lotiny.misty.scenario.impl;
 import com.cryptomorin.xseries.XBlock;
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.scenario.Scenario;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -41,7 +40,7 @@ public class EnchantlessScenario extends Scenario {
                     || XBlock.isSimilar(block, XMaterial.DAMAGED_ANVIL)
                     || XBlock.isSimilar(block, XMaterial.ENCHANTING_TABLE)) {
                 event.setCancelled(true);
-                player.sendMessage(CC.RED + "You can't use this while Enchantless Scenario is enabled.");
+                player.sendRichMessage("<red>You can't use this while Enchantless Scenario is enabled.");
             }
         }
     }

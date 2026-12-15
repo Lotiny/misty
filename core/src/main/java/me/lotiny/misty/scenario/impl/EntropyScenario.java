@@ -46,10 +46,10 @@ public class EntropyScenario extends Scenario {
 
                     if (levels > 0) {
                         player.setLevel(levels - 1);
-                        player.sendMessage(Message.ENTROPY_LEVEL);
+                        player.sendRichMessage(Message.ENTROPY_LEVEL);
                     } else {
                         player.setHealth(0);
-                        player.sendMessage(Message.ENTROPY_DEAD);
+                        player.sendRichMessage(Message.ENTROPY_DEAD);
                     }
                 }
             }

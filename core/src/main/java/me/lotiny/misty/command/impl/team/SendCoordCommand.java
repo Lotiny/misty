@@ -20,7 +20,7 @@ public class SendCoordCommand extends AbstractCommand {
             Team team = UHCUtils.getTeam(player);
 
             if (team == null) {
-                player.sendMessage(Message.TEAM_NOT_IN_TEAM);
+                player.sendRichMessage(Message.TEAM_NOT_IN_TEAM);
                 return;
             }
 

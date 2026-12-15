@@ -7,7 +7,6 @@ import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.gui.pane.PaginatedPane;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameSetting;
 import me.lotiny.misty.api.scenario.Scenario;
@@ -66,7 +65,8 @@ public class SaveConfigsMenu extends MistyPaginatedMenu {
                     if (!player.hasPermission(Permission.HOST_PERMISSION)) return;
                     if (clickType.isLeftClick()) {
                         gameManager.loadGame(setting.getConfigId());
-                        player.sendMessage(CC.translate("&eYou've loaded game &b" + setting.getConfigName() + "&e."));
+                        player.sendRichMessage(
+                                "<yellow>You've loaded game <aqua>" + setting.getConfigName() + "<yellow>.");
                         player.closeInventory();
                     } else if (clickType.isRightClick()) {
                         new ConfigEditorMenu(setting).open(player);
@@ -109,7 +109,7 @@ public class SaveConfigsMenu extends MistyPaginatedMenu {
         gameManager.saveGame(newSetting);
 
         PlayerUtils.playSound(player, XSound.ENTITY_EXPERIENCE_ORB_PICKUP);
-        player.sendMessage(CC.GREEN + "Created new config!");
+        player.sendRichMessage("<green>Created new config!");
         player.closeInventory();
     }
 

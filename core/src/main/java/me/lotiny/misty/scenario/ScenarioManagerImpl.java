@@ -5,7 +5,6 @@ import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.log.Log;
-import io.fairyproject.util.CC;
 import lombok.Getter;
 import me.lotiny.misty.api.game.ConfigType;
 import me.lotiny.misty.api.game.GameManager;
@@ -133,7 +132,7 @@ public class ScenarioManagerImpl implements ScenarioManager {
             IncompatibleWith annotation = scenario.getClass().getAnnotation(IncompatibleWith.class);
             Scenario conflict = getTargetScenario(annotation.value(), true);
             if (conflict != null) {
-                sender.sendMessage(CC.RED + "You cannot enable " + scenario.getName() + " while " + conflict.getName()
+                sender.sendRichMessage("<red>You cannot enable " + scenario.getName() + " while " + conflict.getName()
                         + " is active.");
                 return;
             }
@@ -143,22 +142,22 @@ public class ScenarioManagerImpl implements ScenarioManager {
             Required annotation = scenario.getClass().getAnnotation(Required.class);
             Scenario dependency = getTargetScenario(annotation.value(), false);
             if (dependency != null) {
-                sender.sendMessage(
-                        CC.RED + scenario.getName() + " requires " + dependency.getName() + " to be enabled first.");
+                sender.sendRichMessage(
+                        "<red>" + scenario.getName() + " requires " + dependency.getName() + " to be enabled first.");
                 return;
             }
         }
 
         if (scenario.equals(SkyHighScenario.class)
                 && gameManager.getGame().getSetting().getBorderSize() <= 500) {
-            sender.sendMessage(CC.RED + scenario.getName()
+            sender.sendRichMessage("<red>" + scenario.getName()
                     + " scenario can't enabled while starting border size is lower than 500x500.");
             return;
         }
 
         if ((scenario.equals(BackpacksScenario.class) || scenario.equals(AbsorptionPartnerScenario.class))
                 && gameManager.getGame().getSetting().getTeamSize() == 1) {
-            sender.sendMessage(CC.RED + scenario.getName() + " scenario can only enable in Team game.");
+            sender.sendRichMessage("<red>" + scenario.getName() + " scenario can only enable in Team game.");
             return;
         }
 

@@ -7,7 +7,6 @@ import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.command.annotation.CommandPresence;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.command.AbstractCommand;
 import me.lotiny.misty.command.MistyPresenceProvider;
@@ -30,10 +29,10 @@ public class HologramCommand extends AbstractCommand {
     public void onHelp(CommandContext context) {
         context.sendMessage(
                 MessageType.INFO,
-                CC.CHAT_BAR,
+                Message.CHAT_BAR,
                 "&b/uhcholo create <leaderboard> &7- &fCreate a leaderboard hologram",
                 "&b/uhcholo delete <leaderboard> &7- &fDelete a leaderboard hologram",
-                CC.CHAT_BAR);
+                Message.CHAT_BAR);
     }
 
     @Command("create")
@@ -50,7 +49,7 @@ public class HologramCommand extends AbstractCommand {
                         hologram.spawn();
                     });
 
-            player.sendMessage(Message.HOLOGRAM_CREATE.replace("<type>", leaderboard.getDisplayName()));
+            player.sendRichMessage(Message.HOLOGRAM_CREATE.replace("<type>", leaderboard.getDisplayName()));
         });
     }
 
@@ -63,7 +62,7 @@ public class HologramCommand extends AbstractCommand {
             storageRegistry.getLeaderboardHologramStorage().delete(hologram);
             hologram.remove();
 
-            player.sendMessage(Message.HOLOGRAM_DELETE.replace("<type>", leaderboard.getDisplayName()));
+            player.sendRichMessage(Message.HOLOGRAM_DELETE.replace("<type>", leaderboard.getDisplayName()));
         });
     }
 }

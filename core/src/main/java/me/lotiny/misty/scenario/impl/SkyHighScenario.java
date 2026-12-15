@@ -5,7 +5,6 @@ import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.event.BorderShrunkEvent;
 import me.lotiny.misty.api.event.PlayerScatterEvent;
 import me.lotiny.misty.api.game.GameManager;
@@ -85,8 +84,8 @@ public class SkyHighScenario extends Scenario {
                                 gameManager.getRegistry().getAlivePlayers().forEach(uuid -> {
                                     Player player = Bukkit.getPlayer(uuid);
                                     if (player != null && player.getLocation().getY() <= 150) {
-                                        player.sendMessage(
-                                                CC.RED + CC.BOLD + "Please go above Y:150 to prevent this damage.");
+                                        player.sendRichMessage(
+                                                "<red><bold>Please go above Y:150 to prevent this damage.");
                                         player.damage(1);
                                     }
                                 });

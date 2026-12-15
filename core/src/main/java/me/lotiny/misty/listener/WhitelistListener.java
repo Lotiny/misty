@@ -2,6 +2,7 @@ package me.lotiny.misty.listener;
 
 import io.fairyproject.bukkit.events.BukkitEventFilter;
 import io.fairyproject.bukkit.events.BukkitEventNode;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.container.PreDestroy;
@@ -41,7 +42,8 @@ public class WhitelistListener {
             }
 
             if (message != null) {
-                event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, message);
+                event.disallow(
+                        AsyncPlayerPreLoginEvent.Result.KICK_OTHER, LegacyAdventureUtil.decodeAndLegacy(message));
                 return;
             }
 

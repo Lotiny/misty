@@ -5,7 +5,6 @@ import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.mc.MCPlayer;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameSetting;
@@ -42,12 +41,12 @@ public class LookingForTeamCommand extends AbstractCommand {
             if (setting.getTeamSize() == 1
                     || scenarioManager.isEnabled("Red vs Blue")
                     || scenarioManager.isEnabled("Love At First Sight")) {
-                player.sendMessage(Message.TEAM_DISABLED);
+                player.sendRichMessage(Message.TEAM_DISABLED);
                 return;
             }
 
             if (gameState == GameState.ENDING || gameState == GameState.SCATTERING) {
-                player.sendMessage(Message.WRONG_STATE);
+                player.sendRichMessage(Message.WRONG_STATE);
                 return;
             }
 
@@ -58,7 +57,7 @@ public class LookingForTeamCommand extends AbstractCommand {
                 sendLookingForTeamMessage(player);
             } else {
                 if (team.getMembers(true).size() >= maxTeamSize) {
-                    player.sendMessage(Message.TEAM_FULL);
+                    player.sendRichMessage(Message.TEAM_FULL);
                     return;
                 }
 
@@ -70,7 +69,7 @@ public class LookingForTeamCommand extends AbstractCommand {
 
     private void sendLookingForTeamMessage(Player player) {
         Component component = Component.text()
-                .append(LegacyAdventureUtil.decode(CC.CHAT_BAR))
+                .append(LegacyAdventureUtil.decode(Message.CHAT_BAR))
                 .appendNewline()
                 .append(LegacyAdventureUtil.decode("&2&lLooking For Team!"))
                 .appendNewline()
@@ -78,7 +77,7 @@ public class LookingForTeamCommand extends AbstractCommand {
                 .appendNewline()
                 .append(LegacyAdventureUtil.decode("&7Click to invite this player &a[Invite]"))
                 .appendNewline()
-                .append(LegacyAdventureUtil.decode(CC.CHAT_BAR))
+                .append(LegacyAdventureUtil.decode(Message.CHAT_BAR))
                 .clickEvent(ClickEvent.runCommand("/team invite " + player.getName()))
                 .hoverEvent(HoverEvent.showText(
                         Component.text("Click to invite this player to your team", NamedTextColor.GREEN)))
@@ -94,7 +93,7 @@ public class LookingForTeamCommand extends AbstractCommand {
 
     private void sendLookingForTeammateMessage(Player player, int remainingSpots) {
         Component component = Component.text()
-                .append(LegacyAdventureUtil.decode(CC.CHAT_BAR))
+                .append(LegacyAdventureUtil.decode(Message.CHAT_BAR))
                 .appendNewline()
                 .append(LegacyAdventureUtil.decode("&2&lLooking For Team!"))
                 .appendNewline()
@@ -103,7 +102,7 @@ public class LookingForTeamCommand extends AbstractCommand {
                 .appendNewline()
                 .append(LegacyAdventureUtil.decode("&7Click to request to join this team &a[Request]"))
                 .appendNewline()
-                .append(LegacyAdventureUtil.decode(CC.CHAT_BAR))
+                .append(LegacyAdventureUtil.decode(Message.CHAT_BAR))
                 .clickEvent(ClickEvent.runCommand("/team request " + player.getName()))
                 .hoverEvent(HoverEvent.showText(Component.text("Click to request to join", NamedTextColor.GREEN)))
                 .asComponent();

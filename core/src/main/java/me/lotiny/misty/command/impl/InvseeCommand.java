@@ -4,7 +4,6 @@ import io.fairyproject.bukkit.command.event.BukkitCommandContext;
 import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.command.AbstractCommand;
 import me.lotiny.misty.provider.menus.staff.InspectMenu;
@@ -20,7 +19,7 @@ public class InvseeCommand extends AbstractCommand {
     public void onCommand(BukkitCommandContext context, @Arg("target") Player target) {
         mustBePlayer(context, player -> {
             if (!UHCUtils.isAlive(player.getUniqueId())) {
-                player.sendMessage(CC.translate("&cYou must be in spectator mode to use this command."));
+                player.sendRichMessage("<red>You must be in spectator mode to use this command.");
                 return;
             }
 

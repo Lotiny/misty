@@ -7,7 +7,6 @@ import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.command.annotation.CommandPresence;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.scenario.ScenarioManager;
 import me.lotiny.misty.api.team.Team;
@@ -34,12 +33,12 @@ public class RvbCommand extends AbstractCommand {
     public void onHelp(CommandContext context) {
         context.sendMessage(
                 MessageType.INFO,
-                CC.CHAT_BAR,
+                Message.CHAT_BAR,
                 "&b/rvb red <player> &7- &fAssign a player to be the red team captain",
                 "&b/rvb blue <player> &7- &fAssign a player to be the blue team captain",
                 "&b/rvb reset &7- &fReset the team captains",
                 "&b/rvb info &7- &fGet information about the team captains",
-                CC.CHAT_BAR);
+                Message.CHAT_BAR);
     }
 
     @Command("red")
@@ -102,9 +101,9 @@ public class RvbCommand extends AbstractCommand {
 
         context.sendMessage(
                 MessageType.INFO,
-                CC.CHAT_BAR,
+                Message.CHAT_BAR,
                 "&bRed Team Captain: &f" + redCaptainName,
                 "&bBlue Team Captain: &f" + blueCaptainName,
-                CC.CHAT_BAR);
+                Message.CHAT_BAR);
     }
 }

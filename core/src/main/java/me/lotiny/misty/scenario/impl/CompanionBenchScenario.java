@@ -4,7 +4,6 @@ import com.cryptomorin.xseries.XBlock;
 import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.event.PlayerScatterEvent;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.utils.ItemStackUtils;
@@ -95,13 +94,13 @@ public class CompanionBenchScenario extends Scenario {
                 .get(player.getUniqueId())
                 .equals(block.getLocation().toString())) {
             event.setCancelled(true);
-            player.sendMessage(CC.RED + "You can't break Crafting Table that isn't your own.");
+            player.sendRichMessage("<red>You can't break Crafting Table that isn't your own.");
             return;
         }
 
         if (inventory.firstEmpty() == -1) {
             event.setCancelled(true);
-            player.sendMessage(CC.RED + "Your inventory is full!");
+            player.sendRichMessage("<red>Your inventory is full!");
             return;
         }
 
@@ -118,7 +117,7 @@ public class CompanionBenchScenario extends Scenario {
         if (event.getItemDrop().getItemStack().getType() != XMaterial.CRAFTING_TABLE.get()) return;
 
         event.setCancelled(true);
-        player.sendMessage(CC.RED + "You can't drop your Crafting Table.");
+        player.sendRichMessage("<red>You can't drop your Crafting Table.");
     }
 
     @EventHandler
@@ -131,7 +130,7 @@ public class CompanionBenchScenario extends Scenario {
             if (XBlock.isSimilar(block, XMaterial.CRAFTING_TABLE)) {
                 if (!this.workBenchLocation.containsKey(player.getUniqueId())) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.RED + "You can't use other Crafting Table.");
+                    player.sendRichMessage("<red>You can't use other Crafting Table.");
                     return;
                 }
 
@@ -139,7 +138,7 @@ public class CompanionBenchScenario extends Scenario {
                         .get(player.getUniqueId())
                         .equals(block.getLocation().toString())) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.RED + "You can't use other Crafting Table.");
+                    player.sendRichMessage("<red>You can't use other Crafting Table.");
                 }
             }
         }

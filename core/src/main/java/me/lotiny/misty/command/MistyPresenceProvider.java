@@ -1,9 +1,9 @@
 package me.lotiny.misty.command;
 
 import io.fairyproject.bukkit.command.event.BukkitCommandContext;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.command.MessageType;
 import io.fairyproject.command.PresenceProvider;
-import io.fairyproject.util.CC;
 
 public class MistyPresenceProvider implements PresenceProvider<BukkitCommandContext> {
 
@@ -14,16 +14,14 @@ public class MistyPresenceProvider implements PresenceProvider<BukkitCommandCont
 
     @Override
     public void sendMessage(BukkitCommandContext commandContext, MessageType messageType, String... messages) {
-        String color;
-
-        switch (messageType) {
-            case WARN -> color = CC.GOLD;
-            case ERROR -> color = CC.RED;
-            default -> color = CC.AQUA;
-        }
+        String color = switch (messageType) {
+            case WARN -> "<gold>";
+            case ERROR -> "<red>";
+            default -> "<aqua>";
+        };
 
         for (String message : messages) {
-            commandContext.getSender().sendMessage(color + CC.translate(message));
+            commandContext.getSender().sendRichMessage(color + LegacyAdventureUtil.fromLegacy(message, '&'));
         }
     }
 }

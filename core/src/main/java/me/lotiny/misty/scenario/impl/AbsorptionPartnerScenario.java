@@ -47,7 +47,8 @@ public class AbsorptionPartnerScenario extends Scenario {
                         ConditionUtils.notNull(effect, "Failed to create Potion Effect");
 
                         member.addPotionEffect(effect);
-                        member.sendMessage("&aYou have received an absorption heart from " + player.getName() + "!");
+                        member.sendRichMessage(
+                                "<green>You have received an absorption heart from " + player.getName() + "!");
                     }
                 }
             }

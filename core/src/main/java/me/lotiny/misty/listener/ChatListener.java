@@ -3,12 +3,12 @@ package me.lotiny.misty.listener;
 import io.fairyproject.bukkit.events.BukkitEventFilter;
 import io.fairyproject.bukkit.events.BukkitEventNode;
 import io.fairyproject.bukkit.metadata.Metadata;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.container.PreDestroy;
 import io.fairyproject.event.EventNode;
 import io.fairyproject.metadata.MetadataMap;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameSetting;
@@ -55,9 +55,9 @@ public class ChatListener {
     @PostInitialize
     public void onPostInit() {
         MainConfig config = Config.getMainConfig();
-        this.teamPrefix = CC.translate(config.getChatPrefix().getTeamPrefix());
-        this.hostPrefix = CC.translate(config.getChatPrefix().getHostPrefix());
-        this.modPrefix = CC.translate(config.getChatPrefix().getModPrefix());
+        this.teamPrefix = LegacyAdventureUtil.fromLegacy(config.getChatPrefix().getTeamPrefix(), '&');
+        this.hostPrefix = LegacyAdventureUtil.fromLegacy(config.getChatPrefix().getHostPrefix(), '&');
+        this.modPrefix = LegacyAdventureUtil.fromLegacy(config.getChatPrefix().getModPrefix(), '&');
 
         this.chatFormat = config.getChatFormat().isEnabled();
 
@@ -119,7 +119,7 @@ public class ChatListener {
 
         if (!player.hasPermission(Permission.HOST_PERMISSION)) {
             event.setCancelled(true);
-            player.sendMessage(Message.CHAT_DISABLED);
+            player.sendRichMessage(Message.CHAT_DISABLED);
             return true;
         }
 
@@ -171,6 +171,6 @@ public class ChatListener {
                 .replace("<suffix>", rankSuffix)
                 .replace("<message>", event.getMessage());
 
-        event.setFormat(pluginHookManager.replace(player, chatFormat));
+        event.setFormat(LegacyAdventureUtil.decodeAndLegacy(pluginHookManager.replace(player, chatFormat)));
     }
 }

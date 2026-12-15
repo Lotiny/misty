@@ -7,7 +7,6 @@ import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.command.annotation.CommandPresence;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.profile.Profile;
 import me.lotiny.misty.api.profile.stats.StatType;
@@ -32,13 +31,13 @@ public class DataCommand extends AbstractCommand {
     public void onHelp(CommandContext context) {
         context.sendMessage(
                 MessageType.INFO,
-                CC.CHAT_BAR,
+                Message.CHAT_BAR,
                 "&b/data wipe &7- &fReset all players data",
                 "&b/data reset <player> &7- &fReset player data",
                 "&b/data add <player> <data> <amount> &7- &fAdd player data",
                 "&b/data remove <player> <data> <amount> &7- &fRemove player data",
                 "&b/data set <player> <data> <amount> &7- &fSet player data",
-                CC.CHAT_BAR);
+                Message.CHAT_BAR);
     }
 
     @Command("wipe")

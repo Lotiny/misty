@@ -1,11 +1,11 @@
 package me.lotiny.misty.hook;
 
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.log.Log;
 import io.fairyproject.mc.MCPlayer;
-import io.fairyproject.util.CC;
 import lombok.Getter;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.hook.impl.apollo.ApolloHook;
@@ -75,11 +75,8 @@ public class PluginHookManager {
     }
 
     public String replace(Player player, String message) {
-        if (placeholderApi == null) {
-            return CC.translate(message);
-        } else {
-            return CC.translate(placeholderApi.replace(MCPlayer.from(player), message));
-        }
+        String replaced = placeholderApi == null ? message : placeholderApi.replace(MCPlayer.from(player), message);
+        return LegacyAdventureUtil.fromLegacy(replaced, '&');
     }
 
     private boolean hasPlugin(String plugin) {

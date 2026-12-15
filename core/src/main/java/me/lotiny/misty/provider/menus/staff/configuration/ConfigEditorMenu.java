@@ -7,7 +7,6 @@ import io.fairyproject.bukkit.gui.Gui;
 import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameSetting;
@@ -89,7 +88,7 @@ public class ConfigEditorMenu extends MistyMenu {
         config.save();
 
         PlayerUtils.playSound(player, XSound.ENTITY_EXPERIENCE_ORB_PICKUP);
-        player.sendMessage(Message.CONFIG_EDIT_NAME.replace("<name>", name));
+        player.sendRichMessage(Message.CONFIG_EDIT_NAME.replace("<name>", name));
     }
 
     private MenuItem buildDefaultButton() {
@@ -107,9 +106,8 @@ public class ConfigEditorMenu extends MistyMenu {
                 (player, clickType) -> {
                     if (!player.hasPermission(Permission.HOST_PERMISSION)) return;
                     if (setting.isDef()) {
-                        player.sendMessage(
-                                CC.RED
-                                        + "You have to set other configuration to the default config, and this will no longer be the default config.");
+                        player.sendRichMessage(
+                                "<red>You have to set other configuration to the default config, and this will no longer be the default config.");
                         return;
                     }
 

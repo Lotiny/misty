@@ -163,7 +163,7 @@ public class StartTask extends AbstractScheduleTask {
 
     private void handlePlayerScattering(Player player, World world, int borderSize) {
         if (gameManager.getRegistry().isClearChat()) {
-            player.sendMessage(this.clearChatString);
+            player.sendRichMessage(this.clearChatString);
         }
 
         Players.clear(player);

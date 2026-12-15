@@ -1,11 +1,11 @@
 package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.mc.scheduler.MCSchedulers;
 import io.fairyproject.scheduler.ScheduledTask;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.event.GracePeriodEndEvent;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.scenario.Scenario;
@@ -107,7 +107,7 @@ public class TrackerScenario extends Scenario {
     private void changeItemName(ItemStack stack, String name) {
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(CC.translate(name));
+            meta.setDisplayName(LegacyAdventureUtil.decodeAndLegacy(name));
             stack.setItemMeta(meta);
         }
     }

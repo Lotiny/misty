@@ -1,11 +1,14 @@
 package me.lotiny.misty.utils;
 
-import io.fairyproject.util.CC;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import lombok.experimental.UtilityClass;
 import me.lotiny.misty.config.Config;
 
 @UtilityClass
 public class Message {
+
+    public final String CHAT_BAR = "<gray><strikethrough>------------------------------------------------";
+    public final String MENU_BAR = "&7&m------------------------";
 
     public String SET_SPAWN;
     public String CLEAR_LAG;
@@ -323,6 +326,6 @@ public class Message {
             return "";
         }
 
-        return CC.translate(text.replace("<prefix>", prefix != null ? prefix : ""));
+        return LegacyAdventureUtil.fromLegacy(text.replace("<prefix>", prefix != null ? prefix : ""), '&');
     }
 }

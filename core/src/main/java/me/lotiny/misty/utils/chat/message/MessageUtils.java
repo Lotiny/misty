@@ -1,6 +1,6 @@
 package me.lotiny.misty.utils.chat.message;
 
-import io.fairyproject.util.CC;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import lombok.experimental.UtilityClass;
 import org.bukkit.entity.Player;
 
@@ -9,15 +9,15 @@ public class MessageUtils {
 
     public void sendCenteredMessage(Player player, String message) {
         if (message == null || message.isEmpty()) {
-            player.sendMessage("");
+            player.sendRichMessage("");
             return;
         }
 
-        message = CC.translate(message);
-        int messageWidth = calculateTextWidth(message);
+        String formatted = LegacyAdventureUtil.fromLegacy(message, '&');
+        int messageWidth = calculateTextWidth(LegacyAdventureUtil.decodeAndLegacy(formatted));
         String padding = getPadding(messageWidth);
 
-        player.sendMessage(padding + message);
+        player.sendRichMessage(padding + formatted);
     }
 
     public String centeredMessage(String message) {
@@ -25,11 +25,11 @@ public class MessageUtils {
             return "";
         }
 
-        message = CC.translate(message);
-        int messageWidth = calculateTextWidth(message);
+        String formatted = LegacyAdventureUtil.fromLegacy(message, '&');
+        int messageWidth = calculateTextWidth(LegacyAdventureUtil.decodeAndLegacy(formatted));
         String padding = getPadding(messageWidth);
 
-        return padding + message;
+        return padding + formatted;
     }
 
     public String getPadding(int messageWidth) {

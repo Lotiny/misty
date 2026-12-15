@@ -5,7 +5,6 @@ import io.fairyproject.bukkit.gui.Gui;
 import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.registry.GameRegistry;
 import me.lotiny.misty.manager.WorldManager;
@@ -57,7 +56,7 @@ public class WorldEditorMenu extends MistyMenu {
                                         World.Environment.NORMAL,
                                         WorldType.NORMAL);
                             } else {
-                                clickedPlayer.sendMessage(CC.RED + "The UHC world does already exist!");
+                                clickedPlayer.sendRichMessage("<red>The UHC world does already exist!");
                             }
                         }));
 
@@ -75,7 +74,7 @@ public class WorldEditorMenu extends MistyMenu {
                                         gameManager.getRegistry().getUhcWorld(),
                                         gameManager.getGame().getSetting().getBorderSize());
                             } else {
-                                clickedPlayer.sendMessage(CC.RED + "The UHC world does not exist!");
+                                clickedPlayer.sendRichMessage("<red>The UHC world does not exist!");
                             }
                         }));
 
@@ -95,11 +94,11 @@ public class WorldEditorMenu extends MistyMenu {
                                     worldManager.deleteWorld(
                                             gameManager.getRegistry().getUhcWorld());
                                 } else {
-                                    clickedPlayer.sendMessage(
-                                            CC.RED + "Cannot delete world because there are players on it!");
+                                    clickedPlayer.sendRichMessage(
+                                            "<red>Cannot delete world because there are players on it!");
                                 }
                             } else {
-                                clickedPlayer.sendMessage(CC.RED + "The UHC world does not exist!");
+                                clickedPlayer.sendRichMessage("<red>The UHC world does not exist!");
                             }
                         }));
 
@@ -131,8 +130,8 @@ public class WorldEditorMenu extends MistyMenu {
                             worldManager.createWorld(
                                     registry.getNetherWorld(), World.Environment.NETHER, WorldType.NORMAL);
 
-                            clickedPlayer.sendMessage(
-                                    CC.GREEN + "Successfully regenerate game world and nether world!");
+                            clickedPlayer.sendRichMessage(
+                                    "<green>Successfully regenerate game world and nether world!");
 
                             worldManager.loadWorld(
                                     registry.getUhcWorld(),
@@ -154,7 +153,7 @@ public class WorldEditorMenu extends MistyMenu {
                                         World.Environment.NETHER,
                                         WorldType.NORMAL);
                             } else {
-                                clickedPlayer.sendMessage(CC.RED + "The UHC nether does already exist!");
+                                clickedPlayer.sendRichMessage("<red>The UHC nether does already exist!");
                             }
                         }));
 
@@ -173,7 +172,7 @@ public class WorldEditorMenu extends MistyMenu {
                                         gameManager.getGame().getSetting().getBorderSize()
                                                 / worldManager.getNetherScale());
                             } else {
-                                clickedPlayer.sendMessage(CC.RED + "The UHC nether does not exist!");
+                                clickedPlayer.sendRichMessage("<red>The UHC nether does not exist!");
                             }
                         }));
 
@@ -193,11 +192,11 @@ public class WorldEditorMenu extends MistyMenu {
                                     worldManager.deleteWorld(
                                             gameManager.getRegistry().getNetherWorld());
                                 } else {
-                                    clickedPlayer.sendMessage(
-                                            CC.RED + "Cannot delete nether because there are players on it!");
+                                    clickedPlayer.sendRichMessage(
+                                            "<red>Cannot delete nether because there are players on it!");
                                 }
                             } else {
-                                clickedPlayer.sendMessage(CC.RED + "The UHC nether does not exist!");
+                                clickedPlayer.sendRichMessage("<red>The UHC nether does not exist!");
                             }
                         }));
 

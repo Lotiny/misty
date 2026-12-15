@@ -31,7 +31,7 @@ public class LightOutScenario extends Scenario {
 
         if (XBlock.isSimilar(event.getBlock(), XMaterial.TORCH)) {
             event.setCancelled(true);
-            player.sendMessage(Message.SCENARIO_BLOCK_ACTION.replace("<scenario>", this.getName()));
+            player.sendRichMessage(Message.SCENARIO_BLOCK_ACTION.replace("<scenario>", this.getName()));
         }
     }
 }

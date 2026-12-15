@@ -9,7 +9,6 @@ import io.fairyproject.command.annotation.Command;
 import io.fairyproject.command.annotation.CommandPresence;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.mc.MCPlayer;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameState;
@@ -47,7 +46,7 @@ public class TeamCommand extends AbstractCommand {
     public void onHelp(CommandContext context) {
         context.sendMessage(
                 MessageType.INFO,
-                CC.CHAT_BAR,
+                Message.CHAT_BAR,
                 "&b/team create &7- &fCreate team",
                 "&b/team invite <player> &7- &fSend team invite to player",
                 "&b/team list <player> &7- &fView player's team information",
@@ -57,7 +56,7 @@ public class TeamCommand extends AbstractCommand {
                 "&b/team request <player> &7- &fSend request to join the team",
                 "&b/sendcoords &7- &fSend your coordinate to team member",
                 "&b/tc &7- &fToggle team chat",
-                CC.CHAT_BAR);
+                Message.CHAT_BAR);
     }
 
     @Command("create")
@@ -66,12 +65,12 @@ public class TeamCommand extends AbstractCommand {
             if (isTeamDisabled(player)) return;
 
             if (gameManager.getRegistry().getState() != GameState.LOBBY) {
-                player.sendMessage(Message.WRONG_STATE);
+                player.sendRichMessage(Message.WRONG_STATE);
                 return;
             }
 
             if (UHCUtils.getTeam(player) != null) {
-                player.sendMessage(Message.TEAM_ALREADY_IN_TEAM);
+                player.sendRichMessage(Message.TEAM_ALREADY_IN_TEAM);
                 return;
             }
 
@@ -92,20 +91,20 @@ public class TeamCommand extends AbstractCommand {
             Team targetTeam = UHCUtils.getTeam(target);
             if (team.getMembers(false).contains(target.getUniqueId())
                     || targetTeam != null && targetTeam.getMembers(true).size() > 1) {
-                player.sendMessage(Message.TEAM_INVITE_CANT);
+                player.sendRichMessage(Message.TEAM_INVITE_CANT);
                 return;
             }
 
             if (team.getMembers(true).size()
                     >= gameManager.getGame().getSetting().getTeamSize()) {
-                player.sendMessage(Message.TEAM_FULL);
+                player.sendRichMessage(Message.TEAM_FULL);
                 return;
             }
 
             GameRegistry registry = gameManager.getRegistry();
             if (registry.getState() == GameState.INGAME
                     && teamManager.getTeams().size() == 2) {
-                player.sendMessage(Message.WRONG_STATE);
+                player.sendRichMessage(Message.WRONG_STATE);
                 return;
             }
 
@@ -115,7 +114,7 @@ public class TeamCommand extends AbstractCommand {
                         .filter(invitation -> invitation.getInvited().equals(player)
                                 && invitation.getInviter().equals(target))
                         .findFirst()
-                        .ifPresent(teamInvitationImpl -> player.sendMessage(Message.TEAM_INVITE_ALREADY_SEND));
+                        .ifPresent(teamInvitationImpl -> player.sendRichMessage(Message.TEAM_INVITE_ALREADY_SEND));
             }
 
             TeamInvitationImpl invitation = new TeamInvitationImpl(player, target, team);
@@ -132,13 +131,13 @@ public class TeamCommand extends AbstractCommand {
 
             Team team = UHCUtils.getTeam(player);
             if (team != null && team.getMembers(true).size() != 1) {
-                player.sendMessage(Message.TEAM_ALREADY_IN_TEAM);
+                player.sendRichMessage(Message.TEAM_ALREADY_IN_TEAM);
                 return;
             }
 
             List<TeamInvitation> invitations = teamManager.getInvitations();
             if (invitations.isEmpty()) {
-                player.sendMessage(Message.TEAM_JOIN_FAILED);
+                player.sendRichMessage(Message.TEAM_JOIN_FAILED);
                 return;
             }
 
@@ -148,7 +147,7 @@ public class TeamCommand extends AbstractCommand {
                     .findFirst()
                     .orElse(null);
             if (teamInvitation == null) {
-                player.sendMessage(Message.TEAM_JOIN_FAILED);
+                player.sendRichMessage(Message.TEAM_JOIN_FAILED);
                 return;
             }
 
@@ -163,12 +162,12 @@ public class TeamCommand extends AbstractCommand {
 
             Team team = UHCUtils.getTeam(player);
             if (team == null) {
-                player.sendMessage(Message.TEAM_NOT_IN_TEAM);
+                player.sendRichMessage(Message.TEAM_NOT_IN_TEAM);
                 return;
             }
 
             if (gameManager.getRegistry().getState() != GameState.LOBBY) {
-                player.sendMessage(Message.WRONG_STATE);
+                player.sendRichMessage(Message.WRONG_STATE);
                 return;
             }
 
@@ -184,24 +183,24 @@ public class TeamCommand extends AbstractCommand {
     public void onList(BukkitCommandContext context, @Arg("target") Player target) {
         mustBePlayer(context, player -> {
             if (gameManager.getGame().getSetting().getTeamSize() == 1) {
-                player.sendMessage(Message.TEAM_DISABLED);
+                player.sendRichMessage(Message.TEAM_DISABLED);
                 return;
             }
 
             Team team = UHCUtils.getTeam(target);
             if (team == null) {
-                player.sendMessage(Message.TEAM_NOT_IN_TEAM);
+                player.sendRichMessage(Message.TEAM_NOT_IN_TEAM);
                 return;
             }
 
-            player.sendMessage(CC.translate("&aTeam #" + team.getId() + " Members:"));
+            player.sendRichMessage("<green>Team #" + team.getId() + " Members:");
             team.getMembers(false).forEach(uuid -> {
                 Player member = Bukkit.getPlayer(uuid);
                 if (member != null) {
                     if (UHCUtils.isAlive(uuid)) {
-                        player.sendMessage(CC.translate("- &a" + member.getName()));
+                        player.sendRichMessage("- <green>" + member.getName());
                     } else {
-                        player.sendMessage(CC.translate("- &c" + member.getName()));
+                        player.sendRichMessage("- <red>" + member.getName());
                     }
                 }
             });
@@ -215,18 +214,18 @@ public class TeamCommand extends AbstractCommand {
 
             Team team = UHCUtils.getTeam(player);
             if (team == null) {
-                player.sendMessage(Message.TEAM_NOT_IN_TEAM);
+                player.sendRichMessage(Message.TEAM_NOT_IN_TEAM);
                 return;
             }
 
             if (gameManager.getRegistry().getState() != GameState.LOBBY) {
-                player.sendMessage(Message.WRONG_STATE);
+                player.sendRichMessage(Message.WRONG_STATE);
                 return;
             }
 
             boolean isFill = team.getStorage().getOrThrow(TeamEx.TEAM_FILL);
             team.getStorage().put(TeamEx.TEAM_FILL, !isFill);
-            player.sendMessage(isFill ? Message.TEAM_RANDOM_DISABLED : Message.TEAM_RANDOM_ENABLED);
+            player.sendRichMessage(isFill ? Message.TEAM_RANDOM_DISABLED : Message.TEAM_RANDOM_ENABLED);
         });
     }
 
@@ -237,7 +236,7 @@ public class TeamCommand extends AbstractCommand {
 
             Team team = UHCUtils.getTeam(player);
             if (team.getMembers(true).size() > 1) {
-                player.sendMessage(Message.TEAM_ALREADY_IN_TEAM);
+                player.sendRichMessage(Message.TEAM_ALREADY_IN_TEAM);
                 return;
             }
 
@@ -245,29 +244,29 @@ public class TeamCommand extends AbstractCommand {
             if (team == targetTeam) return;
 
             if (targetTeam == null) {
-                player.sendMessage(Message.TEAM_NOT_IN_TEAM);
+                player.sendRichMessage(Message.TEAM_NOT_IN_TEAM);
                 return;
             }
 
             if (targetTeam.getMembers(true).size()
                     >= gameManager.getGame().getSetting().getTeamSize()) {
-                player.sendMessage(Message.TEAM_FULL);
+                player.sendRichMessage(Message.TEAM_FULL);
                 return;
             }
 
-            player.sendMessage(CC.translate("&aYou've send request to join " + target.getName() + "'s team!"));
+            player.sendRichMessage("<green>You've send request to join " + target.getName() + "'s team!");
 
             MCPlayer mcTarget = MCPlayer.from(target);
             if (mcTarget != null) {
                 Component component = Component.text()
-                        .append(LegacyAdventureUtil.decode(CC.CHAT_BAR))
+                        .append(LegacyAdventureUtil.decode(Message.CHAT_BAR))
                         .appendNewline()
                         .append(LegacyAdventureUtil.decode(
                                 "&b" + player.getName() + "&e is requesting to join your team."))
                         .appendNewline()
                         .append(LegacyAdventureUtil.decode("&7Click to invite this player &a[Invite]"))
                         .appendNewline()
-                        .append(LegacyAdventureUtil.decode(CC.CHAT_BAR))
+                        .append(LegacyAdventureUtil.decode(Message.CHAT_BAR))
                         .clickEvent(ClickEvent.runCommand("/team invite " + player.getName()))
                         .hoverEvent(HoverEvent.showText(
                                 Component.text("Click to invite this player", NamedTextColor.GREEN)))
@@ -282,7 +281,7 @@ public class TeamCommand extends AbstractCommand {
         if (gameManager.getGame().getSetting().getTeamSize() == 1
                 || scenarioManager.isEnabled("Red vs Blue")
                 || scenarioManager.isEnabled("Love At First Sight")) {
-            player.sendMessage(Message.TEAM_DISABLED);
+            player.sendRichMessage(Message.TEAM_DISABLED);
             return true;
         }
         return false;

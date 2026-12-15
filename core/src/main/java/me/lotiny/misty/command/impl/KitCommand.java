@@ -6,12 +6,12 @@ import io.fairyproject.command.MessageType;
 import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.command.AbstractCommand;
 import me.lotiny.misty.kit.Kit;
 import me.lotiny.misty.kit.KitManager;
 import me.lotiny.misty.provider.menus.user.KitMenu;
+import me.lotiny.misty.utils.Message;
 
 @InjectableComponent
 @RequiredArgsConstructor
@@ -24,10 +24,10 @@ public class KitCommand extends AbstractCommand {
     public void onHelp(CommandContext context) {
         context.sendMessage(
                 MessageType.INFO,
-                CC.CHAT_BAR,
+                Message.CHAT_BAR,
                 "&b/kit gui &7- &fOpen Kit gui",
                 "&b/kit default <id> &7- &fSet the kit to default kit",
-                CC.CHAT_BAR);
+                Message.CHAT_BAR);
     }
 
     @Command("gui")

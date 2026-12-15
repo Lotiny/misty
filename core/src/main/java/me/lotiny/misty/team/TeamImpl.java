@@ -1,8 +1,8 @@
 package me.lotiny.misty.team;
 
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.data.MetaStorage;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameState;
 import me.lotiny.misty.api.profile.Profile;
@@ -111,7 +111,7 @@ public class TeamImpl implements Team {
         for (UUID member : this.members) {
             Player player = Bukkit.getPlayer(member);
             if (player != null) {
-                player.sendMessage(CC.translate(message));
+                player.sendRichMessage(LegacyAdventureUtil.fromLegacy(message, '&'));
             }
         }
     }

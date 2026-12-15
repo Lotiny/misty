@@ -7,7 +7,6 @@ import io.fairyproject.bukkit.metadata.Metadata;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.metadata.MetadataKey;
-import io.fairyproject.util.CC;
 import io.fairyproject.util.ConditionUtils;
 import io.fairyproject.util.FastRandom;
 import me.lotiny.misty.api.event.PlayerScatterEvent;
@@ -15,6 +14,7 @@ import me.lotiny.misty.api.event.UHCMinuteEvent;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.config.impl.ScenarioConfig;
+import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.scenario.HomeworkUtils;
 import org.bukkit.Bukkit;
@@ -79,10 +79,10 @@ public class HomeworkScenario extends Scenario {
 
             if (player.getInventory().containsAtLeast(xMaterial.parseItem(), amount)) {
                 PlayerUtils.setMaxHealth(player, PlayerUtils.getMaxHealth(player) + 2);
-                player.sendMessage(CC.translate("&e&lYOU DID THE HOMEWORK! &a&lYOU GAIN 1 MORE HEART."));
+                player.sendRichMessage("<yellow><bold>YOU DID THE HOMEWORK! <green><bold>YOU GAIN 1 MORE HEART.");
             } else {
                 PlayerUtils.setMaxHealth(player, Math.max(2, PlayerUtils.getMaxHealth(player) - 2));
-                player.sendMessage(CC.translate("&e&lYOU DIDN'T DO THE HOMEWORK. &c&lYOU LOSE 1 HEART."));
+                player.sendRichMessage("<yellow><bold>YOU DIDN'T DO THE HOMEWORK. <red><bold>YOU LOSE 1 HEART.");
             }
         }
 
@@ -95,11 +95,11 @@ public class HomeworkScenario extends Scenario {
         int amount = random.nextInt(homework.getMinAmount(), homework.getMaxAmount());
         Metadata.provideForPlayer(player).put(HOMEWORK_AMOUNT_KEY, amount);
 
-        player.sendMessage(CC.CHAT_BAR);
-        player.sendMessage(CC.translate("&6&lThe homework has been assigned!"));
-        player.sendMessage(" ");
-        player.sendMessage(CC.translate("&7- &a" + amount + "x " + material.friendlyName()));
-        player.sendMessage(CC.CHAT_BAR);
+        player.sendRichMessage(Message.CHAT_BAR);
+        player.sendRichMessage("<gold><bold>The homework has been assigned!");
+        player.sendRichMessage(" ");
+        player.sendRichMessage("<gray>- <green>" + amount + "x " + material.friendlyName());
+        player.sendRichMessage(Message.CHAT_BAR);
         XSound.ENTITY_PLAYER_LEVELUP.play(player);
     }
 }

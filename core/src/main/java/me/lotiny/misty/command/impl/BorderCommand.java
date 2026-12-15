@@ -43,7 +43,7 @@ public class BorderCommand extends AbstractCommand {
             GameSetting setting = gameManager.getGame().getSetting();
 
             if (!isSizeValid(size, setting.getBorderSize())) {
-                player.sendMessage(Message.BORDER_FORCE_SHRINK_INVALID);
+                player.sendRichMessage(Message.BORDER_FORCE_SHRINK_INVALID);
                 return;
             }
 
@@ -53,7 +53,7 @@ public class BorderCommand extends AbstractCommand {
             borderTask.setForceShrink(true);
             borderTask.setSize(size);
 
-            player.sendMessage(Message.BORDER_FORCE_SHRINK_SHRUNK.replace("<size>", String.valueOf(size)));
+            player.sendRichMessage(Message.BORDER_FORCE_SHRINK_SHRUNK.replace("<size>", String.valueOf(size)));
         });
     }
 

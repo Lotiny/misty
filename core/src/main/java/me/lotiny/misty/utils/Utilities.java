@@ -9,8 +9,8 @@ import com.cryptomorin.xseries.profiles.objects.ProfileInputType;
 import com.cryptomorin.xseries.profiles.objects.Profileable;
 import io.fairyproject.Fairy;
 import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.mc.scheduler.MCSchedulers;
-import io.fairyproject.util.CC;
 import lombok.experimental.UtilityClass;
 import org.bukkit.Bukkit;
 import org.bukkit.GameRule;
@@ -25,7 +25,7 @@ import java.util.Random;
 public class Utilities {
 
     public void broadcast(String message) {
-        Bukkit.broadcastMessage(CC.translate(message));
+        Bukkit.getServer().sendRichMessage(LegacyAdventureUtil.fromLegacy(message, '&'));
     }
 
     public String getFormattedName(String string) {

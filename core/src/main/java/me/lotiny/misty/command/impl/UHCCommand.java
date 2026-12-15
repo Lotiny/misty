@@ -9,7 +9,6 @@ import io.fairyproject.command.annotation.Command;
 import io.fairyproject.command.annotation.CommandPresence;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.mc.util.Position;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.customitem.CustomItem;
 import me.lotiny.misty.api.customitem.CustomItemRegistry;
@@ -52,7 +51,7 @@ public class UHCCommand extends AbstractCommand {
     public void onHelp(CommandContext context) {
         context.sendMessage(
                 MessageType.INFO,
-                CC.CHAT_BAR,
+                Message.CHAT_BAR,
                 "&b/uhc host <player> &7- &fSet or remove game's host",
                 "&b/uhc settings &7- &fOpen main uhc settings",
                 "&b/uhc setspawn &7- &fSet main lobby spawn",
@@ -61,7 +60,7 @@ public class UHCCommand extends AbstractCommand {
                 "&b/uhc customitem <item> &7- &fGive yourself a customcraft",
                 "&b/uhc forcepvp &7- &fForce pvp to be enabled",
                 "&b/uhc forcefinalheal &7- &fForce final heal to be executed",
-                CC.CHAT_BAR);
+                Message.CHAT_BAR);
     }
 
     @Command("settings")
@@ -76,7 +75,7 @@ public class UHCCommand extends AbstractCommand {
             MainConfig config = Config.getMainConfig();
             config.setLobbyLocation(BukkitPos.toBukkitLocation(position));
             config.save();
-            player.sendMessage(Message.SET_SPAWN);
+            player.sendRichMessage(Message.SET_SPAWN);
         });
     }
 
@@ -91,7 +90,7 @@ public class UHCCommand extends AbstractCommand {
                 }
             }
 
-            player.sendMessage(Message.CLEAR_LAG.replace("<world>", world.getName()));
+            player.sendRichMessage(Message.CLEAR_LAG.replace("<world>", world.getName()));
         });
     }
 
@@ -99,13 +98,13 @@ public class UHCCommand extends AbstractCommand {
     public void onCheckBp(BukkitCommandContext context, @Arg("target") Player target) {
         mustBePlayer(context, player -> {
             if (gameManager.getGame().getSetting().getTeamSize() == 1) {
-                player.sendMessage(Message.TEAM_DISABLED);
+                player.sendRichMessage(Message.TEAM_DISABLED);
                 return;
             }
 
             Team team = UHCUtils.getTeam(target);
             if (team == null) {
-                player.sendMessage(Message.TEAM_NOT_FOUND);
+                player.sendRichMessage(Message.TEAM_NOT_FOUND);
                 return;
             }
 
@@ -121,13 +120,13 @@ public class UHCCommand extends AbstractCommand {
 
             if (registry.getHost() == null) {
                 registry.setHost(storageRegistry.getProfile(uuid));
-                player.sendMessage(Message.HOST_SET_HOST.replace("<target>", target.getName()));
+                player.sendRichMessage(Message.HOST_SET_HOST.replace("<target>", target.getName()));
             } else {
                 if (registry.getHost().getUniqueId().equals(uuid)) {
                     registry.setHost(null);
-                    player.sendMessage(Message.HOST_REMOVE_HOST.replace("<target>", target.getName()));
+                    player.sendRichMessage(Message.HOST_REMOVE_HOST.replace("<target>", target.getName()));
                 } else {
-                    player.sendMessage(Message.HOST_ALREADY_HAVE_HOST.replace(
+                    player.sendRichMessage(Message.HOST_ALREADY_HAVE_HOST.replace(
                             "<host>", registry.getHost().getName()));
                 }
             }
@@ -138,17 +137,17 @@ public class UHCCommand extends AbstractCommand {
     public void onCustomItem(BukkitCommandContext context, @Arg("item") CustomItem customItem) {
         mustBePlayer(context, player -> {
             if (gameManager.getRegistry().getState() != GameState.INGAME) {
-                player.sendMessage(Message.WRONG_STATE);
+                player.sendRichMessage(Message.WRONG_STATE);
                 return;
             }
 
             if (!scenarioManager.isEnabled("Custom Craft")) {
-                player.sendMessage(Message.SCENARIO_NOT_ENABLED.replace("<scenario>", "Custom Craft"));
+                player.sendRichMessage(Message.SCENARIO_NOT_ENABLED.replace("<scenario>", "Custom Craft"));
                 return;
             }
 
             player.getInventory().addItem(customItemRegistry.createResult(customItem));
-            player.sendMessage(CC.translate("&aYou received x1 " + customItem.getName() + "!"));
+            player.sendRichMessage("<green>You received x1 " + customItem.getName() + "!");
         });
     }
 
@@ -156,7 +155,7 @@ public class UHCCommand extends AbstractCommand {
     public void onForcePvp(BukkitCommandContext context) {
         mustBePlayer(context, player -> {
             if (gameManager.getRegistry().isPvpEnabled()) {
-                player.sendMessage(CC.translate("&cPvP is already enabled!"));
+                player.sendRichMessage("<red>PvP is already enabled!");
                 return;
             }
 
@@ -168,7 +167,7 @@ public class UHCCommand extends AbstractCommand {
     public void onForceFinalHeal(BukkitCommandContext context) {
         mustBePlayer(context, player -> {
             if (gameManager.getRegistry().isFinalHealHappened()) {
-                player.sendMessage(CC.translate("&cFinal Heal is already happened!"));
+                player.sendRichMessage("<red>Final Heal is already happened!");
                 return;
             }
 

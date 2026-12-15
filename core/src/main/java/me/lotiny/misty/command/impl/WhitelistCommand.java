@@ -7,7 +7,6 @@ import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.command.annotation.CommandPresence;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.registry.GameRegistry;
@@ -31,12 +30,12 @@ public class WhitelistCommand extends AbstractCommand {
     public void onHelp(CommandContext context) {
         context.sendMessage(
                 MessageType.INFO,
-                CC.CHAT_BAR,
+                Message.CHAT_BAR,
                 "&b/wl add <player> &7- &fAdd player to whitelist",
                 "&b/wl remove <player> &7- &fRemove player from whitelist",
                 "&b/wl toggle &7- &fToggle enable/disable whitelist",
                 "&b/wl list &7- &fList all whitelisted players",
-                CC.CHAT_BAR);
+                Message.CHAT_BAR);
     }
 
     @Command("add")
@@ -75,9 +74,9 @@ public class WhitelistCommand extends AbstractCommand {
         } else {
             StringBuilder message = new StringBuilder();
             message.append(" \n");
-            message.append(CC.translate(" &bWhitelisted Players&f:\n"));
+            message.append(" <aqua>Whitelisted Players<white>:\n");
             for (String wlPlayer : whitelistPlayers) {
-                message.append(CC.translate("&7- &e")).append(wlPlayer).append("\n");
+                message.append("<gray>- <yellow>").append(wlPlayer).append("\n");
             }
             message.append(" \n");
 

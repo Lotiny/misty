@@ -6,12 +6,12 @@ import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.gui.pane.PaginatedPane;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.kit.Kit;
 import me.lotiny.misty.kit.KitManager;
 import me.lotiny.misty.provider.menus.MenuItem;
 import me.lotiny.misty.provider.menus.MistyPaginatedMenu;
+import me.lotiny.misty.utils.Message;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 
@@ -44,23 +44,23 @@ public class KitMenu extends MistyPaginatedMenu {
                     ItemBuilder.of(XMaterial.PAPER)
                             .name("&e&lKit #" + id)
                             .lore(
-                                    CC.MENU_BAR,
+                                    Message.MENU_BAR,
                                     "&eKit ID: &f" + id,
                                     "&eDefault Kit: &f" + isDefault,
                                     " ",
                                     "&7Click to preview the kit.",
                                     "&7Shift-click to delete the kit.",
-                                    CC.MENU_BAR)
+                                    Message.MENU_BAR)
                             .build(),
                     (clickedPlayer, clickType) -> {
                         if (clickType.isShiftClick()) {
                             kitManager.getKits().remove(id);
-                            clickedPlayer.sendMessage(CC.translate("&cRemoved Kit #" + id));
+                            clickedPlayer.sendRichMessage("<red>Removed Kit #" + id);
                         } else {
                             clickedPlayer.closeInventory();
                             clickedPlayer.getInventory().setArmorContents(kit.getArmors());
                             clickedPlayer.getInventory().setContents(kit.getItems());
-                            clickedPlayer.sendMessage(CC.translate("&aSet your items to Kit #" + id));
+                            clickedPlayer.sendRichMessage("<green>Set your items to Kit #" + id);
                         }
                     }));
         });
@@ -82,7 +82,7 @@ public class KitMenu extends MistyPaginatedMenu {
                                     clickedPlayer.getInventory().getArmorContents(),
                                     clickedPlayer.getInventory().getContents());
                             kitManager.getKits().put(id, kit);
-                            clickedPlayer.sendMessage(CC.translate("&aSuccessfully created a new Kit #" + id));
+                            clickedPlayer.sendRichMessage("<green>Successfully created a new Kit #" + id);
                         }));
     }
 }

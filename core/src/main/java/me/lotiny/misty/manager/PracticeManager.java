@@ -2,10 +2,10 @@ package me.lotiny.misty.manager;
 
 import com.cryptomorin.xseries.XSound;
 import io.fairyproject.Fairy;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.mc.scheduler.MCSchedulers;
-import io.fairyproject.util.CC;
 import io.fairyproject.util.FastRandom;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -57,12 +57,12 @@ public class PracticeManager {
 
     public void join(Player player) {
         if (!this.opened) {
-            player.sendMessage(Message.PRACTICE_IS_DISABLED);
+            player.sendRichMessage(Message.PRACTICE_IS_DISABLED);
             return;
         }
 
         if (this.players.size() >= this.maxPlayers) {
-            player.sendMessage(Message.PRACTICE_FULL);
+            player.sendRichMessage(Message.PRACTICE_FULL);
             return;
         }
 
@@ -100,7 +100,7 @@ public class PracticeManager {
         this.players.forEach(uuid -> {
             Player player = Bukkit.getPlayer(uuid);
             if (player != null) {
-                player.sendMessage(CC.translate(message));
+                player.sendRichMessage(LegacyAdventureUtil.fromLegacy(message, '&'));
             }
         });
     }
@@ -115,7 +115,7 @@ public class PracticeManager {
                 }
 
                 if (sender != null) {
-                    sender.sendMessage(CC.translate("&cPractice can only be enabled while the game is in the lobby."));
+                    sender.sendRichMessage("<red>Practice can only be enabled while the game is in the lobby.");
                 }
                 return;
             }

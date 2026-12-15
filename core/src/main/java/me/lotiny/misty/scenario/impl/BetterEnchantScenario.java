@@ -42,7 +42,7 @@ public class BetterEnchantScenario extends Scenario {
         ItemStack item = PlayerUtils.getItemInHand(player);
         if (item != null && XMaterial.ENCHANTED_BOOK.isSimilar(item)) {
             PlayerUtils.setItemInHand(player, XMaterial.BOOK.parseItem());
-            player.sendMessage(Message.BETTER_ENCHANT_USED);
+            player.sendRichMessage(Message.BETTER_ENCHANT_USED);
         }
     }
 }

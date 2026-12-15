@@ -62,7 +62,7 @@ public class WhitelistMenu extends MistyPaginatedMenu {
 
                         registry.getWhitelistPlayers().remove(whitelisted);
                         PlayerUtils.playSound(clickedPlayer, XSound.BLOCK_ANVIL_BREAK, XSound.UI_BUTTON_CLICK);
-                        clickedPlayer.sendMessage(Message.WHITELIST_REMOVE.replace("<player>", whitelisted));
+                        clickedPlayer.sendRichMessage(Message.WHITELIST_REMOVE.replace("<player>", whitelisted));
 
                         open(clickedPlayer);
                     }));

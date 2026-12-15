@@ -1,7 +1,7 @@
 package me.lotiny.misty.task;
 
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.mc.scheduler.MCSchedulers;
-import io.fairyproject.util.CC;
 import lombok.Getter;
 import me.lotiny.misty.api.task.AbstractScheduleTask;
 import me.lotiny.misty.config.Config;
@@ -30,7 +30,8 @@ public class RebootTask extends AbstractScheduleTask {
                 if (getSeconds() == 5) {
                     MCSchedulers.getGlobalScheduler()
                             .schedule(() -> Bukkit.getOnlinePlayers()
-                                    .forEach((player) -> player.kickPlayer(CC.RED + "The game has been ended!")));
+                                    .forEach(player -> player.kickPlayer(
+                                            LegacyAdventureUtil.decodeAndLegacy("<red>The game has been ended!"))));
                 }
             }
         };

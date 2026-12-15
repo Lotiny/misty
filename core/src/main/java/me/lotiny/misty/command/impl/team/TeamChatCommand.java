@@ -5,7 +5,6 @@ import io.fairyproject.bukkit.metadata.Metadata;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.metadata.MetadataMap;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.team.Team;
@@ -25,13 +24,13 @@ public class TeamChatCommand extends AbstractCommand {
     public void onCommand(BukkitCommandContext context) {
         mustBePlayer(context, player -> {
             if (gameManager.getGame().getSetting().getTeamSize() == 1) {
-                player.sendMessage(CC.translate(Message.TEAM_DISABLED));
+                player.sendRichMessage(Message.TEAM_DISABLED);
                 return;
             }
 
             Team team = UHCUtils.getTeam(player);
             if (team == null) {
-                player.sendMessage(Message.TEAM_NOT_IN_TEAM);
+                player.sendRichMessage(Message.TEAM_NOT_IN_TEAM);
                 return;
             }
 
@@ -46,9 +45,9 @@ public class TeamChatCommand extends AbstractCommand {
             boolean isTeamChat = meta.getOrDefault(TeamEx.TEAM_CHAT, false);
             meta.put(TeamEx.TEAM_CHAT, !isTeamChat);
             if (isTeamChat) {
-                player.sendMessage(Message.TEAM_TOGGLE_TEAMCHAT_DISABLED);
+                player.sendRichMessage(Message.TEAM_TOGGLE_TEAMCHAT_DISABLED);
             } else {
-                player.sendMessage(Message.TEAM_TOGGLE_TEAMCHAT_ENABLED);
+                player.sendRichMessage(Message.TEAM_TOGGLE_TEAMCHAT_ENABLED);
             }
         });
     }

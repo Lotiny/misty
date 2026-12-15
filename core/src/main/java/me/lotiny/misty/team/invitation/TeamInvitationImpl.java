@@ -30,7 +30,7 @@ public class TeamInvitationImpl implements TeamInvitation {
     @Override
     public void send() {
         teamManager.getInvitationCooldown().addCooldown(this);
-        inviter.sendMessage(Message.TEAM_INVITE_SEND
+        inviter.sendRichMessage(Message.TEAM_INVITE_SEND
                 .replace("<invited>", invited.getName())
                 .replace("<inviter>", inviter.getName()));
 
@@ -51,7 +51,7 @@ public class TeamInvitationImpl implements TeamInvitation {
     @Override
     public void accept() {
         if (!teamManager.getInvitationCooldown().isCooldown(this)) {
-            invited.sendMessage(Message.TEAM_JOIN_FAILED);
+            invited.sendRichMessage(Message.TEAM_JOIN_FAILED);
             return;
         }
 

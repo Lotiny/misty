@@ -9,7 +9,6 @@ import io.fairyproject.container.Autowired;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.data.MetaKey;
-import io.fairyproject.util.CC;
 import io.fairyproject.util.FastRandom;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
@@ -104,8 +103,8 @@ public class HotBar {
                                                     if (randomPlayer != null) {
                                                         player.teleport(randomPlayer);
                                                     } else {
-                                                        player.sendMessage(CC.RED
-                                                                + "Teleporting to a random player has failed...");
+                                                        player.sendRichMessage(
+                                                                "<red>Teleporting to a random player has failed...");
                                                     }
                                                     break;
                                             }

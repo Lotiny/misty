@@ -8,7 +8,6 @@ import io.fairyproject.command.annotation.Command;
 import io.fairyproject.command.annotation.CommandPresence;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.mc.util.Position;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.command.AbstractCommand;
 import me.lotiny.misty.command.MistyPresenceProvider;
@@ -41,13 +40,13 @@ public class PracticeCommand extends AbstractCommand {
     public void onHelp(BukkitCommandContext context) {
         context.sendMessage(
                 MessageType.INFO,
-                CC.CHAT_BAR,
+                Message.CHAT_BAR,
                 "&b/practice toggle &7- &fToggle enable/disable practice arena",
                 "&b/practice help &7- &fShow this page",
                 "&b/practice setmax <number> &7- &fSet practice's max slot",
                 "&b/practice setkit &7- &fSet practice's kit",
                 "&b/practice setlocation &7- &fSet practice's location",
-                CC.CHAT_BAR);
+                Message.CHAT_BAR);
     }
 
     @Command(value = "setlocation", permissionNode = "misty.command.practice")
@@ -55,7 +54,7 @@ public class PracticeCommand extends AbstractCommand {
         mustBePlayer(context, player -> {
             Position position = BukkitPos.toMCPos(player.getLocation());
             Config.getPracticeConfig().setLocation(BukkitPos.toBukkitLocation(position));
-            player.sendMessage(Message.PRACTICE_SET_LOCATION);
+            player.sendRichMessage(Message.PRACTICE_SET_LOCATION);
         });
     }
 
@@ -67,7 +66,7 @@ public class PracticeCommand extends AbstractCommand {
             config.getKit().setItems(player.getInventory().getContents());
             config.save();
 
-            player.sendMessage(Message.PRACTICE_SET_KIT);
+            player.sendRichMessage(Message.PRACTICE_SET_KIT);
         });
     }
 

@@ -2,7 +2,6 @@ package me.lotiny.misty.team;
 
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
-import io.fairyproject.util.CC;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.profile.Profile;
@@ -49,12 +48,12 @@ public class TeamManagerImpl implements TeamManager {
             if (!invitation.isFinished()) {
                 invitation
                         .getInviter()
-                        .sendMessage(CC.translate("&cThe team invite send to "
-                                + invitation.getInvited().getName() + " has been expired!"));
+                        .sendRichMessage("<red>The team invite send to "
+                                + invitation.getInvited().getName() + " has been expired!");
                 invitation
                         .getInvited()
-                        .sendMessage(CC.translate("&cThe team invite from "
-                                + invitation.getInviter().getName() + " has been expired!"));
+                        .sendRichMessage("<red>The team invite from "
+                                + invitation.getInviter().getName() + " has been expired!");
             }
         });
     }
@@ -88,7 +87,7 @@ public class TeamManagerImpl implements TeamManager {
         Profile profile = storageRegistry.getProfile(player.getUniqueId());
         Team team = new TeamImpl(id, profile);
         UHCUtils.setTeam(player, team);
-        player.sendMessage(Message.TEAM_CREATE);
+        player.sendRichMessage(Message.TEAM_CREATE);
         return team;
     }
 }

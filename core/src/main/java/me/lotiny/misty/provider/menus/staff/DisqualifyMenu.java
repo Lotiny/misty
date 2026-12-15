@@ -6,10 +6,10 @@ import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.gui.pane.PaginatedPane;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.provider.menus.MenuItem;
 import me.lotiny.misty.provider.menus.MistyPaginatedMenu;
+import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
 import me.lotiny.misty.utils.cooldown.CombatLoggerCooldown;
 import net.kyori.adventure.text.Component;
@@ -46,21 +46,21 @@ public class DisqualifyMenu extends MistyPaginatedMenu {
                                 .name("&b" + logger.getPlayerName())
                                 .skull(logger.getPlayerName())
                                 .lore(
-                                        CC.MENU_BAR,
+                                        Message.MENU_BAR,
                                         "&eDuration left &c"
                                                 + ((CombatLoggerCooldown) gameManager.getCombatLoggerCooldown())
                                                         .getCooldownTimer(logger),
                                         " ",
                                         "&7Shift-Click to disqualify!",
-                                        CC.MENU_BAR)
+                                        Message.MENU_BAR)
                                 .build(),
                         (clickedPlayer, clickType) -> {
                             if (!clickedPlayer.hasPermission(Permission.HOST_PERMISSION)) return;
 
                             if (clickType.isShiftClick()) {
                                 logger.remove();
-                                clickedPlayer.sendMessage(
-                                        CC.translate("&cYou have disqualified &4" + logger.getPlayerName()));
+                                clickedPlayer.sendRichMessage(
+                                        "<red>You have disqualified <dark_red>" + logger.getPlayerName());
                                 playClick(clickedPlayer);
                                 open(clickedPlayer, pane.getPage());
                             }

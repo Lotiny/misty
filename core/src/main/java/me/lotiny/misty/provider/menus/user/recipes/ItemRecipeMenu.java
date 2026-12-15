@@ -3,9 +3,9 @@ package me.lotiny.misty.provider.menus.user.recipes;
 import io.fairyproject.bukkit.gui.Gui;
 import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.gui.pane.PaginatedPane;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.customitem.CustomItem;
 import me.lotiny.misty.api.customitem.CustomItemRegistry;
 import me.lotiny.misty.provider.menus.MenuItem;
@@ -63,8 +63,8 @@ public class ItemRecipeMenu extends MistyPaginatedMenu {
 
         List<String> lore = meta.getLore() != null ? new ArrayList<>(meta.getLore()) : new ArrayList<>();
         lore.add(" ");
-        lore.add(CC.translate("&7Crafted: &a" + getCraftedAmount(customItem, player) + "/"
-                + customItem.getCraftLimit().getAmount()));
+        lore.add(LegacyAdventureUtil.decodeAndLegacy("<gray>Crafted: <green>" + getCraftedAmount(customItem, player)
+                + "/" + customItem.getCraftLimit().getAmount()));
 
         meta.setLore(lore);
         icon.setItemMeta(meta);

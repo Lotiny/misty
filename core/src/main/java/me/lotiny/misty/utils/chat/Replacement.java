@@ -1,6 +1,6 @@
 package me.lotiny.misty.utils.chat;
 
-import io.fairyproject.util.CC;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -65,6 +65,6 @@ public class Replacement {
                 .keySet()
                 .forEach(current -> this.message =
                         this.message.replace(String.valueOf(current), String.valueOf(replacements.get(current))));
-        return CC.translate(this.message);
+        return LegacyAdventureUtil.fromLegacy(this.message, '&');
     }
 }

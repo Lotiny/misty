@@ -2,11 +2,11 @@ package me.lotiny.misty.game.listeners;
 
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.metadata.Metadata;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.Players;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.metadata.MetadataMap;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.registry.GameRegistry;
 import me.lotiny.misty.api.profile.Profile;
@@ -135,14 +135,16 @@ public class PlayerDeathListener implements Listener {
             UHCUtils.increaseGameKills(killer);
             killerProfile.getStats(StatType.KILLS).increase();
 
-            event.setDeathMessage(CC.translate(deathMessage
+            event.setDeathMessage(LegacyAdventureUtil.decodeAndLegacy(deathMessage
                             .replace(
                                     player.getName(),
-                                    "&c" + player.getName() + "&7[&c" + UHCUtils.getGameKills(player) + "&7]&e")
+                                    "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player)
+                                            + "<gray>]<yellow>")
                             .replace(
                                     killer.getName(),
-                                    "&a" + killer.getName() + "&7[&a" + UHCUtils.getGameKills(killer) + "&7]&e")
-                    + "&r"));
+                                    "<green>" + killer.getName() + "<gray>[<green>" + UHCUtils.getGameKills(killer)
+                                            + "<gray>]<yellow>")
+                    + "<reset>"));
 
             if (gameManager.getGame().getSetting().getTeamSize() > 1) {
                 Team killerTeam = UHCUtils.getTeam(killer);
@@ -153,8 +155,9 @@ public class PlayerDeathListener implements Listener {
 
             updateElo(profile, killerProfile, metadata);
         } else {
-            event.setDeathMessage(CC.translate(deathMessage.replace(
-                    player.getName(), "&c" + player.getName() + "&7[&c" + UHCUtils.getGameKills(player) + "&7]&e")));
+            event.setDeathMessage(LegacyAdventureUtil.decodeAndLegacy(deathMessage.replace(
+                    player.getName(),
+                    "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player) + "<gray>]<yellow>")));
 
             updateEloNoKiller(profile, metadata);
         }

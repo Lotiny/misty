@@ -6,13 +6,13 @@ import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.gui.pane.PaginatedPane;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.profile.stats.StatType;
 import me.lotiny.misty.manager.leaderboard.Leaderboard;
 import me.lotiny.misty.manager.leaderboard.LeaderboardManager;
 import me.lotiny.misty.provider.menus.MenuItem;
 import me.lotiny.misty.provider.menus.MistyPaginatedMenu;
 import me.lotiny.misty.storage.StorageRegistry;
+import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Utilities;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -71,7 +71,7 @@ public class LeaderboardMenu extends MistyPaginatedMenu {
 
     private List<String> buildLore(StatType statType) {
         List<String> lore = new ArrayList<>();
-        lore.add(CC.MENU_BAR);
+        lore.add(Message.MENU_BAR);
 
         Leaderboard leaderboard = leaderboardManager.getLeaderboardMap().get(statType);
         if (leaderboard != null) {
@@ -83,7 +83,7 @@ public class LeaderboardMenu extends MistyPaginatedMenu {
             lore.add("&cNo data available.");
         }
 
-        lore.add(CC.MENU_BAR);
+        lore.add(Message.MENU_BAR);
         return lore;
     }
 }

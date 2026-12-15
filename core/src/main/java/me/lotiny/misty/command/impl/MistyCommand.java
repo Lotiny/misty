@@ -8,7 +8,6 @@ import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.command.annotation.CommandPresence;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.profile.Profile;
@@ -17,6 +16,7 @@ import me.lotiny.misty.api.team.TeamManager;
 import me.lotiny.misty.command.AbstractCommand;
 import me.lotiny.misty.command.MistyPresenceProvider;
 import me.lotiny.misty.storage.StorageRegistry;
+import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
 import me.lotiny.misty.utils.UHCUtils;
 import org.bukkit.Bukkit;
@@ -52,15 +52,15 @@ public class MistyCommand extends AbstractCommand {
         mustBePlayer(context, player -> {
             Team team = UHCUtils.getTeam(target);
             if (team == null) {
-                player.sendMessage(CC.translate("&c" + target.getName() + " is not in a team!"));
+                player.sendRichMessage("<red>" + target.getName() + " is not in a team!");
                 return;
             }
 
-            player.sendMessage("Team #" + team.getId());
+            player.sendRichMessage("Team #" + team.getId());
             team.getMembers(false).forEach(uuid -> {
                 Player member = Bukkit.getPlayer(uuid);
                 if (member != null) {
-                    player.sendMessage("- " + member.getName() + " (" + member.getUniqueId() + ")");
+                    player.sendRichMessage("- " + member.getName() + " (" + member.getUniqueId() + ")");
                 }
             });
         });
@@ -71,12 +71,12 @@ public class MistyCommand extends AbstractCommand {
         mustBePlayer(context, player -> {
             Map<Integer, Team> teams = teamManager.getTeams();
 
-            player.sendMessage(CC.CHAT_BAR);
-            player.sendMessage(CC.translate("&aTotal Team &7= &b" + teams.size()));
+            player.sendRichMessage(Message.CHAT_BAR);
+            player.sendRichMessage("<green>Total Team <gray>= <aqua>" + teams.size());
             teams.values().forEach(team -> {
-                player.sendMessage(CC.translate("&7- &2Team #" + team.getId()));
+                player.sendRichMessage("<gray>- <dark_green>Team #" + team.getId());
             });
-            player.sendMessage(CC.CHAT_BAR);
+            player.sendRichMessage(Message.CHAT_BAR);
         });
     }
 
@@ -85,8 +85,8 @@ public class MistyCommand extends AbstractCommand {
         mustBePlayer(context, player -> {
             List<UUID> players = gameManager.getRegistry().getAlivePlayers();
 
-            player.sendMessage(CC.CHAT_BAR);
-            player.sendMessage(CC.translate("&aTotal Alive &7= &b" + players.size()));
+            player.sendRichMessage(Message.CHAT_BAR);
+            player.sendRichMessage("<green>Total Alive <gray>= <aqua>" + players.size());
             sendList(player, players);
         });
     }
@@ -96,8 +96,8 @@ public class MistyCommand extends AbstractCommand {
         mustBePlayer(context, player -> {
             List<UUID> players = gameManager.getRegistry().getSpectators();
 
-            player.sendMessage(CC.CHAT_BAR);
-            player.sendMessage(CC.translate("&aTotal Spectators &7= &b" + players.size()));
+            player.sendRichMessage(Message.CHAT_BAR);
+            player.sendRichMessage("<green>Total Spectators <gray>= <aqua>" + players.size());
             sendList(player, players);
         });
     }
@@ -106,7 +106,7 @@ public class MistyCommand extends AbstractCommand {
     public void onCheckWinner(BukkitCommandContext context) {
         mustBePlayer(context, player -> {
             if (!gameManager.checkWinner()) {
-                player.sendMessage(CC.translate("&cGame is not ended. Use '/misty listteam' to check alive teams."));
+                player.sendRichMessage("<red>Game is not ended. Use '/misty listteam' to check alive teams.");
             }
         });
     }
@@ -116,11 +116,11 @@ public class MistyCommand extends AbstractCommand {
             Player target = Bukkit.getPlayer(uuid);
             if (target == null) {
                 Profile profile = storageRegistry.getProfile(uuid);
-                player.sendMessage(CC.translate("&7- &4" + profile.getName()));
+                player.sendRichMessage("<gray>- <dark_red>" + profile.getName());
             } else {
-                player.sendMessage(CC.translate("&7- &2" + target.getName()));
+                player.sendRichMessage("<gray>- <dark_green>" + target.getName());
             }
         });
-        player.sendMessage(CC.CHAT_BAR);
+        player.sendRichMessage(Message.CHAT_BAR);
     }
 }

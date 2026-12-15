@@ -8,7 +8,6 @@ import io.fairyproject.bukkit.events.player.EntityDamageByPlayerEvent;
 import io.fairyproject.bukkit.events.player.PlayerDamageByPlayerEvent;
 import io.fairyproject.bukkit.events.player.PlayerDamageEvent;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameSetting;
 import me.lotiny.misty.api.game.registry.GameRegistry;
@@ -107,7 +106,7 @@ public class GameListener implements Listener {
         if (shouldRemove) {
             event.setCancelled(true);
             PlayerUtils.setItemInHand(player, null);
-            player.sendMessage(CC.translate("&cThis potion is not allowed!"));
+            player.sendRichMessage("<red>This potion is not allowed!");
         }
     }
 
@@ -178,8 +177,8 @@ public class GameListener implements Listener {
                     }
 
                     event.setCancelled(true);
-                    player.sendMessage(
-                            CC.translate("&cYou are not allowed to place or fire in grace period to prevent iPvP."));
+                    player.sendRichMessage(
+                            "<red>You are not allowed to place or fire in grace period to prevent iPvP.");
                     UHCUtils.sendAlert("&c" + player.getName() + " try to iPvP " + target.getName() + "!");
                     return;
                 }
@@ -200,8 +199,8 @@ public class GameListener implements Listener {
                     if (!UHCUtils.isAlive(target.getUniqueId())) return;
 
                     event.setCancelled(true);
-                    player.sendMessage(CC.translate(
-                            "&cYou are not allowed to place lava or fire in grace period to prevent iPvP."));
+                    player.sendRichMessage(
+                            "<red>You are not allowed to place lava or fire in grace period to prevent iPvP.");
                     UHCUtils.sendAlert("&c" + player.getName() + " try to iPvP " + target.getName() + "!");
                 }
             }
@@ -250,7 +249,7 @@ public class GameListener implements Listener {
         if (event.getCause() == EntityDamageEvent.DamageCause.PROJECTILE
                 && player.getHealth() - event.getFinalDamage() > 0.0D
                 && event.getDamage() > 0) {
-            damager.sendMessage(Message.HEALTH
+            damager.sendRichMessage(Message.HEALTH
                     .replace("<target>", player.getName())
                     .replace("<health>", String.valueOf(Math.round(player.getHealth()))));
         }
@@ -287,7 +286,7 @@ public class GameListener implements Listener {
         Player player = event.getPlayer();
         if (event.getCause() == PlayerTeleportEvent.TeleportCause.END_PORTAL) {
             event.setCancelled(true);
-            player.sendMessage(CC.RED + "The end is disabled.");
+            player.sendRichMessage("<red>The end is disabled.");
             return;
         }
 
@@ -298,27 +297,27 @@ public class GameListener implements Listener {
         String uhcNether = registry.getNetherWorld();
         if (!setting.isNether()) {
             event.setCancelled(true);
-            player.sendMessage(CC.RED + "Nether is currently disabled!");
+            player.sendRichMessage("<red>Nether is currently disabled!");
             return;
         }
 
         if (!UHCUtils.isAlive(player.getUniqueId())) {
             event.setCancelled(true);
-            player.sendMessage(CC.RED + "You can't access the nether as a spectator.");
+            player.sendRichMessage("<red>You can't access the nether as a spectator.");
             return;
         }
 
         int netherTime = setting.getNetherTime() * 60;
         if (gameTask != null && gameTask.getSeconds() < netherTime) {
             event.setCancelled(true);
-            player.sendMessage(
-                    CC.RED + "You can't access the nether before " + setting.getNetherTime() + " minute(s).");
+            player.sendRichMessage(
+                    "<red>You can't access the nether before " + setting.getNetherTime() + " minute(s).");
             return;
         }
 
         if (setting.getBorderSize() <= 500) {
             event.setCancelled(true);
-            player.sendMessage(CC.RED + "You can't access the nether after the border shrinks to 500x500.");
+            player.sendRichMessage("<red>You can't access the nether after the border shrinks to 500x500.");
             return;
         }
 
@@ -355,7 +354,7 @@ public class GameListener implements Listener {
             if (x > border || z > border) {
                 event.setCancelled(true);
                 player.getInventory().addItem(ItemStackUtils.of(XMaterial.ENDER_PEARL));
-                player.sendMessage(CC.RED + "You can't pearl outside the border.");
+                player.sendRichMessage("<red>You can't pearl outside the border.");
                 return;
             }
 
@@ -368,7 +367,7 @@ public class GameListener implements Listener {
             if (x > 100 || z > 100) {
                 event.setCancelled(true);
                 player.teleport(UHCUtils.getCenter());
-                player.sendMessage(CC.RED + "You may only spectate 100x100 blocks!");
+                player.sendRichMessage("<red>You may only spectate 100x100 blocks!");
             }
         }
     }
@@ -396,7 +395,7 @@ public class GameListener implements Listener {
         World world = event.getBed().getLocation().getWorld();
         if (world != null && world.getEnvironment() == World.Environment.NETHER) {
             event.setCancelled(true);
-            player.sendMessage(Message.BED_BOMB_DISABLED);
+            player.sendRichMessage(Message.BED_BOMB_DISABLED);
         }
     }
 

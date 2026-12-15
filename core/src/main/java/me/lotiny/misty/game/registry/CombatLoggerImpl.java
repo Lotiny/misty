@@ -2,10 +2,10 @@ package me.lotiny.misty.game.registry;
 
 import com.cryptomorin.xseries.XPotion;
 import io.fairyproject.bukkit.metadata.Metadata;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.mc.scheduler.MCSchedulers;
 import io.fairyproject.metadata.MetadataKey;
-import io.fairyproject.util.CC;
 import io.fairyproject.util.ConditionUtils;
 import lombok.Getter;
 import lombok.Setter;
@@ -50,7 +50,7 @@ public class CombatLoggerImpl implements CombatLogger {
     private Villager spawnedEntity;
 
     public CombatLoggerImpl(Player player) {
-        this.nameFormat = CC.YELLOW + "%s";
+        this.nameFormat = "<yellow>%s";
         this.playerName = player.getName();
         this.playerUniqueId = player.getUniqueId();
         gameManager.getCombatLoggerCooldown().addCooldown(this);
@@ -66,7 +66,7 @@ public class CombatLoggerImpl implements CombatLogger {
         Metadata.provideForEntity(entity).put(COMBAT_LOGGER_KEY, this.playerUniqueId);
         gameManager.getRegistry().getCombatLoggers().put(entity.getUniqueId(), this);
 
-        entity.setCustomName(CC.translate(this.nameFormat));
+        entity.setCustomName(LegacyAdventureUtil.decodeAndLegacy(this.nameFormat));
         entity.setCustomNameVisible(true);
         entity.setRemoveWhenFarAway(false);
         entity.setCanPickupItems(false);

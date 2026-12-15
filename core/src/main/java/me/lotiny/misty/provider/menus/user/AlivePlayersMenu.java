@@ -6,11 +6,11 @@ import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.gui.pane.PaginatedPane;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.provider.menus.MenuItem;
 import me.lotiny.misty.provider.menus.MistyPaginatedMenu;
 import me.lotiny.misty.provider.menus.staff.InspectMenu;
+import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
 import me.lotiny.misty.utils.PlayerUtils;
 import net.kyori.adventure.text.Component;
@@ -59,14 +59,14 @@ public class AlivePlayersMenu extends MistyPaginatedMenu {
                         .name("&a" + target.getName())
                         .skull(target.getName())
                         .lore(
-                                CC.MENU_BAR,
+                                Message.MENU_BAR,
                                 "&eHealth &a" + DECIMAL_FORMAT.format(target.getHealth()) + "/"
                                         + DECIMAL_FORMAT.format(PlayerUtils.getMaxHealth(target)),
                                 "&eFood Level &a" + target.getFoodLevel() + "/20",
                                 "&eLevel &a" + target.getLevel(),
                                 " ",
                                 "&7&oLeft Click to teleport!",
-                                CC.MENU_BAR)
+                                Message.MENU_BAR)
                         .build(),
                 (player, clickType) -> {
                     if (clickType.isLeftClick()) {

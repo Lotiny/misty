@@ -3,7 +3,6 @@ package me.lotiny.misty.scenario.impl;
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.events.player.PlayerDamageEvent;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.scenario.Scenario;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -31,7 +30,7 @@ public class GapZapScenario extends Scenario {
         if (player.hasPotionEffect(PotionEffectType.REGENERATION)) {
             player.removePotionEffect(PotionEffectType.REGENERATION);
 
-            player.sendMessage(CC.RED + "You have lose your regeneration effect because you taking a damage.");
+            player.sendRichMessage("<red>You have lose your regeneration effect because you taking a damage.");
         }
     }
 }

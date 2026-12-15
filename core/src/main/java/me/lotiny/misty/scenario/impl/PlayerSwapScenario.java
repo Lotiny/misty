@@ -75,9 +75,9 @@ public class PlayerSwapScenario extends Scenario {
                 player2.teleport(location1);
             });
 
-            player1.sendMessage(Message.PLAYER_SWAP_PLAYER.replace("<player>", player2.getName()));
+            player1.sendRichMessage(Message.PLAYER_SWAP_PLAYER.replace("<player>", player2.getName()));
 
-            player2.sendMessage(Message.PLAYER_SWAP_PLAYER.replace("<player>", player1.getName()));
+            player2.sendRichMessage(Message.PLAYER_SWAP_PLAYER.replace("<player>", player1.getName()));
 
             Utilities.broadcast(Message.PLAYER_SWAP_BROADCAST
                     .replace("<player1>", player1.getName())

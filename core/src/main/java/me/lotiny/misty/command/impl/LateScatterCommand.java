@@ -37,12 +37,12 @@ public class LateScatterCommand extends AbstractCommand {
         mustBePlayer(context, player -> {
             GameRegistry registry = gameManager.getRegistry();
             if (!GameState.INGAME.equals(registry.getState())) {
-                player.sendMessage(Message.WRONG_STATE);
+                player.sendRichMessage(Message.WRONG_STATE);
                 return;
             }
 
             if (!gameManager.getGame().getSetting().isLateScatter()) {
-                player.sendMessage(Message.LATE_SCATTER_DISABLED);
+                player.sendRichMessage(Message.LATE_SCATTER_DISABLED);
                 return;
             }
 
@@ -52,7 +52,7 @@ public class LateScatterCommand extends AbstractCommand {
                     || (player != target && !player.hasPermission(Permission.LATE_SCATTER_OTHER))
                     || (gameManager.getRegistry().isPvpEnabled()
                             && !player.hasPermission(Permission.LATE_SCATTER_BYPASS))) {
-                player.sendMessage(Message.LATE_SCATTER_CANT);
+                player.sendRichMessage(Message.LATE_SCATTER_CANT);
                 return;
             }
 

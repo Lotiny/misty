@@ -76,7 +76,7 @@ public class WebLimitScenario extends Scenario {
                 }
             }
 
-            player.sendMessage(Message.WEB_LIMIT_REACHED);
+            player.sendRichMessage(Message.WEB_LIMIT_REACHED);
         }
     }
 

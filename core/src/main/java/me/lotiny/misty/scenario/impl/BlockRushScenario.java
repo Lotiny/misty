@@ -41,7 +41,7 @@ public class BlockRushScenario extends Scenario {
             minedBlocks.add(xMaterial);
 
             UHCUtils.dropItem(block.getLocation(), XMaterial.GOLD_INGOT.parseItem());
-            player.sendMessage(
+            player.sendRichMessage(
                     Message.BLOCK_RUSH_FIRST.replace("<block>", block.getType().toString()));
         }
     }

@@ -2,7 +2,6 @@ package me.lotiny.misty.game.listeners;
 
 import io.fairyproject.bukkit.player.movement.MovementListener;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameState;
@@ -26,7 +25,7 @@ public class PlayerMoveListener implements MovementListener {
             if (!UHCUtils.isAlive(player.getUniqueId()) && !player.hasPermission(Permission.SPECTATE_BYPASS)) {
                 if (Math.abs(to.getBlockX()) > 100 || Math.abs(to.getBlockZ()) > 100) {
                     player.teleport(from);
-                    player.sendMessage(CC.translate("&cYou may only spectate within a 100x100 blocks area!"));
+                    player.sendRichMessage("<red>You may only spectate within a 100x100 blocks area!");
                 }
             }
         }

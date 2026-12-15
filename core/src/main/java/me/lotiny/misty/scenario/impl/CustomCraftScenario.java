@@ -7,7 +7,6 @@ import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.mc.MCPlayer;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.customitem.CraftLimit;
 import me.lotiny.misty.api.customitem.CustomItem;
 import me.lotiny.misty.api.customitem.CustomItemRegistry;
@@ -82,7 +81,7 @@ public class CustomCraftScenario extends Scenario {
         Player player = (Player) XInventoryView.of(view).getPlayer();
         if (!isCanCraft(player, item)) {
             event.getInventory().setResult(null);
-            player.sendMessage(CC.translate("&cYou already reached the limit of this craft!"));
+            player.sendRichMessage("<red>You already reached the limit of this craft!");
             return;
         }
 
@@ -153,8 +152,8 @@ public class CustomCraftScenario extends Scenario {
             if (calledEvent.isCancelled()) return;
 
             item.getPlayerCrafts().put(player.getUniqueId(), toCraftAmount);
-            player.sendMessage(
-                    CC.translate("&aYou crafted &f" + item.getName() + "&e (" + toCraftAmount + "/" + maxCraft + ")"));
+            player.sendRichMessage("<green>You crafted <white>" + item.getName() + "<yellow> (" + toCraftAmount + "/"
+                    + maxCraft + ")");
 
             if (item.isRemoveResult()
                     || event.getClick().isKeyboardClick()

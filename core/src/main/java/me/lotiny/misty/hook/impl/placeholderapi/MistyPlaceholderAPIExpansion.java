@@ -2,8 +2,8 @@ package me.lotiny.misty.hook.impl.placeholderapi;
 
 import com.github.retrooper.packetevents.util.ColorUtil;
 import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.Containers;
-import io.fairyproject.util.CC;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameState;
@@ -134,7 +134,7 @@ public class MistyPlaceholderAPIExpansion extends PlaceholderExpansion {
         // Example: %misty_health%
         if (params.equalsIgnoreCase("health")) {
             if (scenarioManager.isEnabled("Secret Health")) {
-                return CC.MAGIC + "$$";
+                return LegacyAdventureUtil.decodeAndLegacy("<obfuscated>$$");
             } else {
                 Player player = Bukkit.getPlayer(offlinePlayer.getUniqueId());
                 if (player == null) {

@@ -2,7 +2,6 @@ package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
-import io.fairyproject.util.CC;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.scenario.annotations.IncompatibleWith;
 import org.bukkit.Location;
@@ -42,8 +41,8 @@ public class SwitcherooScenario extends Scenario {
             damaged.teleport(damagerLocation);
             damager.teleport(damagedLocation);
 
-            damaged.sendMessage(CC.GOLD + "Switch!");
-            damager.sendMessage(CC.GOLD + "Switch!");
+            damaged.sendRichMessage("<gold>Switch!");
+            damager.sendRichMessage("<gold>Switch!");
         }
     }
 }

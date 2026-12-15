@@ -4,6 +4,7 @@ import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;
 import io.fairyproject.Fairy;
 import io.fairyproject.bukkit.metadata.Metadata;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.visibility.VisibilityService;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.container.DependsOn;
@@ -13,7 +14,6 @@ import io.fairyproject.log.Log;
 import io.fairyproject.mc.MCPlayer;
 import io.fairyproject.mc.nametag.NameTagService;
 import io.fairyproject.mc.scheduler.MCSchedulers;
-import io.fairyproject.util.CC;
 import lombok.Getter;
 import me.lotiny.misty.api.event.FinalHealExecutedEvent;
 import me.lotiny.misty.api.event.GracePeriodEndEvent;
@@ -153,7 +153,7 @@ public class GameManagerImpl implements GameManager {
             Objective objective = getOrCreateObjective(board);
 
             objective.setDisplaySlot(DisplaySlot.BELOW_NAME);
-            objective.setDisplayName(CC.RED + "❤");
+            objective.setDisplayName(LegacyAdventureUtil.decodeAndLegacy("<red>❤"));
         }
     }
 

@@ -5,7 +5,6 @@ import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.mc.scheduler.MCSchedulers;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.customitem.CustomItem;
 import me.lotiny.misty.api.customitem.CustomItemRegistry;
@@ -42,7 +41,7 @@ public class CraftCommand extends AbstractCommand {
             }
 
             if (foundRecipe == null) {
-                player.sendMessage(CC.translate("&cYou don't have enough item to craft this item."));
+                player.sendRichMessage("<red>You don't have enough item to craft this item.");
                 return;
             }
 

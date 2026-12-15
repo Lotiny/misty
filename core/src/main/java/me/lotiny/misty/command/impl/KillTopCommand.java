@@ -4,7 +4,6 @@ import io.fairyproject.bukkit.command.event.BukkitCommandContext;
 import io.fairyproject.bukkit.metadata.Metadata;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.util.CC;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameState;
@@ -34,13 +33,13 @@ public class KillTopCommand extends AbstractCommand {
             GameState gameState = gameManager.getRegistry().getState();
 
             if (gameState == GameState.LOBBY || gameState == GameState.SCATTERING) {
-                player.sendMessage(Message.WRONG_STATE);
+                player.sendRichMessage(Message.WRONG_STATE);
                 return;
             }
 
-            player.sendMessage(CC.CHAT_BAR);
-            player.sendMessage(CC.translate("&eTop 10 Kills: "));
-            player.sendMessage(" ");
+            player.sendRichMessage(Message.CHAT_BAR);
+            player.sendRichMessage("<yellow>Top 10 Kills: ");
+            player.sendRichMessage(" ");
 
             Collection<UUID> uuids = gameManager.getRegistry().getPlayers().keySet();
             List<UUID> topTen = uuids.stream()
@@ -54,11 +53,12 @@ public class KillTopCommand extends AbstractCommand {
             for (UUID uuid : topTen) {
                 int kills = this.getGameKills(uuid);
                 String name = Bukkit.getOfflinePlayer(uuid).getName();
-                String message = "&7- " + (UHCUtils.isAlive(uuid) ? "&a" : "&c") + name + "&7: &b" + kills + " Kills";
-                player.sendMessage(CC.translate(message));
+                String message = "<gray>- " + (UHCUtils.isAlive(uuid) ? "<green>" : "<red>") + name + "<gray>: <aqua>"
+                        + kills + " Kills";
+                player.sendRichMessage(message);
             }
 
-            player.sendMessage(CC.CHAT_BAR);
+            player.sendRichMessage(Message.CHAT_BAR);
         });
     }
 

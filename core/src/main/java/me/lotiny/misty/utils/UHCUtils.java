@@ -2,9 +2,9 @@ package me.lotiny.misty.utils;
 
 import com.cryptomorin.xseries.XEntityType;
 import io.fairyproject.bukkit.metadata.Metadata;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.log.Log;
-import io.fairyproject.util.CC;
 import lombok.experimental.UtilityClass;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.registry.GameRegistry;
@@ -59,11 +59,12 @@ public class UHCUtils {
     }
 
     public void sendAlert(String message) {
-        Bukkit.getConsoleSender().sendMessage(CC.translate(message));
+        String formatted = LegacyAdventureUtil.fromLegacy(message, '&');
+        Bukkit.getConsoleSender().sendRichMessage(formatted);
         for (UUID uuid : gameManager.getRegistry().getSpectators()) {
             Player player = Bukkit.getPlayer(uuid);
             if (player != null && player.hasPermission("misty.alerts")) {
-                player.sendMessage(CC.translate(message));
+                player.sendRichMessage(formatted);
             }
         }
     }

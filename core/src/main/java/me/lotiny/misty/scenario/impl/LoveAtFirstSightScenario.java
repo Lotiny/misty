@@ -46,14 +46,14 @@ public class LoveAtFirstSightScenario extends Scenario {
                     || playerTeam.getMembers(false).size() == 2) return;
 
             if (targetTeam.getMembers(false).size() == 2) {
-                player.sendMessage(Message.LOVE_AT_FIRST_SIGHT_ALREADY_HAVE_TEAM);
+                player.sendRichMessage(Message.LOVE_AT_FIRST_SIGHT_ALREADY_HAVE_TEAM);
                 return;
             }
 
             teamManager.getTeams().remove(targetTeam.getId());
             playerTeam.addMember(target);
-            player.sendMessage(Message.LOVE_AT_FIRST_SIGHT_TEAM_WITH.replace("<player>", target.getName()));
-            target.sendMessage(Message.LOVE_AT_FIRST_SIGHT_TEAM_WITH.replace("<player>", player.getName()));
+            player.sendRichMessage(Message.LOVE_AT_FIRST_SIGHT_TEAM_WITH.replace("<player>", target.getName()));
+            target.sendRichMessage(Message.LOVE_AT_FIRST_SIGHT_TEAM_WITH.replace("<player>", player.getName()));
         }
     }
 }
