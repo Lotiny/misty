@@ -3,10 +3,10 @@ package me.lotiny.misty.manager;
 import io.fairyproject.container.DependsOn;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
-import io.fairyproject.log.Log;
 import io.fairyproject.mc.scheduler.MCSchedulers;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.registry.GameRegistry;
 import me.lotiny.misty.config.Config;
@@ -30,6 +30,7 @@ import java.io.File;
 @DependsOn(ConfigManager.class)
 @InjectableComponent
 @RequiredArgsConstructor
+@Slf4j
 public class WorldManager {
 
     private final GameManager gameManager;
@@ -132,14 +133,14 @@ public class WorldManager {
                         deleteFiles(file);
                     } else {
                         if (!file.delete()) {
-                            Log.error("Failed to delete file: " + file.getAbsolutePath());
+                            log.error("Failed to delete file: {}", file.getAbsolutePath());
                         }
                     }
                 }
             }
         }
         if (!path.delete()) {
-            Log.error("Failed to delete directory: " + path.getAbsolutePath());
+            log.error("Failed to delete directory: {}", path.getAbsolutePath());
         }
     }
 }

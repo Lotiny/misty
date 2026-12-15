@@ -17,9 +17,9 @@ import io.fairyproject.container.DependsOn;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.container.PreDestroy;
-import io.fairyproject.log.Log;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.Misty;
 import me.lotiny.misty.api.profile.Profile;
 import me.lotiny.misty.config.Config;
@@ -43,6 +43,7 @@ import java.util.logging.Logger;
 @DependsOn(ConfigManager.class)
 @InjectableComponent
 @RequiredArgsConstructor
+@Slf4j
 public class StorageRegistry {
 
     public static Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -137,7 +138,7 @@ public class StorageRegistry {
             this.mongoDatabase.runCommand(new Document("ping", 1));
             return true;
         } catch (MongoException e) {
-            Log.error("Failed to connect to MongoDB, disabling the plugin...", e);
+            log.error("Failed to connect to MongoDB, disabling the plugin...", e);
             return false;
         }
     }
@@ -146,10 +147,10 @@ public class StorageRegistry {
         Logger.getLogger("com.zaxxer.hikari").setLevel(Level.WARNING);
         try {
             this.dataSource = new HikariDataSource(config);
-            Log.info("Successfully connected to " + dialectName + " and setup connection pool.");
+            log.info("Successfully connected to {} and setup connection pool.", dialectName);
             return true;
         } catch (Exception e) {
-            Log.error("Failed to connect to " + dialectName + ", disabling the plugin...", e);
+            log.error("Failed to connect to {}, disabling the plugin...", dialectName, e);
             return false;
         }
     }

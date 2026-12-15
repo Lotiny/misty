@@ -1,6 +1,6 @@
 package me.lotiny.misty.hook.impl.rank;
 
-import io.fairyproject.log.Log;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.hook.PluginHook;
 import net.luckperms.api.LuckPerms;
 import net.luckperms.api.cacheddata.CachedMetaData;
@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 import java.util.UUID;
 
+@Slf4j
 public class LuckPermsHook implements PluginHook, RankHook {
 
     private LuckPerms luckPerms;
@@ -20,7 +21,7 @@ public class LuckPermsHook implements PluginHook, RankHook {
         this.luckPerms = Bukkit.getServicesManager().load(LuckPerms.class);
 
         if (this.luckPerms != null) {
-            Log.info("Hooked 'LuckPerms' for Rank support.");
+            log.info("Hooked 'LuckPerms' for Rank support.");
         }
     }
 

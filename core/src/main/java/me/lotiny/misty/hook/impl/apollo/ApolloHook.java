@@ -4,7 +4,7 @@ import com.lunarclient.apollo.Apollo;
 import com.lunarclient.apollo.common.location.ApolloLocation;
 import com.lunarclient.apollo.module.team.TeamMember;
 import com.lunarclient.apollo.module.team.TeamModule;
-import io.fairyproject.log.Log;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.api.team.Team;
 import me.lotiny.misty.hook.PluginHook;
 import net.kyori.adventure.text.Component;
@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+@Slf4j
 public class ApolloHook implements PluginHook {
 
     private TeamModule teamModule;
@@ -27,7 +28,7 @@ public class ApolloHook implements PluginHook {
     public void register() {
         this.teamModule = Apollo.getModuleManager().getModule(TeamModule.class);
 
-        Log.info("Hooked 'Apollo' for LunarClient support.");
+        log.info("Hooked 'Apollo' for LunarClient support.");
     }
 
     public void refreshTeam(Team team) {

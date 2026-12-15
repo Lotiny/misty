@@ -4,9 +4,9 @@ import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
-import io.fairyproject.log.Log;
 import io.fairyproject.mc.MCPlayer;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.hook.impl.apollo.ApolloHook;
 import me.lotiny.misty.hook.impl.chunk.ChunkLoader;
@@ -23,6 +23,7 @@ import org.bukkit.entity.Player;
 
 @Getter
 @InjectableComponent
+@Slf4j
 public class PluginHookManager {
 
     @Autowired
@@ -68,8 +69,8 @@ public class PluginHookManager {
         }
 
         if (chunkLoader == null) {
-            Log.error("Chunk Loader plugin not found.");
-            Log.error("Please install 'Chunky' + 'ChunkyBorder'!");
+            log.error("Chunk Loader plugin not found.");
+            log.error("Please install 'Chunky' + 'ChunkyBorder'!");
             Utilities.disable();
         }
     }

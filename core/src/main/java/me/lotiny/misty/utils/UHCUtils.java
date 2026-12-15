@@ -4,8 +4,8 @@ import com.cryptomorin.xseries.XEntityType;
 import io.fairyproject.bukkit.metadata.Metadata;
 import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.container.Autowired;
-import io.fairyproject.log.Log;
 import lombok.experimental.UtilityClass;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.registry.GameRegistry;
 import me.lotiny.misty.api.profile.stats.Stats;
@@ -26,6 +26,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 @UtilityClass
+@Slf4j
 public class UHCUtils {
 
     @Autowired
@@ -73,7 +74,7 @@ public class UHCUtils {
         boolean isRandomKit = kitManager.isRandom();
         Kit kit = !isRandomKit ? kitManager.getDefaultKit() : kitManager.getRandomKit();
         if (kit == null) {
-            Log.error("Kit not found");
+            log.error("Kit not found");
             return;
         }
 

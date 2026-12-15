@@ -1,8 +1,8 @@
 package me.lotiny.misty.storage.impl;
 
 import com.google.gson.JsonObject;
-import io.fairyproject.log.Log;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.storage.Storage;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.storage.StorageSerializer;
@@ -23,6 +23,7 @@ import javax.sql.DataSource;
 
 @RequiredArgsConstructor
 @SuppressWarnings({"SqlNoDataSourceInspection", "SqlSourceToSinkFlow"})
+@Slf4j
 public abstract class AbstractSqlStorage<T> implements Storage<T> {
 
     protected static final Pattern SAFE_IDENTIFIER_PATTERN = Pattern.compile("^[a-zA-Z0-9_]+$");
@@ -61,7 +62,7 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
                 stmt.executeUpdate(getCreateTableSql());
             }
         } catch (SQLException e) {
-            Log.error("Failed to initialize storage", e);
+            log.error("Failed to initialize storage", e);
         }
     }
 
@@ -96,7 +97,7 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
                 }
             }
         } catch (SQLException e) {
-            Log.error(e.getMessage());
+            log.error("{}", e.getMessage());
         }
         return Optional.empty();
     }
@@ -150,7 +151,7 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
                 }
             }
         } catch (SQLException e) {
-            Log.error("Failed to load all objects from database", e);
+            log.error("Failed to load all objects from database", e);
         }
     }
 
@@ -177,7 +178,7 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
                 }
             }
         } catch (SQLException e) {
-            Log.error(e.getMessage());
+            log.error("{}", e.getMessage());
         }
         return tops;
     }
@@ -194,7 +195,7 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
             pstmt.setString(1, key);
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
-            Log.error(e.getMessage());
+            log.error("{}", e.getMessage());
             return false;
         }
     }
@@ -208,7 +209,7 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
                 Statement stmt = conn.createStatement()) {
             stmt.executeUpdate(sql);
         } catch (SQLException e) {
-            Log.error(e.getMessage());
+            log.error("{}", e.getMessage());
         }
     }
 
@@ -225,7 +226,7 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
             bindJsonParam(pstmt, 2, jsonString);
             pstmt.executeUpdate();
         } catch (SQLException e) {
-            Log.error(e.getMessage());
+            log.error("{}", e.getMessage());
         }
     }
 
@@ -256,12 +257,12 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
                 conn.commit();
             } catch (SQLException e) {
                 conn.rollback();
-                Log.error("Failed to save batch, rolling back", e);
+                log.error("Failed to save batch, rolling back", e);
             } finally {
                 conn.setAutoCommit(true);
             }
         } catch (SQLException e) {
-            Log.error("Failed to obtain connection for batch save", e);
+            log.error("Failed to obtain connection for batch save", e);
         }
     }
 

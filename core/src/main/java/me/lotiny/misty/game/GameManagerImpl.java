@@ -10,11 +10,11 @@ import io.fairyproject.container.Autowired;
 import io.fairyproject.container.DependsOn;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
-import io.fairyproject.log.Log;
 import io.fairyproject.mc.MCPlayer;
 import io.fairyproject.mc.nametag.NameTagService;
 import io.fairyproject.mc.scheduler.MCSchedulers;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.api.event.FinalHealExecutedEvent;
 import me.lotiny.misty.api.event.GracePeriodEndEvent;
 import me.lotiny.misty.api.game.Game;
@@ -66,6 +66,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @DependsOn(ConfigManager.class)
 @InjectableComponent
+@Slf4j
 public class GameManagerImpl implements GameManager {
 
     @Autowired
@@ -221,7 +222,7 @@ public class GameManagerImpl implements GameManager {
     public void loadGame(UUID configId) {
         GameSetting loadedSetting = this.gameSettingMap.get(configId);
         if (loadedSetting == null) {
-            Log.warn("Failed to find game with ID '" + configId + "' in games list.");
+            log.warn("Failed to find game with ID '{}' in games list.", configId);
             return;
         }
 
@@ -234,14 +235,14 @@ public class GameManagerImpl implements GameManager {
         loadedSetting.getEnabledScenarios().forEach(s -> {
             Scenario scenario = scenarioManager.getScenario(s);
             if (scenario == null) {
-                Log.warn("Failed to find Scenario '" + s + "' in scenarios list.");
+                log.warn("Failed to find Scenario '{}' in scenarios list.", s);
                 return;
             }
 
             scenarioManager.enable(scenario, this, Bukkit.getConsoleSender(), false);
         });
 
-        Log.info("Loaded game ID: " + loadedSetting.getConfigId() + "!");
+        log.info("Loaded game ID: {}!", loadedSetting.getConfigId());
     }
 
     @Override

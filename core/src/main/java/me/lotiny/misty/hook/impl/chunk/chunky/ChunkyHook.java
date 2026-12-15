@@ -1,8 +1,8 @@
 package me.lotiny.misty.hook.impl.chunk.chunky;
 
-import io.fairyproject.log.Log;
 import io.fairyproject.mc.scheduler.MCSchedulers;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.MainConfig;
@@ -14,6 +14,7 @@ import org.bukkit.Bukkit;
 import org.popcraft.chunky.api.ChunkyAPI;
 
 @RequiredArgsConstructor
+@Slf4j
 public class ChunkyHook implements PluginHook, ChunkLoader {
 
     private final GameManager gameManager;
@@ -60,7 +61,7 @@ public class ChunkyHook implements PluginHook, ChunkLoader {
             this.progress = Math.round(event.progress() * 10f) / 10f;
             this.chunks = event.chunks();
         });
-        Log.info("Hooked 'Chunky' for Chunk Loader support.");
+        log.info("Hooked 'Chunky' for Chunk Loader support.");
     }
 
     @Override

@@ -4,8 +4,8 @@ import com.google.common.reflect.ClassPath;
 import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.container.InjectableComponent;
-import io.fairyproject.log.Log;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.api.game.ConfigType;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameState;
@@ -38,6 +38,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 @InjectableComponent
+@Slf4j
 public class ScenarioManagerImpl implements ScenarioManager {
 
     @Autowired
@@ -74,17 +75,16 @@ public class ScenarioManagerImpl implements ScenarioManager {
                     }
 
                 } catch (ReflectiveOperationException e) {
-                    Log.warn("Failed to instantiate scenario class '" + classInfo.getName() + "'.", e);
+                    log.warn("Failed to instantiate scenario class '{}'.", classInfo.getName(), e);
                 } catch (Exception e) {
-                    Log.warn(
-                            "Unexpected error while loading scenario '" + classInfo.getName() + "': " + e.getMessage(),
-                            e);
+                    log.warn(
+                            "Unexpected error while loading scenario '{}': {}", classInfo.getName(), e.getMessage(), e);
                 }
             }
 
-            Log.info("Successfully loaded and registered " + loadedCount + " scenarios.");
+            log.info("Successfully loaded and registered {} scenarios.", loadedCount);
         } catch (Exception e) {
-            Log.warn("Critical failure while scanning for scenario classes: " + e.getMessage(), e);
+            log.warn("Critical failure while scanning for scenario classes: {}", e.getMessage(), e);
         }
     }
 

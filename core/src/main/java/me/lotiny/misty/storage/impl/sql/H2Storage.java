@@ -2,7 +2,7 @@ package me.lotiny.misty.storage.impl.sql;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import io.fairyproject.log.Log;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.storage.StorageSerializer;
 import me.lotiny.misty.storage.impl.AbstractSqlStorage;
@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+@Slf4j
 public class H2Storage<T> extends AbstractSqlStorage<T> {
 
     public H2Storage(
@@ -78,7 +79,7 @@ public class H2Storage<T> extends AbstractSqlStorage<T> {
                 }
             }
         } catch (SQLException e) {
-            Log.error(e.getMessage());
+            log.error("{}", e.getMessage());
         }
         return rows;
     }

@@ -7,8 +7,8 @@ import de.maxhenkel.voicechat.api.VoicechatPlugin;
 import de.maxhenkel.voicechat.api.events.EventRegistration;
 import de.maxhenkel.voicechat.api.events.MicrophonePacketEvent;
 import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
-import io.fairyproject.log.Log;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.hook.PluginHook;
 import me.lotiny.misty.utils.UHCUtils;
 import org.bukkit.Bukkit;
@@ -19,6 +19,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Getter
+@Slf4j
 public class SVCHook implements PluginHook, VoicechatPlugin, Listener {
 
     private final Map<Integer, Group> teamGroups = new HashMap<>();
@@ -31,7 +32,7 @@ public class SVCHook implements PluginHook, VoicechatPlugin, Listener {
             service.registerPlugin(this);
         }
         Bukkit.getPluginManager().registerEvents(this, BukkitPlugin.INSTANCE);
-        Log.info("Hooked 'Simple Voice Chat' for Voice Chat support.");
+        log.info("Hooked 'Simple Voice Chat' for Voice Chat support.");
     }
 
     @Override

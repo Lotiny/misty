@@ -1,18 +1,19 @@
 package me.lotiny.misty.hook.impl.placeholderapi;
 
-import io.fairyproject.log.Log;
 import io.fairyproject.mc.MCPlayer;
+import lombok.extern.slf4j.Slf4j;
 import me.clip.placeholderapi.PlaceholderAPI;
 import me.lotiny.misty.hook.PluginHook;
 import org.bukkit.entity.Player;
 
+@Slf4j
 public class PlaceholderAPIHook implements PluginHook, PlaceholderAPISupport {
 
     @Override
     public void register() {
         new MistyPlaceholderAPIExpansion().register();
 
-        Log.info("Hooked 'PlaceholderAPI' for Placeholder support.");
+        log.info("Hooked 'PlaceholderAPI' for Placeholder support.");
     }
 
     @Override

@@ -3,10 +3,10 @@ package me.lotiny.misty.manager.leaderboard;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.container.PreDestroy;
-import io.fairyproject.log.Log;
 import io.fairyproject.mc.scheduler.MCSchedulers;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.api.profile.stats.StatType;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.utils.Utilities;
@@ -17,6 +17,7 @@ import java.util.Map;
 
 @InjectableComponent
 @RequiredArgsConstructor
+@Slf4j
 public class LeaderboardManager {
 
     private final StorageRegistry storageRegistry;
@@ -58,7 +59,7 @@ public class LeaderboardManager {
 
         storageRegistry.getProfileStorage().saveAll();
         long endTime = System.currentTimeMillis();
-        Log.info("[Misty] All player's data saved! Took " + (endTime - startTime) + "ms to save.");
+        log.info("[Misty] All player's data saved! Took {}ms to save.", endTime - startTime);
     }
 
     public void updateLeaderBoard() {
@@ -78,6 +79,6 @@ public class LeaderboardManager {
         });
 
         long endTime = System.currentTimeMillis();
-        Log.info("[Misty] Leaderboards updated! Took " + (endTime - startTime) + "ms to update.");
+        log.info("[Misty] Leaderboards updated! Took {}ms to update.", endTime - startTime);
     }
 }

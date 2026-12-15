@@ -9,8 +9,8 @@ import com.mongodb.client.model.ReplaceOneModel;
 import com.mongodb.client.model.ReplaceOptions;
 import com.mongodb.client.model.WriteModel;
 import com.mongodb.client.result.DeleteResult;
-import io.fairyproject.log.Log;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.storage.Storage;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.storage.StorageSerializer;
@@ -25,6 +25,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
 @RequiredArgsConstructor
+@Slf4j
 public class MongoStorage<T> implements Storage<T> {
 
     private final StorageRegistry storageRegistry;
@@ -102,7 +103,7 @@ public class MongoStorage<T> implements Storage<T> {
                     cache.put(key, object);
                 }
             } catch (Exception e) {
-                Log.error(e.getMessage());
+                log.error("{}", e.getMessage());
             }
         }
     }

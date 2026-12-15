@@ -4,8 +4,8 @@ import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.container.PreDestroy;
-import io.fairyproject.log.Log;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.config.impl.HotBarConfig;
 import me.lotiny.misty.config.impl.MainConfig;
 import me.lotiny.misty.config.impl.MessageConfig;
@@ -20,6 +20,7 @@ import java.util.Map;
 
 @Getter
 @InjectableComponent
+@Slf4j
 public class ConfigManager {
 
     private final Map<Class<? extends BaseConfig>, BaseConfig> configs = new HashMap<>();
@@ -51,7 +52,7 @@ public class ConfigManager {
 
     public void loadAll() {
         configs.replaceAll((clazz, config) -> config.load());
-        Log.info("Loaded " + configs.size() + " configurations.");
+        log.info("Loaded {} configurations.", configs.size());
     }
 
     public void saveAll() {
