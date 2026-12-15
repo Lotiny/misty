@@ -30,10 +30,8 @@ public class CombatListener implements Listener {
     @Autowired
     private static StorageRegistry storageRegistry;
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void handlePlayerDamageByPlayer(PlayerDamageByPlayerEvent event) {
-        if (event.isCancelled()) return;
-
         Player damaged = event.getPlayer();
         Team damagedTeam = UHCUtils.getTeam(damaged);
 

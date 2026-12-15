@@ -73,14 +73,16 @@ public class GameImpl implements Game {
     @Getter
     private final GameSetting setting;
 
+    private final List<Listener> listeners = List.of(
+            new CombatListener(),
+            new CombatLoggerListener(),
+            new ConnectListener(),
+            new GameListener(),
+            new PlayerDeathListener());
+
     @Override
     public List<Listener> listener() {
-        return List.of(
-                new CombatListener(),
-                new CombatLoggerListener(),
-                new ConnectListener(),
-                new GameListener(),
-                new PlayerDeathListener());
+        return this.listeners;
     }
 
     @Override

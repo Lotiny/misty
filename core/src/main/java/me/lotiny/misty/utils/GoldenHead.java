@@ -29,6 +29,10 @@ public class GoldenHead {
         return cachedItem.clone();
     }
 
+    public static boolean isGoldenHead(ItemStack item) {
+        return item != null && cachedItem != null && cachedItem.isSimilar(item);
+    }
+
     @PostInitialize
     public void onPostInit() {
         var config = Config.getMainConfig().getHealing().getGoldenHead();

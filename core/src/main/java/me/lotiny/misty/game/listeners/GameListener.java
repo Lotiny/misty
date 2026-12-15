@@ -67,10 +67,10 @@ public class GameListener implements Listener {
         Recipe recipe = event.getRecipe();
         if (recipe == null) return;
 
-        if (recipe.getResult().isSimilar(XMaterial.ENCHANTED_GOLDEN_APPLE.parseItem())) {
+        if (recipe.getResult().getType() == Material.ENCHANTED_GOLDEN_APPLE) {
             if (gameManager.getGame().getSetting().isGodApple()) return;
 
-            event.getInventory().setResult(XMaterial.AIR.parseItem());
+            event.getInventory().setResult(null);
         }
     }
 
@@ -122,19 +122,17 @@ public class GameListener implements Listener {
         };
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleAppleDrop(LeavesDecayEvent event) {
-        if (!event.isCancelled()) {
-            GameSetting setting = gameManager.getGame().getSetting();
-            int rate = setting.getAppleRate();
-            if (Fairy.random().nextInt(100) < rate) {
-                Block block = event.getBlock();
-                UHCUtils.dropItem(block.getLocation(), XMaterial.APPLE.parseItem());
-            }
+        GameSetting setting = gameManager.getGame().getSetting();
+        int rate = setting.getAppleRate();
+        if (Fairy.random().nextInt(100) < rate) {
+            Block block = event.getBlock();
+            UHCUtils.dropItem(block.getLocation(), XMaterial.APPLE.parseItem());
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleShears(BlockBreakEvent event) {
         Player player = event.getPlayer();
         ItemStack item = PlayerUtils.getItemInHand(player);
@@ -150,7 +148,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleBlockPlaceEvent(BlockPlaceEvent event) {
         Player player = event.getPlayer();
         GameRegistry registry = gameManager.getRegistry();
@@ -186,7 +184,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerBucketEmptyEvent(PlayerBucketEmptyEvent event) {
         Player player = event.getPlayer();
         Material bucket = event.getBucket();
@@ -207,7 +205,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerDamageEntity(EntityDamageByPlayerEvent event) {
         Player player = event.getDamager();
         if (!UHCUtils.isAlive(player.getUniqueId())) {
@@ -215,7 +213,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerDamage(PlayerDamageEvent event) {
         GameRegistry registry = gameManager.getRegistry();
         Player player = event.getPlayer();
@@ -225,7 +223,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerDamagePlayer(PlayerDamageByPlayerEvent event) {
         Player player = event.getPlayer();
         Player damager = event.getDamager();
@@ -255,7 +253,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleEntityTarget(EntityTargetEvent event) {
         if (event.getTarget() instanceof Player player) {
             if (!UHCUtils.isAlive(player.getUniqueId())) {
@@ -264,20 +262,18 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleBlockBreakEvent(BlockBreakEvent event) {
         Player player = event.getPlayer();
-        Profile profile = storageRegistry.getProfile(player.getUniqueId());
         if (!UHCUtils.isAlive(player.getUniqueId())) {
             event.setCancelled(true);
             return;
         }
 
-        if (UHCUtils.isAlive(player.getUniqueId())) {
-            Block block = event.getBlock();
-            if (XTag.DIAMOND_ORES.isTagged(XMaterial.matchXMaterial(block.getType()))) {
-                profile.getStats(StatType.DIAMOND_MINED).increase();
-            }
+        Block block = event.getBlock();
+        if (XTag.DIAMOND_ORES.isTagged(XMaterial.matchXMaterial(block.getType()))) {
+            Profile profile = storageRegistry.getProfile(player.getUniqueId());
+            profile.getStats(StatType.DIAMOND_MINED).increase();
         }
     }
 
@@ -337,7 +333,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerTeleportEvent(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
         Location to = event.getTo();
@@ -372,7 +368,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleFoodLevelChangeEvent(FoodLevelChangeEvent event) {
         if (event.getEntity() instanceof Player player) {
             if (!UHCUtils.isAlive(player.getUniqueId())) {
@@ -386,7 +382,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerBedEnterEvent(PlayerBedEnterEvent event) {
         Player player = event.getPlayer();
         GameSetting setting = gameManager.getGame().getSetting();
@@ -399,7 +395,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleEnterVehicle(VehicleEnterEvent event) {
         if (event.getEntered() instanceof Player player) {
             if (!UHCUtils.isAlive(player.getUniqueId())) {

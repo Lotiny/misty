@@ -25,6 +25,7 @@ import me.lotiny.misty.utils.Utilities;
 import me.lotiny.misty.utils.elo.EloUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Villager;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -48,27 +49,39 @@ public class CombatLoggerListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onEntityDeath(EntityDeathEvent event) {
+        if (gameManager.getRegistry().getCombatLoggers().isEmpty() || !(event.getEntity() instanceof Villager)) {
+            return;
+        }
         if (Metadata.provideForEntity(event.getEntity()).has(CombatLoggerImpl.COMBAT_LOGGER_KEY)) {
             handleCombatLoggerDeath(event);
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onEntityInteract(PlayerInteractEntityEvent event) {
+        if (gameManager.getRegistry().getCombatLoggers().isEmpty() || !(event.getRightClicked() instanceof Villager)) {
+            return;
+        }
         if (Metadata.provideForEntity(event.getRightClicked()).has(CombatLoggerImpl.COMBAT_LOGGER_KEY)) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onEntityPortal(EntityPortalEvent event) {
+        if (gameManager.getRegistry().getCombatLoggers().isEmpty() || !(event.getEntity() instanceof Villager)) {
+            return;
+        }
         if (Metadata.provideForEntity(event.getEntity()).has(CombatLoggerImpl.COMBAT_LOGGER_KEY)) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByPlayerEvent event) {
+        if (gameManager.getRegistry().getCombatLoggers().isEmpty() || !(event.getEntity() instanceof Villager)) {
+            return;
+        }
         if (Metadata.provideForEntity(event.getEntity()).has(CombatLoggerImpl.COMBAT_LOGGER_KEY)) {
             GameRegistry registry = gameManager.getRegistry();
             CombatLogger logger =
@@ -98,11 +111,14 @@ public class CombatLoggerListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onEntityPressurePlate(EntityInteractEvent event) {
-        if (XTag.PRESSURE_PLATES.isTagged(
-                        XMaterial.matchXMaterial(event.getBlock().getType()))
-                && Metadata.provideForEntity(event.getEntity()).has(CombatLoggerImpl.COMBAT_LOGGER_KEY)) {
+        if (gameManager.getRegistry().getCombatLoggers().isEmpty() || !(event.getEntity() instanceof Villager)) {
+            return;
+        }
+        if (Metadata.provideForEntity(event.getEntity()).has(CombatLoggerImpl.COMBAT_LOGGER_KEY)
+                && XTag.PRESSURE_PLATES.isTagged(
+                        XMaterial.matchXMaterial(event.getBlock().getType()))) {
             event.setCancelled(true);
         }
     }
@@ -113,6 +129,7 @@ public class CombatLoggerListener implements Listener {
 
         CombatLogger logger = registry.getCombatLoggers().remove(entityId);
         ConditionUtils.notNull(logger, "CombatLogger not found");
+        gameManager.getCombatLoggerCooldown().removeCooldown(logger);
 
         UUID playerUuid = logger.getPlayerUniqueId();
         MetadataMap playerMeta = Metadata.provideForPlayer(playerUuid);
@@ -179,8 +196,8 @@ public class CombatLoggerListener implements Listener {
 
     private void broadcastCombatLoggerDeath(
             Profile killerProfile, Profile dyingProfile, MetadataMap playerMeta, Player killer) {
-        int dyingKills =
-                playerMeta.getOrDefault(KeyEx.GAME_KILLS_KEY, new Stats()).getAmount();
+        Stats dyingStats = playerMeta.getOrNull(KeyEx.GAME_KILLS_KEY);
+        int dyingKills = dyingStats != null ? dyingStats.getAmount() : 0;
         int killerKills = UHCUtils.getGameKills(killer);
 
         Utilities.broadcast(String.format(

@@ -19,15 +19,22 @@ public class PlayerMoveListener implements MovementListener {
 
     @Override
     public void handleUpdateLocation(Player player, Location from, Location to) {
-        GameRegistry registry = gameManager.getRegistry();
+        if (from.getBlockX() == to.getBlockX() && from.getBlockZ() == to.getBlockZ()) {
+            return;
+        }
 
-        if (registry.getState() == GameState.INGAME) {
-            if (!UHCUtils.isAlive(player.getUniqueId()) && !player.hasPermission(Permission.SPECTATE_BYPASS)) {
-                if (Math.abs(to.getBlockX()) > 100 || Math.abs(to.getBlockZ()) > 100) {
-                    player.teleport(from);
-                    player.sendRichMessage("<red>You may only spectate within a 100x100 blocks area!");
-                }
-            }
+        GameRegistry registry = gameManager.getRegistry();
+        if (registry.getState() != GameState.INGAME) {
+            return;
+        }
+
+        if (Math.abs(to.getBlockX()) <= 100 && Math.abs(to.getBlockZ()) <= 100) {
+            return;
+        }
+
+        if (!UHCUtils.isAlive(player.getUniqueId()) && !player.hasPermission(Permission.SPECTATE_BYPASS)) {
+            player.teleport(from);
+            player.sendRichMessage("<red>You may only spectate within a 100x100 blocks area!");
         }
     }
 }

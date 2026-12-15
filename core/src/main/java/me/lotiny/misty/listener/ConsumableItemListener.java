@@ -26,9 +26,12 @@ public class ConsumableItemListener {
     public void onPostInit() {
         this.eventNode = EventNode.type("consumable-item-listeners", BukkitEventFilter.ALL);
         eventNode.addListener(BlockPlaceEvent.class, event -> {
-            ItemStack item = event.getItemInHand();
+            if (event.isCancelled()) {
+                return;
+            }
 
-            if (GoldenHead.getItem().isSimilar(item) || XMaterial.PLAYER_HEAD.isSimilar(item)) {
+            ItemStack item = event.getItemInHand();
+            if (GoldenHead.isGoldenHead(item) || XMaterial.PLAYER_HEAD.isSimilar(item)) {
                 event.setCancelled(true);
             }
         });
