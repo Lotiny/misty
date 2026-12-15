@@ -136,7 +136,11 @@ public class PlayerListener {
                     registry.getPlayersToScatter().remove(uuid);
                     registry.getPlayers().remove(uuid);
 
-                    storageRegistry.getProfileStorage().saveAsync(profile);
+                    storageRegistry.getProfileStorage().saveAsync(profile).thenRun(() -> {
+                        if (Bukkit.getPlayer(uuid) == null) {
+                            storageRegistry.getProfileStorage().evict(uuid.toString());
+                        }
+                    });
                 })
                 .build();
 

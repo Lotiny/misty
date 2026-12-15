@@ -136,9 +136,19 @@ public class MongoStorage<T> implements Storage<T> {
     }
 
     @Override
+    public CompletableFuture<Boolean> deleteAsync(T object) {
+        return CompletableFuture.supplyAsync(() -> delete(object));
+    }
+
+    @Override
     public void deleteAll() {
         cache.clear();
         collection.drop();
+    }
+
+    @Override
+    public CompletableFuture<Void> deleteAllAsync() {
+        return CompletableFuture.runAsync(this::deleteAll);
     }
 
     @Override
@@ -150,8 +160,13 @@ public class MongoStorage<T> implements Storage<T> {
     }
 
     @Override
-    public void saveAsync(T object) {
-        CompletableFuture.runAsync(() -> save(object));
+    public CompletableFuture<Void> saveAsync(T object) {
+        return CompletableFuture.runAsync(() -> save(object));
+    }
+
+    @Override
+    public void evict(String key) {
+        cache.remove(key);
     }
 
     @Override

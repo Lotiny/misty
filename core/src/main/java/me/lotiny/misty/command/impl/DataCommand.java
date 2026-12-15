@@ -42,13 +42,13 @@ public class DataCommand extends AbstractCommand {
 
     @Command("wipe")
     public void onWipe(BukkitCommandContext context) {
-        storageRegistry.getProfileStorage().deleteAll();
+        storageRegistry.getProfileStorage().deleteAllAsync();
         context.sendMessage(MessageType.INFO, "All player data has been dropped.");
     }
 
     @Command("reset")
     public void onReset(BukkitCommandContext context, @Arg("target") Profile profile) {
-        storageRegistry.getProfileStorage().delete(profile);
+        storageRegistry.getProfileStorage().deleteAsync(profile);
         context.sendMessage(MessageType.INFO, Message.DATA_RESET.replace("<player>", profile.getName()));
     }
 

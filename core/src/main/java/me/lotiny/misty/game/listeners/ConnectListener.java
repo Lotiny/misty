@@ -112,7 +112,8 @@ public class ConnectListener implements Listener {
 
         event.setQuitMessage(null);
 
-        if (UHCUtils.isAlive(uuid)) {
+        boolean alive = UHCUtils.isAlive(uuid);
+        if (alive) {
             CombatLoggerImpl logger = new CombatLoggerImpl(player);
             logger.setNameFormat("&c[CombatLogger] " + player.getName());
             logger.spawn(player.getLocation());
@@ -121,6 +122,10 @@ public class ConnectListener implements Listener {
             gameManager.checkWinner();
         }
 
-        storageRegistry.getProfileStorage().saveAsync(profile);
+        storageRegistry.getProfileStorage().saveAsync(profile).thenRun(() -> {
+            if (!alive && org.bukkit.Bukkit.getPlayer(uuid) == null) {
+                storageRegistry.getProfileStorage().evict(uuid.toString());
+            }
+        });
     }
 }

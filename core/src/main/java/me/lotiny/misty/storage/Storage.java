@@ -29,11 +29,17 @@ public interface Storage<T> {
 
     boolean delete(T object);
 
+    CompletableFuture<Boolean> deleteAsync(T object);
+
     void deleteAll();
+
+    CompletableFuture<Void> deleteAllAsync();
 
     void save(T object);
 
-    void saveAsync(T object);
+    CompletableFuture<Void> saveAsync(T object);
 
     void saveAll();
+
+    void evict(String key);
 }

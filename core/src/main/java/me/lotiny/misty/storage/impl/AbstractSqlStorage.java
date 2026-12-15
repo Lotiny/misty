@@ -201,6 +201,11 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
     }
 
     @Override
+    public CompletableFuture<Boolean> deleteAsync(T object) {
+        return CompletableFuture.supplyAsync(() -> delete(object));
+    }
+
+    @Override
     public void deleteAll() {
         cache.clear();
         String sql = "TRUNCATE TABLE " + tableName;
@@ -211,6 +216,11 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
         } catch (SQLException e) {
             log.error("{}", e.getMessage());
         }
+    }
+
+    @Override
+    public CompletableFuture<Void> deleteAllAsync() {
+        return CompletableFuture.runAsync(this::deleteAll);
     }
 
     @Override
@@ -231,8 +241,13 @@ public abstract class AbstractSqlStorage<T> implements Storage<T> {
     }
 
     @Override
-    public void saveAsync(T object) {
-        CompletableFuture.runAsync(() -> save(object));
+    public CompletableFuture<Void> saveAsync(T object) {
+        return CompletableFuture.runAsync(() -> save(object));
+    }
+
+    @Override
+    public void evict(String key) {
+        cache.remove(key);
     }
 
     @Override

@@ -46,7 +46,7 @@ import java.util.logging.Logger;
 @Slf4j
 public class StorageRegistry {
 
-    public static Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    public static Gson GSON = new GsonBuilder().create();
 
     @Getter
     private MongoDatabase mongoDatabase;
@@ -163,9 +163,18 @@ public class StorageRegistry {
         config.setJdbcUrl(url);
         config.setUsername(sql.getUsername());
         config.setPassword(sql.getPassword());
-        config.setMaximumPoolSize(sql.getMaximumPoolSize());
+        applyPoolSettings(config, sql.getMaximumPoolSize());
 
         return config;
+    }
+
+    private void applyPoolSettings(HikariConfig config, int maxPoolSize) {
+        config.setPoolName("Misty-Pool");
+        config.setMaximumPoolSize(maxPoolSize);
+        config.setMinimumIdle(Math.min(2, maxPoolSize));
+        config.setConnectionTimeout(30_000L);
+        config.setIdleTimeout(600_000L);
+        config.setMaxLifetime(1_800_000L);
     }
 
     private HikariConfig createMySqlConfig() {
@@ -222,7 +231,7 @@ public class StorageRegistry {
         HikariConfig config = new HikariConfig();
         config.setDriverClassName(ensureDriver("org.h2.Driver"));
         config.setJdbcUrl(url);
-        config.setMaximumPoolSize(10);
+        applyPoolSettings(config, 10);
         return config;
     }
 
