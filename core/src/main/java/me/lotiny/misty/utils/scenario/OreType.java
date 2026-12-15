@@ -4,7 +4,8 @@ import com.cryptomorin.xseries.XMaterial;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
-import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.Optional;
 
 @Getter
@@ -40,6 +41,14 @@ public enum OreType {
     EMERALD_ORE(XMaterial.EMERALD_ORE, XMaterial.EMERALD, XMaterial.EMERALD, 1, 4),
     DEEPSLATE_EMERALD_ORE(XMaterial.DEEPSLATE_EMERALD_ORE, XMaterial.EMERALD, XMaterial.EMERALD, 1, 4);
 
+    private static final Map<XMaterial, OreType> BY_INPUT = new EnumMap<>(XMaterial.class);
+
+    static {
+        for (OreType oreType : values()) {
+            BY_INPUT.put(oreType.input, oreType);
+        }
+    }
+
     private final XMaterial input;
     private final XMaterial output;
     private final XMaterial smelted;
@@ -47,8 +56,9 @@ public enum OreType {
     private final int exp;
 
     public static Optional<OreType> get(XMaterial material) {
-        return Arrays.stream(OreType.values())
-                .filter(oreType -> oreType.getInput() == material)
-                .findFirst();
+        if (material == null) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(BY_INPUT.get(material));
     }
 }

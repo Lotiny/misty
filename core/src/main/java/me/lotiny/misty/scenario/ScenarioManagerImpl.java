@@ -33,9 +33,10 @@ import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
+import java.util.Locale;
+import java.util.Map;
 
 @InjectableComponent
 @Slf4j
@@ -45,7 +46,9 @@ public class ScenarioManagerImpl implements ScenarioManager {
     private static TeamManager teamManager;
 
     private final List<Scenario> scenarios = new ArrayList<>();
+    private final Map<String, Scenario> scenariosByKey = new HashMap<>();
     private final List<String> scenariosToEnable = new ArrayList<>();
+    private final List<Scenario> enabledScenarios = new ArrayList<>();
 
     @Getter
     private final List<ItemStack> droppedItems = new ArrayList<>();
@@ -71,6 +74,7 @@ public class ScenarioManagerImpl implements ScenarioManager {
 
                     if (scenario.shouldRegister()) {
                         scenarios.add(scenario);
+                        scenariosByKey.put(normalizeName(scenario.getName()), scenario);
                         loadedCount++;
                     }
 
@@ -97,10 +101,7 @@ public class ScenarioManagerImpl implements ScenarioManager {
 
     @Override
     public List<Scenario> getEnabledScenarios() {
-        return scenariosToEnable.stream()
-                .map(this::getScenario)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
+        return new ArrayList<>(this.enabledScenarios);
     }
 
     @Override
@@ -115,15 +116,20 @@ public class ScenarioManagerImpl implements ScenarioManager {
 
     @Override
     public boolean isEnabled(String name) {
-        return getScenario(name).isEnabled();
+        Scenario scenario = getScenario(name);
+        return scenario != null && scenario.isEnabled();
     }
 
     @Override
     public Scenario getScenario(String name) {
-        return scenarios.stream()
-                .filter(scenario -> StringUtils.rb(scenario.getName()).equalsIgnoreCase(StringUtils.rb(name)))
-                .findFirst()
-                .orElse(null);
+        if (name == null) {
+            return null;
+        }
+        return scenariosByKey.get(normalizeName(name));
+    }
+
+    private String normalizeName(String name) {
+        return StringUtils.rb(name).toLowerCase(Locale.ROOT);
     }
 
     @Override
@@ -176,13 +182,13 @@ public class ScenarioManagerImpl implements ScenarioManager {
 
         scenario.setEnabled(true);
 
-        if (gameManager.getRegistry().getState() == GameState.LOBBY) {
-            scenariosToEnable.add(scenario.getName());
-            return;
-        }
-
         if (!scenariosToEnable.contains(scenario.getName())) {
             scenariosToEnable.add(scenario.getName());
+            enabledScenarios.add(scenario);
+        }
+
+        if (gameManager.getRegistry().getState() == GameState.LOBBY) {
+            return;
         }
 
         droppedItems.addAll(scenario.getDroppedItems());
@@ -193,8 +199,7 @@ public class ScenarioManagerImpl implements ScenarioManager {
 
     @Override
     public void disable(Scenario scenario, GameManager gameManager, CommandSender sender, boolean messageLog) {
-        for (String activeScenarioName : scenariosToEnable) {
-            Scenario activeScenario = getScenario(activeScenarioName);
+        for (Scenario activeScenario : new ArrayList<>(enabledScenarios)) {
             if (activeScenario.equals(scenario)) {
                 continue;
             }
@@ -215,14 +220,14 @@ public class ScenarioManagerImpl implements ScenarioManager {
         }
 
         scenario.setEnabled(false);
+        scenariosToEnable.remove(scenario.getName());
+        enabledScenarios.remove(scenario);
 
         GameState state = gameManager.getRegistry().getState();
         if (state == GameState.LOBBY || state == GameState.SCATTERING) {
-            scenariosToEnable.remove(scenario.getName());
             return;
         }
 
-        scenariosToEnable.remove(scenario.getName());
         droppedItems.removeAll(scenario.getDroppedItems());
         HandlerList.unregisterAll(scenario);
 

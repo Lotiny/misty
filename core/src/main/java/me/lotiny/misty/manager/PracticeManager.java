@@ -25,8 +25,8 @@ import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Getter
@@ -36,7 +36,7 @@ import java.util.UUID;
 public class PracticeManager {
 
     private final GameManager gameManager;
-    private final List<UUID> players = new ArrayList<>();
+    private final Set<UUID> players = new HashSet<>();
     private Kit kit;
     private int maxPlayers;
     private int teleportRadius;

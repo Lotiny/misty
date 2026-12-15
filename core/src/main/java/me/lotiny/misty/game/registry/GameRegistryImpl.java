@@ -17,7 +17,6 @@ import org.bukkit.entity.Player;
 
 import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -28,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class GameRegistryImpl implements GameRegistry {
 
     private final Map<UUID, CombatLogger> combatLoggers = new ConcurrentHashMap<>();
-    private final Map<UUID, Boolean> players = new HashMap<>();
+    private final Map<UUID, Boolean> players = new ConcurrentHashMap<>();
 
     private List<UUID> playersToScatter = new ArrayList<>();
     private List<UUID> playersScattered = new ArrayList<>();

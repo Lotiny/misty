@@ -22,6 +22,18 @@ import java.util.List;
 
 public class EggsScenario extends Scenario {
 
+    private static final List<EntityType> SPAWNABLE_TYPES = buildSpawnableTypes();
+
+    private static List<EntityType> buildSpawnableTypes() {
+        List<EntityType> types = new ArrayList<>();
+        for (EntityType type : EntityType.values()) {
+            if (type.isAlive() && type.isSpawnable() && type != EntityType.VILLAGER) {
+                types.add(type);
+            }
+        }
+        return List.copyOf(types);
+    }
+
     @Override
     public String getName() {
         return "Eggs";
@@ -44,17 +56,7 @@ public class EggsScenario extends Scenario {
 
         if (!(proj instanceof Egg)) return;
 
-        List<EntityType> types = new ArrayList<>();
-
-        for (EntityType type : EntityType.values()) {
-            if (!type.isAlive() || !type.isSpawnable() || type == EntityType.VILLAGER) {
-                continue;
-            }
-
-            types.add(type);
-        }
-
-        EntityType type = types.get(Fairy.random().nextInt(types.size()));
+        EntityType type = SPAWNABLE_TYPES.get(Fairy.random().nextInt(SPAWNABLE_TYPES.size()));
 
         Location loc = proj.getLocation();
         World world = proj.getWorld();

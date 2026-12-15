@@ -4,7 +4,9 @@ import com.cryptomorin.xseries.XMaterial;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
-import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 
 @RequiredArgsConstructor
 public enum StatType {
@@ -16,17 +18,25 @@ public enum StatType {
     TOTAL_DAMAGE(XMaterial.REDSTONE),
     DIAMOND_MINED(XMaterial.DIAMOND_ORE);
 
+    private static final Map<String, StatType> BY_DATA = new HashMap<>();
+
+    static {
+        for (StatType type : values()) {
+            BY_DATA.put(type.getData(), type);
+        }
+    }
+
     @Getter
     private final XMaterial material;
 
     public static StatType get(String data) {
-        return Arrays.stream(values())
-                .filter(s -> s.getData().equals(data.toLowerCase()))
-                .findFirst()
-                .orElse(null);
+        if (data == null) {
+            return null;
+        }
+        return BY_DATA.get(data.toLowerCase(Locale.ROOT));
     }
 
     public String getData() {
-        return this.name().toLowerCase();
+        return this.name().toLowerCase(Locale.ROOT);
     }
 }

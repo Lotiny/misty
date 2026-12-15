@@ -44,7 +44,7 @@ public class UHCUtils {
     private static PluginHookManager pluginHookManager;
 
     public boolean isAlive(UUID uuid) {
-        return gameManager.getRegistry().getAlivePlayers().contains(uuid);
+        return Boolean.TRUE.equals(gameManager.getRegistry().getPlayers().get(uuid));
     }
 
     public String getGameType() {
@@ -149,14 +149,17 @@ public class UHCUtils {
     }
 
     public int getGameKills(Player player) {
-        return Metadata.provideForPlayer(player)
-                .getOrDefault(KeyEx.GAME_KILLS_KEY, new Stats())
-                .getAmount();
+        Stats stats = Metadata.provideForPlayer(player).getOrNull(KeyEx.GAME_KILLS_KEY);
+        return stats != null ? stats.getAmount() : 0;
     }
 
     public void increaseGameKills(Player player) {
-        Stats stats = Metadata.provideForPlayer(player).getOrDefault(KeyEx.GAME_KILLS_KEY, new Stats());
+        var metadata = Metadata.provideForPlayer(player);
+        Stats stats = metadata.getOrNull(KeyEx.GAME_KILLS_KEY);
+        if (stats == null) {
+            stats = new Stats();
+            metadata.put(KeyEx.GAME_KILLS_KEY, stats);
+        }
         stats.increase();
-        Metadata.provideForPlayer(player).put(KeyEx.GAME_KILLS_KEY, stats);
     }
 }

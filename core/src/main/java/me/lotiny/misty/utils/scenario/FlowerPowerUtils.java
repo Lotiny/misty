@@ -33,6 +33,8 @@ public class FlowerPowerUtils {
     @Getter
     private Set<ItemStack> items;
 
+    private RandomSelector<ItemStack> selector;
+
     @Getter
     private int dropXp;
 
@@ -46,6 +48,7 @@ public class FlowerPowerUtils {
         this.items = new HashSet<>();
         this.dropXp = config.getFlowerPower().getExpDrop();
         registerMaterials();
+        this.selector = new RandomSelector<>(this.items, Fairy.random());
     }
 
     private void registerMaterials() {
@@ -60,8 +63,7 @@ public class FlowerPowerUtils {
 
     public ItemStack getRandomDrop() {
         FastRandom random = Fairy.random();
-        RandomSelector<ItemStack> selector = new RandomSelector<>(items, random);
-        ItemStack item = selector.getRandomElement();
+        ItemStack item = this.selector.getRandomElement();
 
         if (!gameManager.getGame().getSetting().isGodApple() && XMaterial.ENCHANTED_GOLDEN_APPLE.isSimilar(item)) {
             return getRandomDrop();
