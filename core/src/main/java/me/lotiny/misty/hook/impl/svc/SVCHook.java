@@ -122,7 +122,8 @@ public class SVCHook implements PluginHook, VoicechatPlugin {
                 return existing;
             }
 
-            return serverApi.groupBuilder()
+            return serverApi
+                    .groupBuilder()
                     .setName("Team #" + id)
                     .setPassword(UUID.randomUUID().toString())
                     .setType(Group.Type.NORMAL)
