@@ -73,7 +73,21 @@ public class CustomItemRecipeCreatorImpl implements CustomItemRecipeCreator {
                         "Unsupported ingredient type: " + ingredient.getClass().getName());
         };
 
-        return new RecipeChoice.ExactChoice(item);
+        return createExactChoice(item);
+    }
+
+    private static RecipeChoice createExactChoice(ItemStack item) {
+        try {
+            return RecipeChoice.exactChoice(item);
+        } catch (NoSuchMethodError e) {
+            try {
+                return RecipeChoice.ExactChoice.class
+                        .getConstructor(ItemStack.class)
+                        .newInstance(item);
+            } catch (ReflectiveOperationException ex) {
+                throw new IllegalStateException("Failed to create RecipeChoice.ExactChoice", ex);
+            }
+        }
     }
 
     private String generateNamespace() {

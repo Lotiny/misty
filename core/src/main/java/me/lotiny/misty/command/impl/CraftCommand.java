@@ -10,11 +10,13 @@ import me.lotiny.misty.api.customitem.CustomItem;
 import me.lotiny.misty.api.customitem.CustomItemRegistry;
 import me.lotiny.misty.command.AbstractCommand;
 import me.lotiny.misty.utils.ItemStackUtils;
+import net.kyori.adventure.text.Component;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MenuType;
 import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
 
@@ -45,13 +47,13 @@ public class CraftCommand extends AbstractCommand {
                 return;
             }
 
-            InventoryView view = MenuType.CRAFTING.create(player, "Crafting");
+            InventoryView view = MenuType.CRAFTING.create(player, Component.text("Crafting"));
             player.openInventory(view);
 
             Inventory inventory = view.getTopInventory();
             ItemStack[] contents = player.getInventory().getContents();
             if (foundRecipe instanceof ShapedRecipe shapedRecipe) {
-                Map<Character, ItemStack> ingredientMap = shapedRecipe.getIngredientMap();
+                Map<Character, RecipeChoice> choiceMap = shapedRecipe.getChoiceMap();
                 String[] shape = shapedRecipe.getShape();
 
                 for (int i = 0; i < shape.length; i++) {
@@ -59,7 +61,7 @@ public class CraftCommand extends AbstractCommand {
 
                     for (int j = 0; j < row.length(); j++) {
                         char key = row.charAt(j);
-                        ItemStack required = ingredientMap.get(key);
+                        ItemStack required = ItemStackUtils.fromRecipeChoice(choiceMap.get(key));
                         if (ItemStackUtils.isNull(required)) {
                             continue;
                         }
@@ -90,10 +92,11 @@ public class CraftCommand extends AbstractCommand {
                 }
 
             } else if (foundRecipe instanceof ShapelessRecipe shapelessRecipe) {
-                List<ItemStack> ingredients = shapelessRecipe.getIngredientList();
+                List<RecipeChoice> choices = shapelessRecipe.getChoiceList();
                 int craftingSlot = 1;
 
-                for (ItemStack ingredient : ingredients) {
+                for (RecipeChoice choice : choices) {
+                    ItemStack ingredient = ItemStackUtils.fromRecipeChoice(choice);
                     if (ItemStackUtils.isNull(ingredient)) {
                         continue;
                     }

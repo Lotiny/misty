@@ -3,12 +3,19 @@ package me.lotiny.misty.utils;
 import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XPotion;
 import io.fairyproject.util.ConditionUtils;
+import io.papermc.paper.registry.RegistryAccess;
+import io.papermc.paper.registry.RegistryKey;
 import lombok.experimental.UtilityClass;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemType;
+import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.potion.PotionType;
 import org.jetbrains.annotations.Contract;
+
+import java.util.List;
 
 @UtilityClass
 public class ItemStackUtils {
@@ -55,5 +62,23 @@ public class ItemStackUtils {
 
         PotionType type = meta.getBasePotionType();
         return type != null ? XPotion.of(type) : null;
+    }
+
+    public ItemStack fromRecipeChoice(RecipeChoice choice) {
+        if (choice instanceof RecipeChoice.ExactChoice exact) {
+            List<ItemStack> choices = exact.getChoices();
+            return choices.isEmpty() ? null : choices.getFirst().clone();
+        }
+        if (choice instanceof RecipeChoice.MaterialChoice material) {
+            List<Material> choices = material.getChoices();
+            return choices.isEmpty() ? null : ItemStack.of(choices.getFirst());
+        }
+        if (choice instanceof RecipeChoice.ItemTypeChoice itemType) {
+            return itemType.itemTypes().resolve(RegistryAccess.registryAccess().getRegistry(RegistryKey.ITEM)).stream()
+                    .findFirst()
+                    .map(ItemType::createItemStack)
+                    .orElse(null);
+        }
+        return null;
     }
 }

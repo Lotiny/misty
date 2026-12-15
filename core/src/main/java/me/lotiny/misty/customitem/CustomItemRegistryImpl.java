@@ -15,6 +15,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
 
@@ -128,9 +129,9 @@ public class CustomItemRegistryImpl implements CustomItemRegistry {
             }
         }
 
-        for (Map.Entry<Character, ItemStack> entry : recipe.getIngredientMap().entrySet()) {
+        for (Map.Entry<Character, RecipeChoice> entry : recipe.getChoiceMap().entrySet()) {
             char key = entry.getKey();
-            ItemStack requiredItem = entry.getValue();
+            ItemStack requiredItem = ItemStackUtils.fromRecipeChoice(entry.getValue());
             if (requiredItem == null) {
                 continue;
             }
@@ -161,7 +162,8 @@ public class CustomItemRegistryImpl implements CustomItemRegistry {
 
     private boolean canCraftShapeless(Player player, ShapelessRecipe recipe, ItemStack usedItem, boolean update) {
         Map<ItemStack, Integer> requiredMap = new HashMap<>();
-        for (ItemStack ingredient : recipe.getIngredientList()) {
+        for (RecipeChoice choice : recipe.getChoiceList()) {
+            ItemStack ingredient = ItemStackUtils.fromRecipeChoice(choice);
             if (ingredient == null) continue;
 
             requiredMap.merge(ingredient, ingredient.getAmount(), Integer::sum);

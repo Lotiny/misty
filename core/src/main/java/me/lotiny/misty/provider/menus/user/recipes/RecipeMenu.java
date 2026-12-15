@@ -9,10 +9,12 @@ import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.customitem.CustomItem;
 import me.lotiny.misty.provider.menus.MenuItem;
 import me.lotiny.misty.provider.menus.MistyMenu;
+import me.lotiny.misty.utils.ItemStackUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
 
@@ -73,10 +75,11 @@ public class RecipeMenu extends MistyMenu {
     }
 
     private void handleShapedRecipe(Map<Integer, MenuItem> slots, ShapedRecipe recipe) {
+        Map<Character, RecipeChoice> choiceMap = recipe.getChoiceMap();
         int index = 0;
         for (String row : recipe.getShape()) {
             for (char c : row.toCharArray()) {
-                ItemStack ingredient = recipe.getIngredientMap().get(c);
+                ItemStack ingredient = ItemStackUtils.fromRecipeChoice(choiceMap.get(c));
                 slots.put(
                         CRAFTING_SLOTS[index],
                         MenuItem.of(
@@ -90,7 +93,9 @@ public class RecipeMenu extends MistyMenu {
 
     private void handleShapelessRecipe(Map<Integer, MenuItem> slots, ShapelessRecipe recipe) {
         int index = 0;
-        for (ItemStack ingredient : recipe.getIngredientList()) {
+        for (RecipeChoice choice : recipe.getChoiceList()) {
+            ItemStack ingredient = ItemStackUtils.fromRecipeChoice(choice);
+            if (ingredient == null) continue;
             int amount = Math.max(1, ingredient.getAmount());
             for (int i = 0; i < amount && index < CRAFTING_SLOTS.length; i++, index++) {
                 slots.put(
