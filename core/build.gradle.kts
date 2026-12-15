@@ -45,7 +45,7 @@ dependencies {
     implementation(project(":api"))
 
     // Paper dependency
-    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     // Simple Voice Chat dependency
     compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.27")
     // Chunky dependency
