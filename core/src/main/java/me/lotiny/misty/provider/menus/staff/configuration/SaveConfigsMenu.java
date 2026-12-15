@@ -60,7 +60,7 @@ public class SaveConfigsMenu extends MistyPaginatedMenu {
         return MenuItem.of(
                 ItemBuilder.of(XMaterial.PAPER)
                         .name(LegacyAdventureUtil.decode(setting.getConfigName()))
-                        .lore(getLore(setting))
+                        .lores(getLore(setting))
                         .build(),
                 (player, clickType) -> {
                     if (!player.hasPermission(Permission.HOST_PERMISSION)) return;
@@ -119,28 +119,28 @@ public class SaveConfigsMenu extends MistyPaginatedMenu {
         return now.format(DATE_FORMATTER);
     }
 
-    private List<String> getLore(GameSetting setting) {
+    private List<Component> getLore(GameSetting setting) {
         List<String> lore = new ArrayList<>();
         lore.add(" ");
-        lore.add("&fConfig Id&7: &b" + setting.getConfigId());
-        lore.add("&fDefault&7: &b" + setting.isDef());
+        lore.add("<white>Config Id<gray>: <#74D2ED>" + setting.getConfigId());
+        lore.add("<white>Default<gray>: <#74D2ED>" + setting.isDef());
         lore.add(" ");
-        lore.add("&fTeam Size&7: &b" + setting.getTeamSize());
-        lore.add("&fScenarios&7:");
+        lore.add("<white>Team Size<gray>: <#74D2ED>" + setting.getTeamSize());
+        lore.add("<white>Scenarios<gray>:");
 
         if (setting.getEnabledScenarios().isEmpty()) {
-            lore.add("  &7- &cNone");
+            lore.add("  <gray>- <red>None");
         } else {
-            setting.getEnabledScenarios().forEach(s -> lore.add("  &7- &b" + s));
+            setting.getEnabledScenarios().forEach(s -> lore.add("  <gray>- <#74D2ED>" + s));
         }
 
         lore.add(" ");
-        lore.add("&fSaved By&7: &b" + setting.getSavedBy());
-        lore.add("&fSaved Date&7: &b" + setting.getSavedDate());
+        lore.add("<white>Saved By<gray>: <#74D2ED>" + setting.getSavedBy());
+        lore.add("<white>Saved Date<gray>: <#74D2ED>" + setting.getSavedDate());
         lore.add(" ");
-        lore.add("&7Left-click to use this game config.");
-        lore.add("&7Right-click to open editor menu.");
+        lore.add("<gray>Left-click to use this game config.");
+        lore.add("<gray>Right-click to open editor menu.");
         lore.add(" ");
-        return lore;
+        return lore.stream().map(LegacyAdventureUtil::decode).toList();
     }
 }

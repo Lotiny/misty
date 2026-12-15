@@ -5,6 +5,7 @@ import com.cryptomorin.xseries.XPotion;
 import io.fairyproject.bukkit.gui.Gui;
 import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.gui.pane.PaginatedPane;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import lombok.Getter;
@@ -36,7 +37,7 @@ import java.util.function.Function;
 @RequiredArgsConstructor
 public class ConfigMenu extends MistyPaginatedMenu {
 
-    private static final String VALUE_SEPARATOR = "&7: &f";
+    private static final String VALUE_SEPARATOR = "<gray>: <white>";
     private static final int SLOT_HOST = 4;
     private static final int SLOT_SCENARIOS = 40;
 
@@ -116,7 +117,8 @@ public class ConfigMenu extends MistyPaginatedMenu {
         ConfigType configType = ConfigType.GAME_TYPE;
         return MenuItem.of(
                 ItemBuilder.of(configType.getMaterial())
-                        .name("&bTeam Size" + VALUE_SEPARATOR + UHCUtils.getGameType())
+                        .name(LegacyAdventureUtil.decode(
+                                "<#74D2ED>Team Size" + VALUE_SEPARATOR + UHCUtils.getGameType()))
                         .build(),
                 ((player, clickType) -> {
                     if (!player.hasPermission(Permission.HOST_PERMISSION)) return;
@@ -133,7 +135,8 @@ public class ConfigMenu extends MistyPaginatedMenu {
     private MenuItem buildBorderButton() {
         return MenuItem.of(
                 ItemBuilder.of(XMaterial.BEDROCK)
-                        .name("&bBorder Size" + VALUE_SEPARATOR + setting.getBorderSize())
+                        .name(LegacyAdventureUtil.decode(
+                                "<#74D2ED>Border Size" + VALUE_SEPARATOR + setting.getBorderSize()))
                         .build(),
                 (player, clickType) -> {
                     if (!player.hasPermission(Permission.HOST_PERMISSION)) return;
@@ -165,7 +168,8 @@ public class ConfigMenu extends MistyPaginatedMenu {
     private MenuItem buildConfigButton(ConfigType configType, Object value) {
         return MenuItem.of(
                 ItemBuilder.of(configType.getMaterial())
-                        .name("&b" + Utilities.getFormattedName(configType.name()) + VALUE_SEPARATOR + value)
+                        .name(LegacyAdventureUtil.decode(
+                                "<#74D2ED>" + Utilities.getFormattedName(configType.name()) + VALUE_SEPARATOR + value))
                         .build(),
                 ((player, clickType) -> {
                     if (!player.hasPermission(Permission.HOST_PERMISSION)) return;
@@ -211,7 +215,7 @@ public class ConfigMenu extends MistyPaginatedMenu {
 
     private ItemStack buildPotionConfigItem(PotionConfig potion, boolean config) {
         ItemStack item = ItemBuilder.of(XMaterial.POTION)
-                .name("&b" + potion.getName() + VALUE_SEPARATOR + config)
+                .name(LegacyAdventureUtil.decode("<#74D2ED>" + potion.getName() + VALUE_SEPARATOR + config))
                 .build();
 
         PotionMeta meta = (PotionMeta) item.getItemMeta();
