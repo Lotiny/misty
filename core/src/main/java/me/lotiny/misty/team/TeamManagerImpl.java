@@ -9,6 +9,8 @@ import me.lotiny.misty.api.team.Team;
 import me.lotiny.misty.api.team.TeamManager;
 import me.lotiny.misty.api.team.invitation.TeamInvitation;
 import me.lotiny.misty.api.team.invitation.TeamInvitationCooldown;
+import me.lotiny.misty.hook.PluginHookManager;
+import me.lotiny.misty.hook.impl.svc.SVCHook;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.UHCUtils;
@@ -26,6 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class TeamManagerImpl implements TeamManager {
 
     private final StorageRegistry storageRegistry;
+    private final PluginHookManager pluginHookManager;
 
     private AtomicInteger counter;
 
@@ -81,6 +84,11 @@ public class TeamManagerImpl implements TeamManager {
         });
 
         teams.remove(team.getId());
+
+        SVCHook svcHook = pluginHookManager.getSvcHook();
+        if (svcHook != null) {
+            svcHook.removeTeamGroup(team.getId());
+        }
     }
 
     private Team registerTeam(int id, Player player) {

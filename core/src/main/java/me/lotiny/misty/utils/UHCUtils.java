@@ -11,6 +11,8 @@ import me.lotiny.misty.api.game.registry.GameRegistry;
 import me.lotiny.misty.api.profile.stats.Stats;
 import me.lotiny.misty.api.scenario.ScenarioManager;
 import me.lotiny.misty.api.team.Team;
+import me.lotiny.misty.hook.PluginHookManager;
+import me.lotiny.misty.hook.impl.svc.SVCHook;
 import me.lotiny.misty.kit.Kit;
 import me.lotiny.misty.kit.KitManager;
 import me.lotiny.misty.scenario.impl.NoCleanScenario;
@@ -37,6 +39,9 @@ public class UHCUtils {
 
     @Autowired
     private static KitManager kitManager;
+
+    @Autowired
+    private static PluginHookManager pluginHookManager;
 
     public boolean isAlive(UUID uuid) {
         return gameManager.getRegistry().getAlivePlayers().contains(uuid);
@@ -127,6 +132,15 @@ public class UHCUtils {
             Metadata.provideForPlayer(player).remove(KeyEx.TEAM_KEY);
         } else {
             Metadata.provideForPlayer(player).put(KeyEx.TEAM_KEY, team);
+        }
+
+        SVCHook svcHook = pluginHookManager.getSvcHook();
+        if (svcHook != null) {
+            if (team == null) {
+                svcHook.leaveTeamGroup(player.getUniqueId());
+            } else {
+                svcHook.joinTeamGroup(player.getUniqueId(), team);
+            }
         }
     }
 
