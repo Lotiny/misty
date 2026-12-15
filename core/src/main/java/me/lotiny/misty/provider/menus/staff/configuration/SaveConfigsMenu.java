@@ -5,6 +5,7 @@ import com.cryptomorin.xseries.XSound;
 import io.fairyproject.bukkit.gui.Gui;
 import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.gui.pane.PaginatedPane;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import me.lotiny.misty.api.game.GameManager;
@@ -58,7 +59,7 @@ public class SaveConfigsMenu extends MistyPaginatedMenu {
     private MenuItem buildConfigButton(GameSetting setting) {
         return MenuItem.of(
                 ItemBuilder.of(XMaterial.PAPER)
-                        .name(setting.getConfigName())
+                        .name(LegacyAdventureUtil.decode(setting.getConfigName()))
                         .lore(getLore(setting))
                         .build(),
                 (player, clickType) -> {

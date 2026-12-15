@@ -1,6 +1,7 @@
 package me.lotiny.misty.provider.hotbar;
 
 import io.fairyproject.Fairy;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.FairyItem;
 import io.fairyproject.bukkit.util.items.FairyItemRegistry;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
@@ -75,8 +76,10 @@ public class HotBar {
                     String id = UUID.randomUUID().toString();
                     FairyItem.Builder builder = FairyItem.builder(id)
                             .item(ItemBuilder.of(item.getMaterial())
-                                    .name(item.getName())
-                                    .lore(item.getLore())
+                                    .name(LegacyAdventureUtil.decode(item.getName()))
+                                    .lores(item.getLore().stream()
+                                            .map(LegacyAdventureUtil::decode)
+                                            .toList())
                                     .itemFlag(ItemFlag.HIDE_ATTRIBUTES));
 
                     if (parts != null && parts.length == 2) {

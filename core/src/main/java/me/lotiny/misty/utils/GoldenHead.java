@@ -1,6 +1,7 @@
 package me.lotiny.misty.utils;
 
 import com.cryptomorin.xseries.XMaterial;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.DependsOn;
 import io.fairyproject.container.InjectableComponent;
@@ -40,7 +41,8 @@ public class GoldenHead {
             builder = ItemBuilder.of(material);
         }
 
-        ItemStack tempItem = builder.name(config.getName()).build();
+        ItemStack tempItem =
+                builder.name(LegacyAdventureUtil.decode(config.getName())).build();
 
         ConditionUtils.notNull(tempItem, "Failed to create a GoldenHead");
 

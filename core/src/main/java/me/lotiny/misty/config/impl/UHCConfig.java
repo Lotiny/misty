@@ -25,7 +25,7 @@ public final class UHCConfig extends BaseConfig {
     @Configuration
     public static class GameConfig {
 
-        private String name = "&bMisty &e(Default Config)";
+        private String name = "<aqua>Misty <yellow>(Default Config)";
 
         private boolean isDefault = true;
 

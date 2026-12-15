@@ -133,7 +133,7 @@ public final class MainConfig extends BaseConfig {
             private int interval = 30;
 
             @Comment("The announcement message that will be sent.")
-            private String message = "<prefix> &c<required> more players are required to start!";
+            private String message = "<prefix> <red><required> more players are required to start!";
         }
     }
 
@@ -240,7 +240,7 @@ public final class MainConfig extends BaseConfig {
                 XMaterial.PLAYER_HEAD,
                 "http://textures.minecraft.net/texture/2a26a2e579ad480e90f89ec04cda38e5662b95d113d6f2da34846f892ffc2e5b",
                 0.5F,
-                "&6&lGolden Head",
+                "<gold><bold>Golden Head</bold>",
                 List.of(XPotion.REGENERATION.buildPotionEffect(200, 3), XPotion.ABSORPTION.buildPotionEffect(3000, 1)));
 
         @Getter
@@ -309,13 +309,13 @@ public final class MainConfig extends BaseConfig {
         private boolean enabled = true;
 
         @Comment("The chat format for normal gameplay.")
-        private String normal = "<prefix><player><suffix>&7: &f<message>";
+        private String normal = "<prefix><player><suffix><gray>: <white><message>";
 
         @Comment("The chat format for team messages.")
-        private String team = "&7[&aTeam-Chat&7] &r<prefix><player><suffix>&7: &f<message>";
+        private String team = "<gray>[<green>Team-Chat<gray>] <reset><prefix><player><suffix><gray>: <white><message>";
 
         @Comment("The chat format for spectators.")
-        private String spectator = "&7[Spectate&7] &r<prefix><player><suffix>&7: &f<message>";
+        private String spectator = "<gray>[Spectate<gray>] <reset><prefix><player><suffix><gray>: <white><message>";
     }
 
     @Getter
@@ -323,12 +323,12 @@ public final class MainConfig extends BaseConfig {
     public static class ChatPrefix {
 
         @Comment("The prefix for host players.")
-        private String hostPrefix = "&7[&6Host&7] &r";
+        private String hostPrefix = "<gray>[<gold>Host<gray>] <reset>";
 
         @Comment("The prefix for moderator players.")
-        private String modPrefix = "&7[&5Mod&7] &r";
+        private String modPrefix = "<gray>[<dark_purple>Mod<gray>] <reset>";
 
         @Comment("The team prefix to use in team games.")
-        private String teamPrefix = "&7[&a#<id>&7] &r";
+        private String teamPrefix = "<gray>[<green>#<id><gray>] <reset>";
     }
 }
