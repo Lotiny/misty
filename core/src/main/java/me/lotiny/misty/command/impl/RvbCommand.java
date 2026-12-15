@@ -34,10 +34,10 @@ public class RvbCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 Message.CHAT_BAR,
-                "&b/rvb red <player> &7- &fAssign a player to be the red team captain",
-                "&b/rvb blue <player> &7- &fAssign a player to be the blue team captain",
-                "&b/rvb reset &7- &fReset the team captains",
-                "&b/rvb info &7- &fGet information about the team captains",
+                "<#74D2ED>/rvb red <player> <gray>- <white>Assign a player to be the red team captain",
+                "<#74D2ED>/rvb blue <player> <gray>- <white>Assign a player to be the blue team captain",
+                "<#74D2ED>/rvb reset <gray>- <white>Reset the team captains",
+                "<#74D2ED>/rvb info <gray>- <white>Get information about the team captains",
                 Message.CHAT_BAR);
     }
 
@@ -102,8 +102,8 @@ public class RvbCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 Message.CHAT_BAR,
-                "&bRed Team Captain: &f" + redCaptainName,
-                "&bBlue Team Captain: &f" + blueCaptainName,
+                "<#74D2ED>Red Team Captain: <white>" + redCaptainName,
+                "<#74D2ED>Blue Team Captain: <white>" + blueCaptainName,
                 Message.CHAT_BAR);
     }
 }

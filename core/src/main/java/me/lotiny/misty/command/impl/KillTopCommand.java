@@ -38,7 +38,7 @@ public class KillTopCommand extends AbstractCommand {
             }
 
             player.sendRichMessage(Message.CHAT_BAR);
-            player.sendRichMessage("<yellow>Top 10 Kills: ");
+            player.sendRichMessage("<#607B89>Top 10 Kills: ");
             player.sendRichMessage(" ");
 
             Collection<UUID> uuids = gameManager.getRegistry().getPlayers().keySet();
@@ -53,8 +53,8 @@ public class KillTopCommand extends AbstractCommand {
             for (UUID uuid : topTen) {
                 int kills = this.getGameKills(uuid);
                 String name = Bukkit.getOfflinePlayer(uuid).getName();
-                String message = "<gray>- " + (UHCUtils.isAlive(uuid) ? "<green>" : "<red>") + name + "<gray>: <aqua>"
-                        + kills + " Kills";
+                String message = "<gray>- " + (UHCUtils.isAlive(uuid) ? "<green>" : "<red>") + name
+                        + "<gray>: <#74D2ED>" + kills + " Kills";
                 player.sendRichMessage(message);
             }
 

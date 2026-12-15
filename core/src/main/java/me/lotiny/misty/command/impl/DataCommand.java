@@ -32,11 +32,11 @@ public class DataCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 Message.CHAT_BAR,
-                "&b/data wipe &7- &fReset all players data",
-                "&b/data reset <player> &7- &fReset player data",
-                "&b/data add <player> <data> <amount> &7- &fAdd player data",
-                "&b/data remove <player> <data> <amount> &7- &fRemove player data",
-                "&b/data set <player> <data> <amount> &7- &fSet player data",
+                "<#74D2ED>/data wipe <gray>- <white>Reset all players data",
+                "<#74D2ED>/data reset <player> <gray>- <white>Reset player data",
+                "<#74D2ED>/data add <player> <data> <amount> <gray>- <white>Add player data",
+                "<#74D2ED>/data remove <player> <data> <amount> <gray>- <white>Remove player data",
+                "<#74D2ED>/data set <player> <data> <amount> <gray>- <white>Set player data",
                 Message.CHAT_BAR);
     }
 

@@ -132,8 +132,8 @@ public class CustomCraftScenario extends Scenario {
             int maxCraft = limit.getAmount();
             if (limit.isUnique()) {
                 PlayerUtils.playSound(XSound.UI_TOAST_CHALLENGE_COMPLETE, XSound.ENTITY_ENDER_DRAGON_DEATH);
-                Utilities.broadcast("&b" + player.getName() + "&e has crafted the &6" + item.getName()
-                        + "&e! This item cannot be crafted again!");
+                Utilities.broadcast("<#74D2ED>" + player.getName() + "<#607B89> has crafted the <#74D2ED>"
+                        + item.getName() + "<#607B89>! This item cannot be crafted again!");
 
                 maxCraft = 1;
             }
@@ -152,7 +152,7 @@ public class CustomCraftScenario extends Scenario {
             if (calledEvent.isCancelled()) return;
 
             item.getPlayerCrafts().put(player.getUniqueId(), toCraftAmount);
-            player.sendRichMessage("<green>You crafted <white>" + item.getName() + "<yellow> (" + toCraftAmount + "/"
+            player.sendRichMessage("<green>You crafted <white>" + item.getName() + "<#607B89> (" + toCraftAmount + "/"
                     + maxCraft + ")");
 
             if (item.isRemoveResult()
@@ -243,8 +243,8 @@ public class CustomCraftScenario extends Scenario {
                             .append(LegacyAdventureUtil.decode(
                                     MessageUtils.centeredMessage("&fto craft a " + craft.getName())))
                             .appendNewline()
-                            .append(LegacyAdventureUtil.decode(
-                                    MessageUtils.centeredMessage("&e&lCLICK HERE &r&fto craft it!")))
+                            .append(LegacyAdventureUtil.decode(MessageUtils.centeredMessage(
+                                    "<#74D2ED><bold>CLICK HERE</bold> <white>to craft it!")))
                             .clickEvent(ClickEvent.runCommand("/itemcraft " + craft.getId()))
                             .hoverEvent(HoverEvent.showText(
                                     Component.text("Click to craft " + craft.getName(), NamedTextColor.YELLOW)))

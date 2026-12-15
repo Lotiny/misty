@@ -139,11 +139,11 @@ public class PlayerDeathListener implements Listener {
                             .replace(
                                     player.getName(),
                                     "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player)
-                                            + "<gray>]<yellow>")
+                                            + "<gray>]<#607B89>")
                             .replace(
                                     killer.getName(),
                                     "<green>" + killer.getName() + "<gray>[<green>" + UHCUtils.getGameKills(killer)
-                                            + "<gray>]<yellow>")
+                                            + "<gray>]<#607B89>")
                     + "<reset>"));
 
             if (gameManager.getGame().getSetting().getTeamSize() > 1) {
@@ -157,7 +157,7 @@ public class PlayerDeathListener implements Listener {
         } else {
             event.setDeathMessage(LegacyAdventureUtil.decodeAndLegacy(deathMessage.replace(
                     player.getName(),
-                    "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player) + "<gray>]<yellow>")));
+                    "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player) + "<gray>]<#607B89>")));
 
             updateEloNoKiller(profile, metadata);
         }

@@ -203,7 +203,7 @@ public class BorderManager {
             } else if (size == 100 && !scenarioManager.isEnabled("Permanight")) {
                 world.setTime(1000);
                 Utilities.setGameRule(world, "advance_time", false);
-                Utilities.broadcast("&bPermanently Day &ehas been enabled!");
+                Utilities.broadcast("<#74D2ED>Permanently Day <#607B89>has been enabled!");
             } else if (size == lastBorderSize
                     && gameManager.getGame().getSetting().isLastBorderFlat()) {
                 createFlatGround(world, lastBorderSize);

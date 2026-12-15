@@ -52,14 +52,14 @@ public class UHCCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 Message.CHAT_BAR,
-                "&b/uhc host <player> &7- &fSet or remove game's host",
-                "&b/uhc settings &7- &fOpen main uhc settings",
-                "&b/uhc setspawn &7- &fSet main lobby spawn",
-                "&b/uhc checkbp <player> &7- &fOpen player's team backpack",
-                "&b/uhc clearlag &7- &fKill all animals and monster",
-                "&b/uhc customitem <item> &7- &fGive yourself a customcraft",
-                "&b/uhc forcepvp &7- &fForce pvp to be enabled",
-                "&b/uhc forcefinalheal &7- &fForce final heal to be executed",
+                "<#74D2ED>/uhc host <player> <gray>- <white>Set or remove game's host",
+                "<#74D2ED>/uhc settings <gray>- <white>Open main uhc settings",
+                "<#74D2ED>/uhc setspawn <gray>- <white>Set main lobby spawn",
+                "<#74D2ED>/uhc checkbp <player> <gray>- <white>Open player's team backpack",
+                "<#74D2ED>/uhc clearlag <gray>- <white>Kill all animals and monster",
+                "<#74D2ED>/uhc customitem <item> <gray>- <white>Give yourself a customcraft",
+                "<#74D2ED>/uhc forcepvp <gray>- <white>Force pvp to be enabled",
+                "<#74D2ED>/uhc forcefinalheal <gray>- <white>Force final heal to be executed",
                 Message.CHAT_BAR);
     }
 

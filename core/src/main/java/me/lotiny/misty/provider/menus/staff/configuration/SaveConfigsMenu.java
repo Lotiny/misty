@@ -67,7 +67,7 @@ public class SaveConfigsMenu extends MistyPaginatedMenu {
                     if (clickType.isLeftClick()) {
                         gameManager.loadGame(setting.getConfigId());
                         player.sendRichMessage(
-                                "<yellow>You've loaded game <aqua>" + setting.getConfigName() + "<yellow>.");
+                                "<#607B89>You've loaded game <#74D2ED>" + setting.getConfigName() + "<#607B89>.");
                         player.closeInventory();
                     } else if (clickType.isRightClick()) {
                         new ConfigEditorMenu(setting).open(player);

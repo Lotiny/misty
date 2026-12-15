@@ -25,8 +25,8 @@ public class KitCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 Message.CHAT_BAR,
-                "&b/kit gui &7- &fOpen Kit gui",
-                "&b/kit default <id> &7- &fSet the kit to default kit",
+                "<#74D2ED>/kit gui <gray>- <white>Open Kit gui",
+                "<#74D2ED>/kit default <id> <gray>- <white>Set the kit to default kit",
                 Message.CHAT_BAR);
     }
 

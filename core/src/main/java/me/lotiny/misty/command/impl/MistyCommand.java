@@ -72,7 +72,7 @@ public class MistyCommand extends AbstractCommand {
             Map<Integer, Team> teams = teamManager.getTeams();
 
             player.sendRichMessage(Message.CHAT_BAR);
-            player.sendRichMessage("<green>Total Team <gray>= <aqua>" + teams.size());
+            player.sendRichMessage("<green>Total Team <gray>= <#74D2ED>" + teams.size());
             teams.values().forEach(team -> {
                 player.sendRichMessage("<gray>- <dark_green>Team #" + team.getId());
             });
@@ -86,7 +86,7 @@ public class MistyCommand extends AbstractCommand {
             List<UUID> players = gameManager.getRegistry().getAlivePlayers();
 
             player.sendRichMessage(Message.CHAT_BAR);
-            player.sendRichMessage("<green>Total Alive <gray>= <aqua>" + players.size());
+            player.sendRichMessage("<green>Total Alive <gray>= <#74D2ED>" + players.size());
             sendList(player, players);
         });
     }
@@ -97,7 +97,7 @@ public class MistyCommand extends AbstractCommand {
             List<UUID> players = gameManager.getRegistry().getSpectators();
 
             player.sendRichMessage(Message.CHAT_BAR);
-            player.sendRichMessage("<green>Total Spectators <gray>= <aqua>" + players.size());
+            player.sendRichMessage("<green>Total Spectators <gray>= <#74D2ED>" + players.size());
             sendList(player, players);
         });
     }

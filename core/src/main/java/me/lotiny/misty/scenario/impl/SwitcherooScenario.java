@@ -41,8 +41,8 @@ public class SwitcherooScenario extends Scenario {
             damaged.teleport(damagerLocation);
             damager.teleport(damagedLocation);
 
-            damaged.sendRichMessage("<gold>Switch!");
-            damager.sendRichMessage("<gold>Switch!");
+            damaged.sendRichMessage("<#74D2ED>Switch!");
+            damager.sendRichMessage("<#74D2ED>Switch!");
         }
     }
 }

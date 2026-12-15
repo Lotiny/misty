@@ -160,11 +160,11 @@ public class GameImpl implements Game {
             }
         });
 
-        String message = "&aCongratulations to &b"
+        String message = "<green>Congratulations to <#74D2ED>"
                 + winners.stream()
                         .map(uuid -> storageRegistry.getProfile(uuid).getName())
                         .collect(Collectors.joining(", "))
-                + "&a for winning this UHC game!";
+                + "<green> for winning this UHC game!";
         Utilities.broadcast(message);
 
         RebootTask rebootTask = new RebootTask();

@@ -41,11 +41,11 @@ public class PracticeCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 Message.CHAT_BAR,
-                "&b/practice toggle &7- &fToggle enable/disable practice arena",
-                "&b/practice help &7- &fShow this page",
-                "&b/practice setmax <number> &7- &fSet practice's max slot",
-                "&b/practice setkit &7- &fSet practice's kit",
-                "&b/practice setlocation &7- &fSet practice's location",
+                "<#74D2ED>/practice toggle <gray>- <white>Toggle enable/disable practice arena",
+                "<#74D2ED>/practice help <gray>- <white>Show this page",
+                "<#74D2ED>/practice setmax <number> <gray>- <white>Set practice's max slot",
+                "<#74D2ED>/practice setkit <gray>- <white>Set practice's kit",
+                "<#74D2ED>/practice setlocation <gray>- <white>Set practice's location",
                 Message.CHAT_BAR);
     }
 

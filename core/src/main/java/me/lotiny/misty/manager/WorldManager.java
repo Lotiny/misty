@@ -72,7 +72,7 @@ public class WorldManager {
     }
 
     public void createWorld(String worldName, World.Environment environment, WorldType worldType) {
-        Utilities.broadcast("&fStarted creating the world &b" + worldName + "&f...");
+        Utilities.broadcast("<white>Started creating the world <#74D2ED>" + worldName + "<white>...");
         World world = Bukkit.createWorld(
                 new WorldCreator(worldName).environment(environment).type(worldType));
         if (world != null) {
@@ -85,7 +85,7 @@ public class WorldManager {
             Utilities.setGameRule(world, "advance_time", false);
         }
 
-        Utilities.broadcast("&fFinished creating the world &b" + worldName + "&f!");
+        Utilities.broadcast("<white>Finished creating the world <#74D2ED>" + worldName + "<white>!");
     }
 
     public void unloadUnusedWorld() {
@@ -102,7 +102,7 @@ public class WorldManager {
         clearEntities(world);
 
         pluginHookManager.getChunkLoader().fillWorld(worldName, worldRadius);
-        Utilities.broadcast("&fStarted loading the world &b" + worldName + "&f...");
+        Utilities.broadcast("<white>Started loading the world <#74D2ED>" + worldName + "<white>...");
     }
 
     public void unloadWorld(World world) {
@@ -112,10 +112,10 @@ public class WorldManager {
     }
 
     public void deleteWorld(String worldName) {
-        Utilities.broadcast("&fStarted deleting the world &b" + worldName + "&f...");
+        Utilities.broadcast("<white>Started deleting the world <#74D2ED>" + worldName + "<white>...");
         unloadWorld(Bukkit.getWorld(worldName));
         deleteFiles(new File(Bukkit.getWorldContainer(), worldName));
-        Utilities.broadcast("&fFinished deleting the world &b" + worldName + "&f!");
+        Utilities.broadcast("<white>Finished deleting the world <#74D2ED>" + worldName + "<white>!");
     }
 
     public void clearEntities(World world) {

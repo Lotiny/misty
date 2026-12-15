@@ -30,8 +30,8 @@ public class HologramCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 Message.CHAT_BAR,
-                "&b/uhcholo create <leaderboard> &7- &fCreate a leaderboard hologram",
-                "&b/uhcholo delete <leaderboard> &7- &fDelete a leaderboard hologram",
+                "<#74D2ED>/uhcholo create <leaderboard> <gray>- <white>Create a leaderboard hologram",
+                "<#74D2ED>/uhcholo delete <leaderboard> <gray>- <white>Delete a leaderboard hologram",
                 Message.CHAT_BAR);
     }
 

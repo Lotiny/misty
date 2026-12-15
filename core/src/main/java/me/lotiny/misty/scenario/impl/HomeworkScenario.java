@@ -79,10 +79,10 @@ public class HomeworkScenario extends Scenario {
 
             if (player.getInventory().containsAtLeast(xMaterial.parseItem(), amount)) {
                 PlayerUtils.setMaxHealth(player, PlayerUtils.getMaxHealth(player) + 2);
-                player.sendRichMessage("<yellow><bold>YOU DID THE HOMEWORK! <green><bold>YOU GAIN 1 MORE HEART.");
+                player.sendRichMessage("<#607B89><bold>YOU DID THE HOMEWORK! <green><bold>YOU GAIN 1 MORE HEART.");
             } else {
                 PlayerUtils.setMaxHealth(player, Math.max(2, PlayerUtils.getMaxHealth(player) - 2));
-                player.sendRichMessage("<yellow><bold>YOU DIDN'T DO THE HOMEWORK. <red><bold>YOU LOSE 1 HEART.");
+                player.sendRichMessage("<#607B89><bold>YOU DIDN'T DO THE HOMEWORK. <red><bold>YOU LOSE 1 HEART.");
             }
         }
 
@@ -96,7 +96,7 @@ public class HomeworkScenario extends Scenario {
         Metadata.provideForPlayer(player).put(HOMEWORK_AMOUNT_KEY, amount);
 
         player.sendRichMessage(Message.CHAT_BAR);
-        player.sendRichMessage("<gold><bold>The homework has been assigned!");
+        player.sendRichMessage("<#74D2ED><bold>The homework has been assigned!");
         player.sendRichMessage(" ");
         player.sendRichMessage("<gray>- <green>" + amount + "x " + material.friendlyName());
         player.sendRichMessage(Message.CHAT_BAR);

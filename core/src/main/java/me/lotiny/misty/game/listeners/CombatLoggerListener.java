@@ -184,7 +184,7 @@ public class CombatLoggerListener implements Listener {
         int killerKills = UHCUtils.getGameKills(killer);
 
         Utilities.broadcast(String.format(
-                "&7(Combat-Logger) &c%s &7[&c%d&7]&e was slain by &a%s &7[&a%d&7]",
+                "<gray>(Combat-Logger) <red>%s <gray>[<red>%d<gray>]<#607B89> was slain by <green>%s <gray>[<green>%d<gray>]",
                 dyingProfile.getName(), dyingKills, killerProfile.getName(), killerKills));
     }
 

@@ -47,15 +47,15 @@ public class TeamCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 Message.CHAT_BAR,
-                "&b/team create &7- &fCreate team",
-                "&b/team invite <player> &7- &fSend team invite to player",
-                "&b/team list <player> &7- &fView player's team information",
-                "&b/team random &7- &fToggle on/off random teammate",
-                "&b/team leave &7- &fLeave from the team",
-                "&b/team accept <player> &7- &fAccept and join the team",
-                "&b/team request <player> &7- &fSend request to join the team",
-                "&b/sendcoords &7- &fSend your coordinate to team member",
-                "&b/tc &7- &fToggle team chat",
+                "<#74D2ED>/team create <gray>- <white>Create team",
+                "<#74D2ED>/team invite <player> <gray>- <white>Send team invite to player",
+                "<#74D2ED>/team list <player> <gray>- <white>View player's team information",
+                "<#74D2ED>/team random <gray>- <white>Toggle on/off random teammate",
+                "<#74D2ED>/team leave <gray>- <white>Leave from the team",
+                "<#74D2ED>/team accept <player> <gray>- <white>Accept and join the team",
+                "<#74D2ED>/team request <player> <gray>- <white>Send request to join the team",
+                "<#74D2ED>/sendcoords <gray>- <white>Send your coordinate to team member",
+                "<#74D2ED>/tc <gray>- <white>Toggle team chat",
                 Message.CHAT_BAR);
     }
 
@@ -262,7 +262,7 @@ public class TeamCommand extends AbstractCommand {
                         .append(LegacyAdventureUtil.decode(Message.CHAT_BAR))
                         .appendNewline()
                         .append(LegacyAdventureUtil.decode(
-                                "&b" + player.getName() + "&e is requesting to join your team."))
+                                "<#74D2ED>" + player.getName() + "<#607B89> is requesting to join your team."))
                         .appendNewline()
                         .append(LegacyAdventureUtil.decode("&7Click to invite this player &a[Invite]"))
                         .appendNewline()

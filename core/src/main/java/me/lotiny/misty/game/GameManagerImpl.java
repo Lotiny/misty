@@ -364,7 +364,7 @@ public class GameManagerImpl implements GameManager {
         });
         this.registry.setFinalHealHappened(true);
         PlayerUtils.playSound(XSound.ENTITY_EXPERIENCE_ORB_PICKUP);
-        Utilities.broadcast("&bAll players have been healed.");
+        Utilities.broadcast("<#74D2ED>All players have been healed.");
 
         MCSchedulers.getGlobalScheduler()
                 .schedule(() -> Bukkit.getPluginManager().callEvent(new FinalHealExecutedEvent()));
@@ -375,7 +375,7 @@ public class GameManagerImpl implements GameManager {
         this.registry.setPvpEnabled(true);
 
         PlayerUtils.playSound(XSound.ENTITY_EXPERIENCE_ORB_PICKUP);
-        Utilities.broadcast("&bPvP is now enabled.");
+        Utilities.broadcast("<#74D2ED>PvP is now enabled.");
 
         if (!this.game.getSetting().isChatBeforePvp() && this.registry.isChatMuted()) {
             this.registry.setChatMuted(false);

@@ -31,10 +31,10 @@ public class WhitelistCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 Message.CHAT_BAR,
-                "&b/wl add <player> &7- &fAdd player to whitelist",
-                "&b/wl remove <player> &7- &fRemove player from whitelist",
-                "&b/wl toggle &7- &fToggle enable/disable whitelist",
-                "&b/wl list &7- &fList all whitelisted players",
+                "<#74D2ED>/wl add <player> <gray>- <white>Add player to whitelist",
+                "<#74D2ED>/wl remove <player> <gray>- <white>Remove player from whitelist",
+                "<#74D2ED>/wl toggle <gray>- <white>Toggle enable/disable whitelist",
+                "<#74D2ED>/wl list <gray>- <white>List all whitelisted players",
                 Message.CHAT_BAR);
     }
 
@@ -74,9 +74,9 @@ public class WhitelistCommand extends AbstractCommand {
         } else {
             StringBuilder message = new StringBuilder();
             message.append(" \n");
-            message.append(" <aqua>Whitelisted Players<white>:\n");
+            message.append(" <#74D2ED>Whitelisted Players<white>:\n");
             for (String wlPlayer : whitelistPlayers) {
-                message.append("<gray>- <yellow>").append(wlPlayer).append("\n");
+                message.append("<gray>- <#607B89>").append(wlPlayer).append("\n");
             }
             message.append(" \n");
 
