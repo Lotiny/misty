@@ -42,8 +42,7 @@ public class WhitelistListener {
             }
 
             if (message != null) {
-                event.disallow(
-                        AsyncPlayerPreLoginEvent.Result.KICK_OTHER, LegacyAdventureUtil.decodeAndLegacy(message));
+                event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, LegacyAdventureUtil.decode(message));
                 return;
             }
 

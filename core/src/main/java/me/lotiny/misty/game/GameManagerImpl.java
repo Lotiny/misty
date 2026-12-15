@@ -47,6 +47,7 @@ import me.lotiny.misty.utils.TeamEx;
 import me.lotiny.misty.utils.UHCUtils;
 import me.lotiny.misty.utils.Utilities;
 import me.lotiny.misty.utils.cooldown.CombatLoggerCooldown;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -98,7 +99,7 @@ public class GameManagerImpl implements GameManager {
 
     private UUID settingToLoad;
 
-    private static final String HEALTH_DISPLAY_NAME = LegacyAdventureUtil.decodeAndLegacy("<red>❤");
+    private static final Component HEALTH_DISPLAY_NAME = LegacyAdventureUtil.decode("<red>❤");
 
     @Getter
     private CombatLoggerCooldown combatLoggerCooldown;
@@ -166,8 +167,8 @@ public class GameManagerImpl implements GameManager {
             objective =
                     board.registerNewObjective("showHealth", Criteria.HEALTH, HEALTH_DISPLAY_NAME, RenderType.HEARTS);
             objective.setDisplaySlot(DisplaySlot.BELOW_NAME);
-        } else if (!HEALTH_DISPLAY_NAME.equals(objective.getDisplayName())) {
-            objective.setDisplayName(HEALTH_DISPLAY_NAME);
+        } else if (!HEALTH_DISPLAY_NAME.equals(objective.displayName())) {
+            objective.displayName(HEALTH_DISPLAY_NAME);
         }
     }
 

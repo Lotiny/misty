@@ -30,8 +30,8 @@ public class RebootTask extends AbstractScheduleTask {
                 if (getSeconds() == 5) {
                     MCSchedulers.getGlobalScheduler()
                             .schedule(() -> Bukkit.getOnlinePlayers()
-                                    .forEach(player -> player.kickPlayer(
-                                            LegacyAdventureUtil.decodeAndLegacy("<red>The game has been ended!"))));
+                                    .forEach(player ->
+                                            player.kick(LegacyAdventureUtil.decode("<red>The game has been ended!"))));
                 }
             }
         };

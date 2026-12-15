@@ -12,6 +12,7 @@ import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.TeamEx;
 import me.lotiny.misty.utils.UHCUtils;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -43,7 +44,7 @@ public class TeamImpl implements Team {
         this.storage = MetaStorage.create();
         this.storage.put(TeamEx.TEAM_FILL, true);
         this.storage.put(TeamEx.TEAM_KILLS, 0);
-        this.storage.put(TeamEx.TEAM_INVENTORY, Bukkit.createInventory(null, 27, "Team #" + id));
+        this.storage.put(TeamEx.TEAM_INVENTORY, Bukkit.createInventory(null, 27, Component.text("Team #" + id)));
         teamManager.getTeams().put(id, this);
     }
 

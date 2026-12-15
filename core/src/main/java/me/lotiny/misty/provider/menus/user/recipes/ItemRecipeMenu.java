@@ -61,12 +61,12 @@ public class ItemRecipeMenu extends MistyPaginatedMenu {
         ItemMeta meta = icon.getItemMeta();
         if (meta == null) return icon;
 
-        List<String> lore = meta.getLore() != null ? new ArrayList<>(meta.getLore()) : new ArrayList<>();
-        lore.add(" ");
-        lore.add(LegacyAdventureUtil.decodeAndLegacy("<gray>Crafted: <green>" + getCraftedAmount(customItem, player)
-                + "/" + customItem.getCraftLimit().getAmount()));
+        List<Component> lore = meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
+        lore.add(Component.text(" "));
+        lore.add(LegacyAdventureUtil.decode("<gray>Crafted: <green>" + getCraftedAmount(customItem, player) + "/"
+                + customItem.getCraftLimit().getAmount()));
 
-        meta.setLore(lore);
+        meta.lore(lore);
         icon.setItemMeta(meta);
         return icon;
     }

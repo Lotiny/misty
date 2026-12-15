@@ -32,6 +32,7 @@ import me.lotiny.misty.utils.GoldenHead;
 import me.lotiny.misty.utils.LocationEx;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.UHCUtils;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
@@ -94,7 +95,7 @@ public class PlayerListener {
                             .getAsync(uuid.toString())
                             .thenAccept(profile -> profile.setName(player.getName()));
 
-                    event.setJoinMessage(null);
+                    event.joinMessage(null);
 
                     Players.clear(player);
                     LocationEx.LOBBY.teleport(player);
@@ -129,7 +130,7 @@ public class PlayerListener {
                     UUID uuid = player.getUniqueId();
                     Profile profile = storageRegistry.getProfile(uuid);
 
-                    event.setQuitMessage(null);
+                    event.quitMessage(null);
 
                     GameRegistry registry = gameManager.getRegistry();
                     practiceManager.getPlayers().remove(uuid);
@@ -245,12 +246,15 @@ public class PlayerListener {
                     event.setDroppedExp(0);
                     event.getDrops().clear();
 
-                    practiceManager.broadcast(event.getDeathMessage());
+                    Component deathMessage = event.deathMessage();
+                    if (deathMessage != null) {
+                        practiceManager.broadcast(deathMessage);
+                    }
                     if (killer != null) {
                         killer.getInventory().addItem(GoldenHead.getItem());
                     }
 
-                    event.setDeathMessage(null);
+                    event.deathMessage(null);
 
                     MCSchedulers.getGlobalScheduler()
                             .schedule(() -> player.spigot().respawn(), 5L);
@@ -296,7 +300,7 @@ public class PlayerListener {
                             Placeholder.parsed("host", gameManager.getRegistry().getHostName()),
                             Placeholder.parsed(
                                     "version",
-                                    BukkitPlugin.INSTANCE.getDescription().getVersion()),
+                                    BukkitPlugin.INSTANCE.getPluginMeta().getVersion()),
                             Placeholder.parsed(
                                     "border",
                                     String.valueOf(

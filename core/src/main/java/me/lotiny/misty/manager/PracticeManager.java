@@ -19,6 +19,7 @@ import me.lotiny.misty.provider.hotbar.HotBar;
 import me.lotiny.misty.utils.LocationEx;
 import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Utilities;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -101,6 +102,15 @@ public class PracticeManager {
             Player player = Bukkit.getPlayer(uuid);
             if (player != null) {
                 player.sendRichMessage(LegacyAdventureUtil.fromLegacy(message, '&'));
+            }
+        });
+    }
+
+    public void broadcast(Component message) {
+        this.players.forEach(uuid -> {
+            Player player = Bukkit.getPlayer(uuid);
+            if (player != null) {
+                player.sendMessage(message);
             }
         });
     }

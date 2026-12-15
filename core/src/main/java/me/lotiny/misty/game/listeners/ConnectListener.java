@@ -49,7 +49,7 @@ public class ConnectListener implements Listener {
                 .getAsync(uuid.toString())
                 .thenAccept(profile -> profile.setName(player.getName()));
 
-        event.setJoinMessage(null);
+        event.joinMessage(null);
 
         if (UHCUtils.getTeam(player) == null) {
             Team team = teamManager.createTeam(player);
@@ -110,7 +110,7 @@ public class ConnectListener implements Listener {
         UUID uuid = player.getUniqueId();
         Profile profile = storageRegistry.getProfile(uuid);
 
-        event.setQuitMessage(null);
+        event.quitMessage(null);
 
         boolean alive = UHCUtils.isAlive(uuid);
         if (alive) {

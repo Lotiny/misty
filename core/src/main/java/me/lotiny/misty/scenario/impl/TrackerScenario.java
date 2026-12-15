@@ -135,7 +135,7 @@ public class TrackerScenario extends Scenario {
     private void changeItemName(ItemStack stack, String name) {
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(LegacyAdventureUtil.decodeAndLegacy(name));
+            meta.displayName(LegacyAdventureUtil.decode(name));
             stack.setItemMeta(meta);
         }
     }

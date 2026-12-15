@@ -9,6 +9,7 @@ import io.fairyproject.container.PostInitialize;
 import io.fairyproject.container.PreDestroy;
 import io.fairyproject.event.EventNode;
 import io.fairyproject.metadata.MetadataMap;
+import io.papermc.paper.event.player.AsyncChatEvent;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameSetting;
@@ -23,9 +24,9 @@ import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
 import me.lotiny.misty.utils.TeamEx;
 import me.lotiny.misty.utils.UHCUtils;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerEvent;
 import org.jetbrains.annotations.NotNull;
 
@@ -67,7 +68,7 @@ public class ChatListener {
 
         this.eventNode = EventNode.type("chat-listeners", BukkitEventFilter.PLAYER);
 
-        eventNode.addListener(AsyncPlayerChatEvent.class, event -> {
+        eventNode.addListener(AsyncChatEvent.class, event -> {
             Player player = event.getPlayer();
             UUID uuid = player.getUniqueId();
             GameRegistry registry = gameManager.getRegistry();
@@ -87,7 +88,7 @@ public class ChatListener {
         globalNode.removeChild(eventNode);
     }
 
-    private boolean handleTeamChat(AsyncPlayerChatEvent event, MetadataMap meta) {
+    private boolean handleTeamChat(AsyncChatEvent event, MetadataMap meta) {
         boolean isTeamChat = meta.getOrDefault(TeamEx.TEAM_CHAT, false);
         if (!isTeamChat) {
             return false;
@@ -99,11 +100,11 @@ public class ChatListener {
                 setChatFormat(event, teamFormat);
             }
 
-            event.getRecipients().clear();
+            event.viewers().clear();
             team.getMembers(false).stream()
                     .map(Bukkit::getPlayer)
                     .filter(Objects::nonNull)
-                    .forEach(event.getRecipients()::add);
+                    .forEach(event.viewers()::add);
 
             return true;
         }
@@ -112,7 +113,7 @@ public class ChatListener {
         return false;
     }
 
-    private boolean handleMutedChat(AsyncPlayerChatEvent event, Player player, GameRegistry registry) {
+    private boolean handleMutedChat(AsyncChatEvent event, Player player, GameRegistry registry) {
         if (!registry.isChatMuted()) {
             return false;
         }
@@ -126,22 +127,22 @@ public class ChatListener {
         return false;
     }
 
-    private void handleGlobalChat(AsyncPlayerChatEvent event, Player player, UUID uuid, GameRegistry registry) {
+    private void handleGlobalChat(AsyncChatEvent event, Player player, UUID uuid, GameRegistry registry) {
         boolean isSpectator = !player.hasPermission(Permission.HOST_PERMISSION) && !UHCUtils.isAlive(uuid);
         if (chatFormat) {
             setChatFormat(event, isSpectator ? spectatorFormat : normalFormat);
         }
 
         if (isSpectator) {
-            event.getRecipients().clear();
+            event.viewers().clear();
             registry.getSpectators().stream()
                     .map(Bukkit::getPlayer)
                     .filter(Objects::nonNull)
-                    .forEach(event.getRecipients()::add);
+                    .forEach(event.viewers()::add);
         }
     }
 
-    private void setChatFormat(AsyncPlayerChatEvent event, @NotNull String format) {
+    private void setChatFormat(AsyncChatEvent event, @NotNull String format) {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         RankHook rank = pluginHookManager.getRankHook();
@@ -166,11 +167,13 @@ public class ChatListener {
         String rankColor = rank.getRankColor(uuid);
         String rankSuffix = rank.getRankSuffix(uuid);
 
-        String chatFormat = format.replace("<prefix>", prefix + rankPrefix)
-                .replace("<player>", rankColor + player.getName())
-                .replace("<suffix>", rankSuffix)
-                .replace("<message>", event.getMessage());
+        String formatted = pluginHookManager.replace(
+                player,
+                format.replace("<prefix>", prefix + rankPrefix)
+                        .replace("<player>", rankColor + player.getName())
+                        .replace("<suffix>", rankSuffix));
 
-        event.setFormat(LegacyAdventureUtil.decodeAndLegacy(pluginHookManager.replace(player, chatFormat)));
+        event.renderer((source, sourceDisplayName, message, viewer) ->
+                LegacyAdventureUtil.decode(formatted, Placeholder.component("message", message)));
     }
 }

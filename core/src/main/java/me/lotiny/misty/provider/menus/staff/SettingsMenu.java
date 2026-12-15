@@ -3,6 +3,7 @@ package me.lotiny.misty.provider.menus.staff;
 import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.gui.Gui;
 import io.fairyproject.bukkit.gui.pane.NormalPane;
+import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
 import me.lotiny.misty.api.game.GameManager;
@@ -19,7 +20,7 @@ import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
 import me.lotiny.misty.utils.Utilities;
 import net.kyori.adventure.text.Component;
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -218,7 +219,8 @@ public class SettingsMenu extends MistyMenu {
                 .name(name)
                 .lore(
                         " ",
-                        "&7Click to toggle " + ChatColor.stripColor(name),
+                        "&7Click to toggle "
+                                + PlainTextComponentSerializer.plainText().serialize(LegacyAdventureUtil.decode(name)),
                         " ",
                         enabled ? "&e» &aEnabled" : "&a  Enabled",
                         enabled ? "&c  Disabled" : "&e» &cDisabled",

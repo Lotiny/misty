@@ -25,6 +25,8 @@ import me.lotiny.misty.utils.Snapshot;
 import me.lotiny.misty.utils.TeamEx;
 import me.lotiny.misty.utils.UHCUtils;
 import me.lotiny.misty.utils.elo.EloUtils;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -124,10 +126,10 @@ public class PlayerDeathListener implements Listener {
 
     private void handleDeathMessageAndElo(
             PlayerDeathEvent event, Player player, Profile profile, Player killer, Profile killerProfile) {
-        String deathMessage = event.getDeathMessage();
-        if (deathMessage == null) {
-            deathMessage = player.getName() + " died";
-        }
+        Component originalMessage = event.deathMessage();
+        String deathMessage = originalMessage != null
+                ? PlainTextComponentSerializer.plainText().serialize(originalMessage)
+                : player.getName() + " died";
 
         MetadataMap metadata = Metadata.provideForPlayer(player);
 
@@ -135,7 +137,7 @@ public class PlayerDeathListener implements Listener {
             UHCUtils.increaseGameKills(killer);
             killerProfile.getStats(StatType.KILLS).increase();
 
-            event.setDeathMessage(LegacyAdventureUtil.decodeAndLegacy(deathMessage
+            event.deathMessage(LegacyAdventureUtil.decode(deathMessage
                             .replace(
                                     player.getName(),
                                     "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player)
@@ -155,7 +157,7 @@ public class PlayerDeathListener implements Listener {
 
             updateElo(profile, killerProfile, metadata);
         } else {
-            event.setDeathMessage(LegacyAdventureUtil.decodeAndLegacy(deathMessage.replace(
+            event.deathMessage(LegacyAdventureUtil.decode(deathMessage.replace(
                     player.getName(),
                     "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player) + "<gray>]<#607B89>")));
 

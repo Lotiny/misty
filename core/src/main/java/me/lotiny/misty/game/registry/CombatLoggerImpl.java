@@ -66,9 +66,9 @@ public class CombatLoggerImpl implements CombatLogger {
         Metadata.provideForEntity(entity).put(COMBAT_LOGGER_KEY, this.playerUniqueId);
         gameManager.getRegistry().getCombatLoggers().put(entity.getUniqueId(), this);
 
-        entity.setCustomName(LegacyAdventureUtil.decodeAndLegacy(this.nameFormat));
+        entity.customName(LegacyAdventureUtil.decode(this.nameFormat));
         entity.setCustomNameVisible(true);
-        entity.setRemoveWhenFarAway(false);
+        entity.setPersistent(true);
         entity.setCanPickupItems(false);
         PotionEffect effect = XPotion.SLOWNESS.buildPotionEffect(Integer.MAX_VALUE, 254);
         if (effect != null) {
