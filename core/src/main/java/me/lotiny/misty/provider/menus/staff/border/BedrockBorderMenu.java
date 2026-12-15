@@ -112,9 +112,7 @@ public class BedrockBorderMenu extends MistyMenu {
                         (clickedPlayer, clickType) -> {
                             if (!clickedPlayer.hasPermission(Permission.HOST_PERMISSION)) return;
                             playClick(clickedPlayer);
-                            int updated = clickType.isRightClick()
-                                    ? Math.max(1, height - 1)
-                                    : Math.min(MAX_HEIGHT, height + 1);
+                            int updated = Math.clamp(height + (clickType.isRightClick() ? -1 : 1), 1, MAX_HEIGHT);
                             borderManager.setBorderHeight(updated);
                             open(clickedPlayer);
                         }));

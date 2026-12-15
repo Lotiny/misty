@@ -35,7 +35,7 @@ public class ScenariosMenu extends MistyMenu {
     @Override
     public int getRows(Player player) {
         List<Scenario> scenarios = new ArrayList<>(scenarioManager.getEnabledScenarios());
-        return Math.max((int) Math.ceil((double) scenarios.size() / 9), 1);
+        return Math.clamp((int) Math.ceil((double) scenarios.size() / 9), 1, 6);
     }
 
     @Override
