@@ -13,6 +13,8 @@ import me.lotiny.misty.hook.impl.chunk.ChunkLoader;
 import me.lotiny.misty.hook.impl.chunk.chunky.ChunkyHook;
 import me.lotiny.misty.hook.impl.placeholderapi.PlaceholderAPIHook;
 import me.lotiny.misty.hook.impl.placeholderapi.PlaceholderAPISupport;
+import me.lotiny.misty.hook.impl.rank.LuckPermsHook;
+import me.lotiny.misty.hook.impl.rank.RankHook;
 import me.lotiny.misty.hook.impl.svc.SVCHook;
 import me.lotiny.misty.manager.WorldManager;
 import me.lotiny.misty.utils.Utilities;
@@ -32,9 +34,16 @@ public class PluginHookManager {
     private ApolloHook apolloHook;
     private PlaceholderAPISupport placeholderApi;
     private ChunkLoader chunkLoader;
+    private RankHook rankHook = RankHook.EMPTY;
 
     @PostInitialize
     public void onPostInit() {
+        if (this.hasPlugin("LuckPerms")) {
+            LuckPermsHook hook = new LuckPermsHook();
+            hook.register();
+            rankHook = hook;
+        }
+
         if (this.hasPlugin("Apollo-Bukkit")) {
             ApolloHook hook = new ApolloHook();
             hook.register();

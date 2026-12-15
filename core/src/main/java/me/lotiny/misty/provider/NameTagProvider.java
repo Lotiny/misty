@@ -16,7 +16,7 @@ import me.lotiny.misty.api.team.Team;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.ConfigManager;
 import me.lotiny.misty.config.impl.MainConfig;
-import me.lotiny.misty.hook.rank.RankManager;
+import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.utils.UHCUtils;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
@@ -29,7 +29,7 @@ public class NameTagProvider extends NameTagAdapter {
     private static GameManager gameManager;
 
     @Autowired
-    private static RankManager rankManager;
+    private static PluginHookManager pluginHookManager;
 
     @Autowired
     private static ScenarioManager scenarioManager;
@@ -79,7 +79,7 @@ public class NameTagProvider extends NameTagAdapter {
         Team targetTeam = UHCUtils.getTeam(target);
         Team profileTeam = UHCUtils.getTeam(player);
         if (gameManager.getRegistry().getState() != GameState.INGAME) {
-            String rankColor = rankManager.getRank().getRankColor(target.getUniqueId());
+            String rankColor = pluginHookManager.getRankHook().getRankColor(target.getUniqueId());
             return fromCode(rankColor);
         }
 

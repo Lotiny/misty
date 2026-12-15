@@ -13,7 +13,7 @@ import me.lotiny.misty.api.scenario.ScenarioManager;
 import me.lotiny.misty.api.team.Team;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.MainConfig;
-import me.lotiny.misty.hook.rank.RankManager;
+import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.manager.leaderboard.Leaderboard;
 import me.lotiny.misty.manager.leaderboard.LeaderboardManager;
 import me.lotiny.misty.manager.leaderboard.LeaderboardPlayer;
@@ -31,13 +31,13 @@ public class MistyPlaceholderAPIExpansion extends PlaceholderExpansion {
     private final ScenarioManager scenarioManager;
     private final GameManager gameManager;
     private final LeaderboardManager leaderboardManager;
-    private final RankManager rankManager;
+    private final PluginHookManager pluginHookManager;
 
     public MistyPlaceholderAPIExpansion() {
         this.scenarioManager = Containers.get(ScenarioManager.class);
         this.gameManager = Containers.get(GameManager.class);
         this.leaderboardManager = Containers.get(LeaderboardManager.class);
-        this.rankManager = Containers.get(RankManager.class);
+        this.pluginHookManager = Containers.get(PluginHookManager.class);
     }
 
     @Override
@@ -151,7 +151,7 @@ public class MistyPlaceholderAPIExpansion extends PlaceholderExpansion {
 
     private String getNameTag(UUID uuid) {
         MainConfig.NameTag nameTag = Config.getMainConfig().getNameTag();
-        String color = rankManager.getRank().getRankColor(uuid);
+        String color = pluginHookManager.getRankHook().getRankColor(uuid);
         if (!UHCUtils.isAlive(uuid)) {
             color = ColorUtil.toString(nameTag.getSpectator());
         }

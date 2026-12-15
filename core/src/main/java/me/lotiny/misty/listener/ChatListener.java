@@ -17,8 +17,7 @@ import me.lotiny.misty.api.team.Team;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.MainConfig;
 import me.lotiny.misty.hook.PluginHookManager;
-import me.lotiny.misty.hook.rank.IRank;
-import me.lotiny.misty.hook.rank.RankManager;
+import me.lotiny.misty.hook.impl.rank.RankHook;
 import me.lotiny.misty.utils.KeyEx;
 import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
@@ -38,7 +37,6 @@ import java.util.UUID;
 public class ChatListener {
 
     private final GameManager gameManager;
-    private final RankManager rankManager;
     private final PluginHookManager pluginHookManager;
     private final BukkitEventNode globalNode;
 
@@ -146,7 +144,7 @@ public class ChatListener {
     private void setChatFormat(AsyncPlayerChatEvent event, @NotNull String format) {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
-        IRank rank = rankManager.getRank();
+        RankHook rank = pluginHookManager.getRankHook();
 
         String prefix = "";
         GameSetting setting = gameManager.getGame().getSetting();

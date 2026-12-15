@@ -23,7 +23,6 @@ fairy {
     bukkitProperties().softDepends.add("ChunkyBorder")
     bukkitProperties().softDepends.add("PlaceholderAPI")
     bukkitProperties().softDepends.add("LuckPerms")
-    bukkitProperties().softDepends.add("AquaCoreAPI")
     bukkitProperties().softDepends.add("voicechat")
     bukkitProperties().softDepends.add("Apollo-Bukkit")
 
@@ -48,8 +47,6 @@ dependencies {
 
     // Paper dependency
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-    // AquaCore dependency
-    compileOnly(files("${rootProject.projectDir}/libs/core/AquaCoreAPI.jar"))
     // Simple Voice Chat dependency
     compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.27")
     // Chunky dependency
