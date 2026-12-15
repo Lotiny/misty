@@ -30,7 +30,7 @@ public class SwitcherooScenario extends Scenario {
                 .build();
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleBowShot(EntityDamageByEntityEvent event) {
         if (event.getEntity() instanceof Player damaged && event.getDamager() instanceof Arrow shooter) {
 

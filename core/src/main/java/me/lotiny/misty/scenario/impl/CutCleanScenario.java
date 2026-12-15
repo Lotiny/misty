@@ -46,12 +46,12 @@ public class CutCleanScenario extends Scenario {
                 .build();
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleBlockBreakEvent(BlockBreakEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
 
-        if (event.isCancelled() || player.getGameMode() == GameMode.CREATIVE) return;
+        if (player.getGameMode() == GameMode.CREATIVE) return;
 
         Location location = block.getLocation();
         if (XBlock.isSimilar(block, XMaterial.GRAVEL)) {

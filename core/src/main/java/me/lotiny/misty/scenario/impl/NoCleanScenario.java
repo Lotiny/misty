@@ -20,6 +20,19 @@ public class NoCleanScenario extends Scenario {
     public static MetadataKey<PlayerCooldown> NO_CLEAN_KEY =
             MetadataKey.create("misty:no-clean-key", PlayerCooldown.class);
 
+    private PlayerCooldown noCleanCooldown;
+
+    @Override
+    public void onEnable() {
+        if (noCleanCooldown == null) {
+            noCleanCooldown = new PlayerCooldown(20_000L);
+            noCleanCooldown.removalListener(player -> {
+                player.sendRichMessage(Message.NO_CLEAN_EXPIRED);
+                Metadata.provideForPlayer(player).remove(NO_CLEAN_KEY);
+            });
+        }
+    }
+
     @Override
     public String getName() {
         return "No Clean";
@@ -37,19 +50,16 @@ public class NoCleanScenario extends Scenario {
     public void handlePlayerDeath(PlayerDeathEvent event) {
         Player killer = event.getEntity().getKiller();
         if (killer != null) {
-            PlayerCooldown cooldown = new PlayerCooldown(20_000L);
-            cooldown.addCooldown(killer);
-            cooldown.removalListener(player -> {
-                player.sendRichMessage(Message.NO_CLEAN_EXPIRED);
-                Metadata.provideForPlayer(player).remove(NO_CLEAN_KEY);
-            });
-
-            Metadata.provideForPlayer(killer).put(NO_CLEAN_KEY, cooldown);
+            if (noCleanCooldown == null) {
+                onEnable();
+            }
+            noCleanCooldown.addCooldown(killer);
+            Metadata.provideForPlayer(killer).put(NO_CLEAN_KEY, noCleanCooldown);
             killer.sendRichMessage(Message.NO_CLEAN_APPLIED);
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerDamage(PlayerDamageEvent event) {
         Player player = event.getPlayer();
         PlayerCooldown cooldown = Metadata.provideForPlayer(player).getOrNull(NO_CLEAN_KEY);
@@ -58,10 +68,8 @@ public class NoCleanScenario extends Scenario {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerDamageByPlayer(PlayerDamageByPlayerEvent event) {
-        if (event.isCancelled()) return;
-
         Player damager = event.getDamager();
         Player damaged = event.getPlayer();
 

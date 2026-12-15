@@ -44,12 +44,11 @@ public class DoubleOreScenario extends Scenario {
                 .build();
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleBlockBreakEvent(BlockBreakEvent event) {
         Player player = event.getPlayer();
 
-        if (player.getGameMode() == GameMode.CREATIVE || event.isCancelled() || scenarioManager.isEnabled("Cut Clean"))
-            return;
+        if (player.getGameMode() == GameMode.CREATIVE || scenarioManager.isEnabled("Cut Clean")) return;
 
         Block block = event.getBlock();
         Location clone = block.getLocation();

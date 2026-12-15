@@ -6,12 +6,15 @@ import io.fairyproject.bukkit.util.items.ItemBuilder;
 import me.lotiny.misty.api.scenario.Scenario;
 import org.bukkit.entity.Monster;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.entity.EntitySpawnEvent;
+import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class ZoomiesScenario extends Scenario {
+
+    private static final PotionEffect SPEED_EFFECT =
+            new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2, true, true);
 
     @Override
     public String getName() {
@@ -26,10 +29,10 @@ public class ZoomiesScenario extends Scenario {
                 .build();
     }
 
-    @EventHandler
-    public void handleMobSpawn(EntitySpawnEvent event) {
+    @EventHandler(ignoreCancelled = true)
+    public void handleMobSpawn(CreatureSpawnEvent event) {
         if (event.getEntity() instanceof Monster monster) {
-            monster.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2, true, true));
+            monster.addPotionEffect(SPEED_EFFECT);
         }
     }
 }

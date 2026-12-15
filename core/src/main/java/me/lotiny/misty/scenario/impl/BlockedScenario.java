@@ -33,7 +33,7 @@ public class BlockedScenario extends Scenario {
                 .build();
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleBlockPlace(BlockPlaceEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
@@ -41,15 +41,21 @@ public class BlockedScenario extends Scenario {
         Metadata.provideForBlock(block).put(PLACED_BLOCK_KEY, player.getUniqueId());
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleBlockBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
 
         MetadataMap meta = Metadata.provideForBlock(block);
-        if (meta.has(PLACED_BLOCK_KEY) && meta.getOrThrow(PLACED_BLOCK_KEY).equals(player.getUniqueId())) {
+        UUID owner = meta.getOrNull(PLACED_BLOCK_KEY);
+        if (owner == null) {
+            return;
+        }
+        if (owner.equals(player.getUniqueId())) {
             event.setCancelled(true);
             player.sendRichMessage("<red>Blocked is enabled, You cannot break blocks that you place.");
+        } else {
+            meta.remove(PLACED_BLOCK_KEY);
         }
     }
 }

@@ -12,12 +12,12 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.HashSet;
+import java.util.EnumSet;
 import java.util.Set;
 
 public class BlockRushScenario extends Scenario {
 
-    private final Set<XMaterial> minedBlocks = new HashSet<>();
+    private final Set<XMaterial> minedBlocks = EnumSet.noneOf(XMaterial.class);
 
     @Override
     public String getName() {
@@ -32,18 +32,21 @@ public class BlockRushScenario extends Scenario {
                 .build();
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerBlockBreak(BlockBreakEvent event) {
         Block block = event.getBlock();
         XMaterial xMaterial = XMaterial.matchXMaterial(block.getType());
-        if (!minedBlocks.contains(xMaterial)) {
+        if (minedBlocks.add(xMaterial)) {
             Player player = event.getPlayer();
-
-            minedBlocks.add(xMaterial);
 
             UHCUtils.dropItem(block.getLocation(), XMaterial.GOLD_INGOT.parseItem());
             player.sendRichMessage(
                     Message.BLOCK_RUSH_FIRST.replace("<block>", block.getType().toString()));
         }
+    }
+
+    @Override
+    public void onDisable() {
+        minedBlocks.clear();
     }
 }

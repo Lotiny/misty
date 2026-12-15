@@ -30,13 +30,13 @@ public class ColdWeaponScenario extends Scenario {
                 .build();
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleEnchantItem(EnchantItemEvent event) {
         event.getEnchantsToAdd().remove(XEnchantment.FLAME.get());
         event.getEnchantsToAdd().remove(XEnchantment.FIRE_ASPECT.get());
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleAnvilClick(InventoryClickEvent event) {
         if (event.getInventory().getType() == InventoryType.ANVIL) {
             ItemStack item = event.getCurrentItem();

@@ -22,6 +22,7 @@ import org.bukkit.event.entity.ItemSpawnEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
@@ -57,7 +58,7 @@ public class CompanionBenchScenario extends Scenario {
         event.getInventory().setResult(XMaterial.OAK_LOG.parseItem());
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerPlaceBlock(BlockPlaceEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
@@ -67,7 +68,7 @@ public class CompanionBenchScenario extends Scenario {
         this.workBenchLocation.put(player.getUniqueId(), block.getLocation().toString());
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerPickup(EntityPickupItemEvent event) {
         if (!(event.getEntity() instanceof Player)) return;
 
@@ -78,7 +79,7 @@ public class CompanionBenchScenario extends Scenario {
         event.setCancelled(true);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerBreakBlock(BlockBreakEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
@@ -86,14 +87,13 @@ public class CompanionBenchScenario extends Scenario {
 
         if (block.getType() != XMaterial.CRAFTING_TABLE.get()) return;
 
-        if (!this.workBenchLocation.containsKey(player.getUniqueId())) {
+        String ownedLocation = this.workBenchLocation.get(player.getUniqueId());
+        if (ownedLocation == null) {
             event.setCancelled(true);
             return;
         }
 
-        if (!this.workBenchLocation
-                .get(player.getUniqueId())
-                .equals(block.getLocation().toString())) {
+        if (!ownedLocation.equals(block.getLocation().toString())) {
             event.setCancelled(true);
             player.sendRichMessage("<red>You can't break Crafting Table that isn't your own.");
             return;
@@ -106,12 +106,13 @@ public class CompanionBenchScenario extends Scenario {
         }
 
         event.setCancelled(true);
+        this.workBenchLocation.remove(player.getUniqueId());
         block.setType(Material.AIR);
         inventory.addItem(ItemStackUtils.of(XMaterial.CRAFTING_TABLE));
         XSound.ENTITY_EXPERIENCE_ORB_PICKUP.play(player);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerDropItem(PlayerDropItemEvent event) {
         Player player = event.getPlayer();
 
@@ -121,7 +122,7 @@ public class CompanionBenchScenario extends Scenario {
         player.sendRichMessage("<red>You can't drop your Crafting Table.");
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handlePlayerInteract(PlayerInteractEvent event) {
         if (event.getAction() == Action.RIGHT_CLICK_BLOCK) {
             Player player = event.getPlayer();
@@ -129,15 +130,9 @@ public class CompanionBenchScenario extends Scenario {
             if (block == null) return;
 
             if (XBlock.isSimilar(block, XMaterial.CRAFTING_TABLE)) {
-                if (!this.workBenchLocation.containsKey(player.getUniqueId())) {
-                    event.setCancelled(true);
-                    player.sendRichMessage("<red>You can't use other Crafting Table.");
-                    return;
-                }
-
-                if (!this.workBenchLocation
-                        .get(player.getUniqueId())
-                        .equals(block.getLocation().toString())) {
+                String ownedLocation = this.workBenchLocation.get(player.getUniqueId());
+                if (ownedLocation == null
+                        || !ownedLocation.equals(block.getLocation().toString())) {
                     event.setCancelled(true);
                     player.sendRichMessage("<red>You can't use other Crafting Table.");
                 }
@@ -145,12 +140,22 @@ public class CompanionBenchScenario extends Scenario {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleItemSpawn(ItemSpawnEvent event) {
         Item item = event.getEntity();
         if (XMaterial.CRAFTING_TABLE.isSimilar(item.getItemStack())) {
             item.remove();
         }
+    }
+
+    @EventHandler
+    public void handlePlayerQuit(PlayerQuitEvent event) {
+        this.workBenchLocation.remove(event.getPlayer().getUniqueId());
+    }
+
+    @Override
+    public void onDisable() {
+        this.workBenchLocation.clear();
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
