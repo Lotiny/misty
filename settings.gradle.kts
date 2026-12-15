@@ -7,6 +7,5 @@ pluginManagement {
 }
 
 rootProject.name = "Misty"
-include(":plugin:api")
-include(":plugin:core")
-include(":plugin:dist")
+include(":api")
+include(":core")

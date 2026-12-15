@@ -1,7 +1,3 @@
-import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-
-fun properties(key: String) = project.findProperty(key).toString()
-
 plugins {
     // Java plugin
     id("java-library")
@@ -23,9 +19,6 @@ plugins {
 }
 
 allprojects {
-    // Apply Shadow plugin
-    pluginManager.apply("com.gradleup.shadow")
-
     // Configure repositories
     repositories {
         mavenCentral()
@@ -48,7 +41,6 @@ subprojects {
     pluginManager.apply("java-library")
     pluginManager.apply("io.fairyproject")
     pluginManager.apply("io.spring.dependency-management")
-    pluginManager.apply("com.gradleup.shadow")
     pluginManager.apply("io.freefair.lombok")
 
     // Configure dependencies
@@ -88,33 +80,5 @@ subprojects {
                 endWithNewline()
             }
         }
-    }
-
-    // Configure ShadowJar task
-    tasks.withType(ShadowJar::class) {
-        archiveFileName.set("Misty-${properties("version")}.jar")
-
-        duplicatesStrategy = DuplicatesStrategy.INCLUDE
-
-        // Relocate fairy to avoid plugin conflict
-        // Only bootstrap is shaded, the rest of fairy comes from fairy-lib-plugin
-        relocate("io.fairyproject.bootstrap", "${properties("group")}.fairy.bootstrap")
-        relocate("io.fairyproject.bukkit.menu", "${properties("group")}.fairy.menu")
-        relocate("io.fairyproject.bukkit.storage", "${properties("group")}.fairy.storage")
-
-        // Must match fairy-lib-plugin's relocations
-        relocate("net.kyori", "io.fairyproject.libs.kyori")
-        relocate("com.cryptomorin.xseries", "io.fairyproject.libs.xseries")
-        relocate("org.yaml.snakeyaml", "io.fairyproject.libs.snakeyaml")
-        relocate("com.google.gson", "io.fairyproject.libs.gson")
-        relocate("com.github.retrooper.packetevents", "io.fairyproject.libs.packetevents")
-        relocate("io.github.retrooper.packetevents", "io.fairyproject.libs.packetevents")
-
-        relocate("net.wesjd.anvilgui", "${properties("group")}.libs.anvilgui")
-        relocate("de.exlll.configlib", "${properties("group")}.libs.configlib")
-
-        archiveClassifier.set("plugin")
-        mergeServiceFiles()
-        exclude("META-INF/maven/**")
     }
 }

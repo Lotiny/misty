@@ -107,5 +107,5 @@ public void onPluginEnable() {
 Clone this repository then running this command.
 
 ```
-./gradlew :plugin:dist:clean :plugin:dist:shadowJar
+./gradlew :core:clean :core:shadowJar
 ```
