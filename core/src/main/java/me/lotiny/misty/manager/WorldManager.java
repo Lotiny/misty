@@ -101,7 +101,7 @@ public class WorldManager {
 
         clearEntities(world);
 
-        pluginHookManager.getChunkLoader().fillWorld(worldName, worldRadius);
+        pluginHookManager.getChunkyHook().fillWorld(worldName, worldRadius);
         Utilities.broadcast("<white>Started loading the world <#74D2ED>" + worldName + "<white>...");
     }
 

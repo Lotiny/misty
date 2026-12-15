@@ -14,7 +14,7 @@ import me.lotiny.misty.api.team.Team;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.ScoreboardConfig;
 import me.lotiny.misty.hook.PluginHookManager;
-import me.lotiny.misty.hook.impl.chunk.ChunkLoader;
+import me.lotiny.misty.hook.impl.chunk.chunky.ChunkyHook;
 import me.lotiny.misty.manager.border.BorderManager;
 import me.lotiny.misty.scenario.impl.NoCleanScenario;
 import me.lotiny.misty.task.BorderTask;
@@ -127,11 +127,11 @@ public abstract class PlaceholderProvider {
     }
 
     private void addChunkLoaderTag(TagResolver.Builder tagResolver) {
-        ChunkLoader chunkLoader = pluginHookManager.getChunkLoader();
-        if (!chunkLoader.isCompleted()) {
-            tagResolver.resolver(parsed("world", chunkLoader.getWorld()));
-            tagResolver.resolver(parsed("chunks", chunkLoader.getChunks()));
-            tagResolver.resolver(parsed("progress", chunkLoader.getProgress()));
+        ChunkyHook chunkyHook = pluginHookManager.getChunkyHook();
+        if (!chunkyHook.isCompleted()) {
+            tagResolver.resolver(parsed("world", chunkyHook.getWorld()));
+            tagResolver.resolver(parsed("chunks", chunkyHook.getChunks()));
+            tagResolver.resolver(parsed("progress", chunkyHook.getProgress()));
         }
     }
 

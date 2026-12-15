@@ -86,7 +86,7 @@ public class ScoreboardProvider extends PlaceholderProvider implements SidebarPr
     private List<String> getScoreboardLines() {
         ScoreboardConfig config = Config.getScoreboardConfig();
         List<String> lines = new ArrayList<>();
-        if (!pluginHookManager.getChunkLoader().isCompleted()) {
+        if (!pluginHookManager.getChunkyHook().isCompleted()) {
             lines = config.getScoreboard().getLoadChunk();
         } else {
             switch (gameManager.getRegistry().getState()) {

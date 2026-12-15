@@ -6,10 +6,8 @@ import io.fairyproject.container.InjectableComponent;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.mc.MCPlayer;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.hook.impl.apollo.ApolloHook;
-import me.lotiny.misty.hook.impl.chunk.ChunkLoader;
 import me.lotiny.misty.hook.impl.chunk.chunky.ChunkyHook;
 import me.lotiny.misty.hook.impl.placeholderapi.PlaceholderAPIHook;
 import me.lotiny.misty.hook.impl.placeholderapi.PlaceholderAPISupport;
@@ -17,13 +15,11 @@ import me.lotiny.misty.hook.impl.rank.LuckPermsHook;
 import me.lotiny.misty.hook.impl.rank.RankHook;
 import me.lotiny.misty.hook.impl.svc.SVCHook;
 import me.lotiny.misty.manager.WorldManager;
-import me.lotiny.misty.utils.Utilities;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 @Getter
 @InjectableComponent
-@Slf4j
 public class PluginHookManager {
 
     @Autowired
@@ -34,7 +30,7 @@ public class PluginHookManager {
 
     private ApolloHook apolloHook;
     private PlaceholderAPISupport placeholderApi;
-    private ChunkLoader chunkLoader;
+    private ChunkyHook chunkyHook;
     private RankHook rankHook = RankHook.EMPTY;
 
     @PostInitialize
@@ -62,17 +58,8 @@ public class PluginHookManager {
             hook.register();
         }
 
-        if (this.hasPlugin("Chunky")) {
-            ChunkyHook hook = new ChunkyHook(gameManager, worldManager);
-            hook.register();
-            chunkLoader = hook;
-        }
-
-        if (chunkLoader == null) {
-            log.error("Chunk Loader plugin not found.");
-            log.error("Please install 'Chunky'!");
-            Utilities.disable();
-        }
+        chunkyHook = new ChunkyHook(gameManager, worldManager);
+        chunkyHook.register();
     }
 
     public String replace(Player player, String message) {

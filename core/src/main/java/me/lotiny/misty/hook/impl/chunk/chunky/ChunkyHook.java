@@ -7,7 +7,6 @@ import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.MainConfig;
 import me.lotiny.misty.hook.PluginHook;
-import me.lotiny.misty.hook.impl.chunk.ChunkLoader;
 import me.lotiny.misty.manager.WorldManager;
 import me.lotiny.misty.utils.Utilities;
 import org.bukkit.Bukkit;
@@ -15,7 +14,7 @@ import org.popcraft.chunky.api.ChunkyAPI;
 
 @RequiredArgsConstructor
 @Slf4j
-public class ChunkyHook implements PluginHook, ChunkLoader {
+public class ChunkyHook implements PluginHook {
 
     private final GameManager gameManager;
     private final WorldManager worldManager;
@@ -64,7 +63,6 @@ public class ChunkyHook implements PluginHook, ChunkLoader {
         log.info("Hooked 'Chunky' for Chunk Loader support.");
     }
 
-    @Override
     public void fillWorld(String world, int size) {
         chunky.startTask(world, "square", 0, 0, size, size, "concentric");
 
@@ -74,22 +72,18 @@ public class ChunkyHook implements PluginHook, ChunkLoader {
         }
     }
 
-    @Override
     public boolean isCompleted() {
         return this.completed;
     }
 
-    @Override
     public String getWorld() {
         return this.world;
     }
 
-    @Override
     public float getProgress() {
         return this.progress;
     }
 
-    @Override
     public long getChunks() {
         return this.chunks;
     }
