@@ -13,10 +13,11 @@ import me.lotiny.misty.api.game.ConfigType;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameSetting;
 import me.lotiny.misty.api.game.GameState;
+import me.lotiny.misty.manager.border.BorderManager;
 import me.lotiny.misty.provider.menus.MenuItem;
 import me.lotiny.misty.provider.menus.MistyPaginatedMenu;
-import me.lotiny.misty.provider.menus.staff.BorderSizeMenu;
 import me.lotiny.misty.provider.menus.user.ScenariosMenu;
+import me.lotiny.misty.utils.DialogUtils;
 import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
 import me.lotiny.misty.utils.UHCUtils;
@@ -41,6 +42,9 @@ public class ConfigMenu extends MistyPaginatedMenu {
 
     @Autowired
     private static GameManager gameManager;
+
+    @Autowired
+    private static BorderManager borderManager;
 
     private final GameSetting setting;
 
@@ -121,8 +125,8 @@ public class ConfigMenu extends MistyPaginatedMenu {
                         return;
                     }
 
-                    new ConfigChangeMenu(configType, setting.getTeamSize()).open(player);
                     playClick(player);
+                    openConfigChangeDialog(player, configType, setting.getTeamSize());
                 }));
     }
 
@@ -133,9 +137,29 @@ public class ConfigMenu extends MistyPaginatedMenu {
                         .build(),
                 (player, clickType) -> {
                     if (!player.hasPermission(Permission.HOST_PERMISSION)) return;
-                    new BorderSizeMenu().open(player);
                     playClick(player);
+                    openBorderSizeDialog(player);
                 });
+    }
+
+    private void openBorderSizeDialog(Player player) {
+        int currentSize = setting.getBorderSize();
+        DialogUtils.SingleOptionBuilder dialog = DialogUtils.singleOption("Border Size", "Border Size")
+                .confirmLabel("Confirm & Save")
+                .onConfirm(selected -> {
+                    int size = Integer.parseInt(selected);
+                    if (size != currentSize) {
+                        setting.setConfig(ConfigType.BORDER_SIZE, size, player);
+                    }
+                    open(player);
+                })
+                .onCancel(() -> open(player));
+
+        for (int size : borderManager.getAllowedBorderSizes()) {
+            dialog.option(String.valueOf(size), size + "x" + size, size == currentSize);
+        }
+
+        dialog.open(player);
     }
 
     private MenuItem buildConfigButton(ConfigType configType, Object value) {
@@ -151,14 +175,38 @@ public class ConfigMenu extends MistyPaginatedMenu {
                     }
 
                     if (configType.getExpectedType() == Integer.class) {
-                        new ConfigChangeMenu(configType, (int) value).open(player);
+                        playClick(player);
+                        openConfigChangeDialog(player, configType, (int) value);
                     } else {
                         setting.setConfig(configType, !(boolean) value, player);
+                        playClick(player);
                         open(player);
                     }
-
-                    playClick(player);
                 }));
+    }
+
+    private void openConfigChangeDialog(Player player, ConfigType configType, int currentAmount) {
+        String configName = Utilities.getFormattedName(configType.name());
+        int max = Math.max(getMaxValue(configType), currentAmount);
+        DialogUtils.slider("Edit " + configName, configName, 1, max)
+                .initial(currentAmount)
+                .step(1)
+                .confirmLabel("Confirm & Save")
+                .onConfirm(value -> {
+                    setting.setConfig(configType, Math.round(value), player);
+                    open(player);
+                })
+                .onCancel(() -> open(player))
+                .open(player);
+    }
+
+    private int getMaxValue(ConfigType configType) {
+        return switch (configType) {
+            case GAME_TYPE -> 20;
+            case FINAL_HEAL, GRACE_PERIOD -> 60;
+            case APPLE_RATE -> 100;
+            default -> 120;
+        };
     }
 
     private ItemStack buildPotionConfigItem(PotionConfig potion, boolean config) {
