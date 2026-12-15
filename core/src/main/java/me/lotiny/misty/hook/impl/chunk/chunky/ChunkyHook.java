@@ -66,21 +66,12 @@ public class ChunkyHook implements PluginHook, ChunkLoader {
 
     @Override
     public void fillWorld(String world, int size) {
-        this.setSize(world, size);
         chunky.startTask(world, "square", 0, 0, size, size, "concentric");
 
         this.completed = false;
         if (world.equals(gameManager.getRegistry().getUhcWorld())) {
             this.size = size;
         }
-    }
-
-    @Override
-    public void setSize(String world, int size) {
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "chunky world " + world);
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "chunky shape square");
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "chunky radius " + size);
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "chunky border add");
     }
 
     @Override

@@ -1,6 +1,5 @@
 package me.lotiny.misty.game;
 
-import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;
 import io.fairyproject.bukkit.visual.VisualBlockService;
 import io.fairyproject.container.Autowired;
@@ -27,8 +26,8 @@ import me.lotiny.misty.game.listeners.CombatLoggerListener;
 import me.lotiny.misty.game.listeners.ConnectListener;
 import me.lotiny.misty.game.listeners.GameListener;
 import me.lotiny.misty.game.listeners.PlayerDeathListener;
-import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.manager.WorldManager;
+import me.lotiny.misty.manager.border.BorderManager;
 import me.lotiny.misty.manager.border.visual.VisualBorderGenerator;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.task.BorderTask;
@@ -63,7 +62,7 @@ public class GameImpl implements Game {
     private static TeamManager teamManager;
 
     @Autowired
-    private static PluginHookManager pluginHookManager;
+    private static BorderManager borderManager;
 
     @Autowired
     private static StorageRegistry storageRegistry;
@@ -90,11 +89,9 @@ public class GameImpl implements Game {
 
         GameRegistry registry = gameManager.getRegistry();
         int borderSize = gameManager.getGame().getSetting().getBorderSize();
-        pluginHookManager.getChunkLoader().setSize(registry.getUhcWorld(), borderSize);
+        borderManager.setWorldBorder(registry.getUhcWorld(), borderSize);
         if (gameManager.getGame().getSetting().isNether()) {
-            pluginHookManager
-                    .getChunkLoader()
-                    .setSize(registry.getNetherWorld(), borderSize / worldManager.getNetherScale());
+            borderManager.setWorldBorder(registry.getNetherWorld(), borderSize / worldManager.getNetherScale());
         }
 
         PlayerUtils.playSound(XSound.ENTITY_EXPERIENCE_ORB_PICKUP);
@@ -139,9 +136,7 @@ public class GameImpl implements Game {
 
         registry.setState(GameState.INGAME);
 
-        if (config.getBorder().getVisualBorder() != XMaterial.AIR) {
-            visualBlockService.registerGenerator(new VisualBorderGenerator());
-        }
+        visualBlockService.registerGenerator(new VisualBorderGenerator());
 
         Bukkit.getServer().getPluginManager().callEvent(new UHCStartEvent());
     }

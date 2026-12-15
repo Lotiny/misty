@@ -13,7 +13,6 @@ Misty is an open-sourced & powerful UHC plugin that come with many features.
 - [Paper](https://papermc.io/) 1.21.11 or 26.x+ (Spigot/CraftBukkit not supported)
 - [fairy-lib-plugin](https://github.com/FairyProject/fairy-lib-plugin)
 - [Chunky](https://modrinth.com/plugin/chunky)
-- [Chunky Border](https://modrinth.com/plugin/chunkyborder)
 
 Optional
 - [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)

@@ -4,12 +4,14 @@ import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XTag;
 import io.fairyproject.bukkit.metadata.Metadata;
 import io.fairyproject.container.InjectableComponent;
+import io.fairyproject.container.PostDestroy;
 import io.fairyproject.container.PostInitialize;
 import io.fairyproject.mc.scheduler.MCSchedulers;
 import io.fairyproject.metadata.MetadataKey;
 import io.fairyproject.scheduler.ScheduledTask;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import me.lotiny.misty.api.event.BorderShrunkEvent;
 import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.registry.CombatLogger;
@@ -19,7 +21,6 @@ import me.lotiny.misty.api.team.Team;
 import me.lotiny.misty.api.team.TeamManager;
 import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.MainConfig;
-import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.manager.WorldManager;
 import me.lotiny.misty.utils.MaterialUtils;
 import me.lotiny.misty.utils.Message;
@@ -29,6 +30,7 @@ import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.WorldBorder;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.LivingEntity;
@@ -54,25 +56,99 @@ public class BorderManager {
     private final TeamManager teamManager;
     private final WorldManager worldManager;
     private final ScenarioManager scenarioManager;
-    private final PluginHookManager pluginHookManager;
 
     private int randomTeleport;
     private int borderHeight;
     private int borderInterval;
     private int[] allowedBorderSizes;
+
+    @Setter
+    private boolean glassBorderEnabled;
+
+    @Setter
     private XMaterial visualBorderBlock;
+
+    @Setter
+    private boolean bedrockBorderEnabled;
+
+    @Setter
     private XMaterial borderBlock;
+
+    private boolean worldBorderEnabled;
+    private double worldBorderDamage;
+    private double worldBorderDamageBuffer;
 
     @PostInitialize
     public void onPostInit() {
         MainConfig.Border border = Config.getMainConfig().getBorder();
         this.randomTeleport = border.getRandomTeleport();
-        this.borderHeight = border.getHeight();
         this.borderInterval = border.getInterval();
         this.allowedBorderSizes =
                 border.getAllowedSize().stream().mapToInt(i -> i).toArray();
-        this.visualBorderBlock = border.getVisualBorder();
-        this.borderBlock = border.getBlock();
+
+        MainConfig.Border.BedrockBorder bedrock = border.getBedrockBorder();
+        this.bedrockBorderEnabled = bedrock.isEnabled();
+        this.borderBlock = bedrock.getBlock();
+        this.borderHeight = bedrock.getHeight();
+
+        MainConfig.Border.GlassBorder glass = border.getGlassBorder();
+        this.glassBorderEnabled = glass.isEnabled() && glass.getBlock() != XMaterial.AIR;
+        this.visualBorderBlock = glass.getBlock();
+
+        MainConfig.Border.VisualBorder visual = border.getVisualBorder();
+        this.worldBorderEnabled = visual.isEnabled();
+        this.worldBorderDamage = visual.getDamage();
+        this.worldBorderDamageBuffer = visual.getDamageBuffer();
+    }
+
+    @PostDestroy
+    public void onPostDestroy() {
+        MainConfig config = Config.getMainConfig();
+        MainConfig.Border border = config.getBorder();
+
+        MainConfig.Border.BedrockBorder bedrock = border.getBedrockBorder();
+        bedrock.setEnabled(this.bedrockBorderEnabled);
+        bedrock.setBlock(this.borderBlock);
+        bedrock.setHeight(this.borderHeight);
+
+        MainConfig.Border.GlassBorder glass = border.getGlassBorder();
+        glass.setEnabled(this.glassBorderEnabled);
+        glass.setBlock(this.visualBorderBlock);
+
+        MainConfig.Border.VisualBorder visual = border.getVisualBorder();
+        visual.setEnabled(this.worldBorderEnabled);
+        visual.setDamage(this.worldBorderDamage);
+        visual.setDamageBuffer(this.worldBorderDamageBuffer);
+
+        config.save();
+    }
+
+    public void setBorderHeight(int height) {
+        this.borderHeight = Math.max(1, height);
+    }
+
+    public void setWorldBorderEnabled(boolean enabled) {
+        this.worldBorderEnabled = enabled;
+        refreshWorldBorders();
+    }
+
+    public void setWorldBorderDamage(double damage) {
+        this.worldBorderDamage = Math.max(0.0, Math.round(damage * 10.0) / 10.0);
+        refreshWorldBorders();
+    }
+
+    public void setWorldBorderDamageBuffer(double buffer) {
+        this.worldBorderDamageBuffer = Math.max(0.0, Math.round(buffer * 10.0) / 10.0);
+        refreshWorldBorders();
+    }
+
+    private void refreshWorldBorders() {
+        GameRegistry registry = gameManager.getRegistry();
+        int borderSize = gameManager.getGame().getSetting().getBorderSize();
+        setWorldBorder(registry.getUhcWorld(), borderSize);
+        if (gameManager.getGame().getSetting().isNether()) {
+            setWorldBorder(registry.getNetherWorld(), borderSize / worldManager.getNetherScale());
+        }
     }
 
     public void handleStartSeconds(int size) {
@@ -147,12 +223,30 @@ public class BorderManager {
                 gameManager.getRegistry().setCanShrink(false);
             }
 
-            MCSchedulers.getGlobalScheduler()
-                    .schedule(() -> pluginHookManager.getChunkLoader().setSize(worldName, size), 20L);
+            MCSchedulers.getGlobalScheduler().schedule(() -> setWorldBorder(world, size), 20L);
 
             Bukkit.getPluginManager().callEvent(new BorderShrunkEvent(size, world));
             checkBorder(size, world, size <= randomTeleport);
         });
+    }
+
+    public void setWorldBorder(String worldName, int radius) {
+        World world = Bukkit.getWorld(worldName);
+        if (world != null) {
+            setWorldBorder(world, radius);
+        }
+    }
+
+    public void setWorldBorder(World world, int radius) {
+        WorldBorder border = world.getWorldBorder();
+        if (!worldBorderEnabled) {
+            border.reset();
+            return;
+        }
+        border.setCenter(0, 0);
+        border.setSize(radius * 2.0);
+        border.setDamageAmount(worldBorderDamage);
+        border.setDamageBuffer(worldBorderDamageBuffer);
     }
 
     private void createFlatGround(World world, int size) {
@@ -256,14 +350,15 @@ public class BorderManager {
             return loc;
         }
 
-        int x = Math.max(-size + 3, Math.min(loc.getBlockX(), size - 3));
-        int z = Math.max(-size + 3, Math.min(loc.getBlockZ(), size - 3));
+        int x = Math.clamp(loc.getBlockX(), -size + 3, size - 3);
+        int z = Math.clamp(loc.getBlockZ(), -size + 3, size - 3);
         int y = world.getHighestBlockYAt(x, z);
 
         return new Location(world, x, y, z);
     }
 
     public void shrinkBorder(String worldName, int radius, int blocksHigh) {
+        if (!bedrockBorderEnabled) return;
         for (int i = 0; i < blocksHigh; i++) {
             MCSchedulers.getGlobalScheduler().schedule(() -> addBorder(worldName, radius), i);
         }
@@ -288,7 +383,7 @@ public class BorderManager {
             toReplace = toReplace.getRelative(BlockFace.UP);
         }
 
-        setBorderBlock(toReplace.getLocation());
+        placeBorderBlock(toReplace.getLocation());
     }
 
     private boolean isBlockedWallBlocks(XMaterial xMaterial) {
@@ -305,7 +400,7 @@ public class BorderManager {
                 || xMaterial == XMaterial.SNOW;
     }
 
-    private void setBorderBlock(Location location) {
+    private void placeBorderBlock(Location location) {
         Block block = location.getBlock();
         block.setType(MaterialUtils.getMaterial(borderBlock));
         block.getState().update(false);

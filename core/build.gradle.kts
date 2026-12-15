@@ -20,7 +20,6 @@ fairy {
 
     // Plugin Soft Dependencies
     bukkitProperties().softDepends.add("Chunky")
-    bukkitProperties().softDepends.add("ChunkyBorder")
     bukkitProperties().softDepends.add("PlaceholderAPI")
     bukkitProperties().softDepends.add("LuckPerms")
     bukkitProperties().softDepends.add("voicechat")

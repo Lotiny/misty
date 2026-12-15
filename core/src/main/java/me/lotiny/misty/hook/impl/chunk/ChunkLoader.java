@@ -4,8 +4,6 @@ public interface ChunkLoader {
 
     void fillWorld(String world, int size);
 
-    void setSize(String world, int size);
-
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     boolean isCompleted();
 

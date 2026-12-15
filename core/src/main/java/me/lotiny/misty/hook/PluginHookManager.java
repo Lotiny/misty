@@ -62,7 +62,7 @@ public class PluginHookManager {
             hook.register();
         }
 
-        if (this.hasPlugin("Chunky") && this.hasPlugin("ChunkyBorder")) {
+        if (this.hasPlugin("Chunky")) {
             ChunkyHook hook = new ChunkyHook(gameManager, worldManager);
             hook.register();
             chunkLoader = hook;
@@ -70,7 +70,7 @@ public class PluginHookManager {
 
         if (chunkLoader == null) {
             log.error("Chunk Loader plugin not found.");
-            log.error("Please install 'Chunky' + 'ChunkyBorder'!");
+            log.error("Please install 'Chunky'!");
             Utilities.disable();
         }
     }

@@ -13,6 +13,7 @@ import me.lotiny.misty.manager.PracticeManager;
 import me.lotiny.misty.manager.WorldManager;
 import me.lotiny.misty.provider.menus.MenuItem;
 import me.lotiny.misty.provider.menus.MistyMenu;
+import me.lotiny.misty.provider.menus.staff.border.BorderVisualMenu;
 import me.lotiny.misty.provider.menus.staff.configuration.ConfigMenu;
 import me.lotiny.misty.provider.menus.staff.configuration.SaveConfigsMenu;
 import me.lotiny.misty.utils.Message;
@@ -38,6 +39,7 @@ public class SettingsMenu extends MistyMenu {
     private static final int SLOT_WORLD_EDITOR = 22;
     private static final int SLOT_SAVE_CONFIGS = 24;
     private static final int SLOT_CONFIG = 30;
+    private static final int SLOT_BORDER_VISUAL = 31;
     private static final int SLOT_SCENARIOS = 32;
 
     @Autowired
@@ -73,6 +75,7 @@ public class SettingsMenu extends MistyMenu {
         buttons.put(SLOT_WORLD_EDITOR, buildWorldEditorButton());
         buttons.put(SLOT_SAVE_CONFIGS, buildSaveConfigsButton());
         buttons.put(SLOT_CONFIG, buildConfigButton());
+        buttons.put(SLOT_BORDER_VISUAL, buildBorderVisualButton());
         buttons.put(SLOT_SCENARIOS, buildScenariosButton());
 
         return buttons;
@@ -203,6 +206,19 @@ public class SettingsMenu extends MistyMenu {
                     if (!clickedPlayer.hasPermission(Permission.HOST_PERMISSION)) return;
                     playClick(clickedPlayer);
                     new ConfigMenu(gameManager.getGame().getSetting()).open(clickedPlayer);
+                });
+    }
+
+    private MenuItem buildBorderVisualButton() {
+        return MenuItem.of(
+                ItemBuilder.of(XMaterial.RED_STAINED_GLASS)
+                        .name("&cBorder Visual")
+                        .lore(" ", "&7Click to configure Glass,", "&7Bedrock, and Visual Borders.", " ")
+                        .build(),
+                (clickedPlayer, clickType) -> {
+                    if (!clickedPlayer.hasPermission(Permission.HOST_PERMISSION)) return;
+                    playClick(clickedPlayer);
+                    new BorderVisualMenu().open(clickedPlayer);
                 });
     }
 

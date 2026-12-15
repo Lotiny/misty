@@ -179,14 +179,9 @@ public final class MainConfig extends BaseConfig {
     }
 
     @Getter
+    @Setter
     @Configuration
     public static class Border {
-
-        @Comment("The block material to use for the world border wall.")
-        private XMaterial block = XMaterial.BEDROCK;
-
-        @Comment("The height of the world border wall.")
-        private int height = 4;
 
         @Comment("The time in minutes between each border shrink.")
         private int interval = 5;
@@ -194,11 +189,54 @@ public final class MainConfig extends BaseConfig {
         @Comment("A list of allowed border sizes that can be set and shrunk to.")
         private List<Integer> allowedSize = List.of(25, 50, 100, 500, 1000, 2000, 3000);
 
-        @Comment("Settings for the visual border to prevent players from going outside (Use 'AIR' to disabled).")
-        private XMaterial visualBorder = XMaterial.RED_STAINED_GLASS;
-
         @Comment("The border size at which random teleportation should begin (Use -1 to disabled).")
         private int randomTeleport = 500;
+
+        private BedrockBorder bedrockBorder = new BedrockBorder();
+        private GlassBorder glassBorder = new GlassBorder();
+        private VisualBorder visualBorder = new VisualBorder();
+
+        @Getter
+        @Setter
+        @Configuration
+        public static class BedrockBorder {
+
+            @Comment("If true, the physical bedrock/wall border will be built on start and shrink.")
+            private boolean enabled = true;
+
+            @Comment("The block material to use for the border wall.")
+            private XMaterial block = XMaterial.BEDROCK;
+
+            @Comment("The height of the border wall.")
+            private int height = 4;
+        }
+
+        @Getter
+        @Setter
+        @Configuration
+        public static class GlassBorder {
+
+            @Comment("If true, the packet-based glass border will be shown near the border.")
+            private boolean enabled = false;
+
+            @Comment("The block material to use for the glass border.")
+            private XMaterial block = XMaterial.RED_STAINED_GLASS;
+        }
+
+        @Getter
+        @Setter
+        @Configuration
+        public static class VisualBorder {
+
+            @Comment("If true, the vanilla Minecraft WorldBorder will be applied.")
+            private boolean enabled = true;
+
+            @Comment("Damage per block per second outside the visual border.")
+            private double damage = 0.2;
+
+            @Comment("Safe distance in blocks outside the visual border before taking damage.")
+            private double damageBuffer = 5.0;
+        }
     }
 
     @Getter

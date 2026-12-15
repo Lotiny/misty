@@ -1,5 +1,6 @@
 package me.lotiny.misty.manager.border.visual;
 
+import com.cryptomorin.xseries.XMaterial;
 import io.fairyproject.bukkit.visual.VisualBlockGenerator;
 import io.fairyproject.bukkit.visual.VisualPosition;
 import io.fairyproject.bukkit.visual.type.MaterialVisualType;
@@ -20,19 +21,27 @@ public class VisualBorderGenerator implements VisualBlockGenerator {
     @Autowired
     private static BorderManager borderManager;
 
-    private final VisualType borderVisualType;
     private final BorderProvider overworldBorderProvider, netherBorderProvider;
+    private XMaterial cachedMaterial;
+    private VisualType borderVisualType;
 
     public VisualBorderGenerator() {
-        this.borderVisualType = MaterialVisualType.builder()
-                .material(borderManager.getVisualBorderBlock())
-                .build();
         this.overworldBorderProvider = new OverworldBorderProvider();
         this.netherBorderProvider = new NetherBorderProvider();
     }
 
     @Override
     public void generate(Player player, Location location, Set<VisualPosition> positions) {
+        if (!borderManager.isGlassBorderEnabled()) return;
+
+        XMaterial material = borderManager.getVisualBorderBlock();
+        if (material == null || material == XMaterial.AIR) return;
+
+        if (material != cachedMaterial || borderVisualType == null) {
+            cachedMaterial = material;
+            borderVisualType = MaterialVisualType.builder().material(material).build();
+        }
+
         World world = location.getWorld();
         if (world == null) return;
 
