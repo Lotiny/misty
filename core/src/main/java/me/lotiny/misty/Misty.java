@@ -22,12 +22,12 @@ public class Misty extends Plugin {
         }
 
         try {
-            loadLibrary("org.mongodb:mongodb-driver-sync:5.11.0");
-            loadLibrary("org.mongodb:mongodb-driver-core:5.11.0");
-            loadLibrary("org.mongodb:bson:5.11.0");
+            loadLibrary("org.mongodb:mongodb-driver-sync:5.17.0");
+            loadLibrary("org.mongodb:mongodb-driver-core:5.17.0");
+            loadLibrary("org.mongodb:bson:5.17.0");
             loadLibrary("org.slf4j:slf4j-api:2.0.17");
             loadLibrary("com.zaxxer:HikariCP:7.1.0");
-            loadLibrary("de.maxhenkel.voicechat:voicechat-api:2.5.36", "https://maven.maxhenkel.de/repository/public");
+            loadLibrary("de.maxhenkel.voicechat:voicechat-api:2.6.27", "https://maven.maxhenkel.de/repository/public");
         } catch (Exception e) {
             Log.error("Failed to load required libraries. Disabling plugin.", e);
             Utilities.disable();
