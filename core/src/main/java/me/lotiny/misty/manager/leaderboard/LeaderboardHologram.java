@@ -26,6 +26,8 @@ public class LeaderboardHologram {
     }
 
     public void spawn() {
+        remove();
+
         List<HologramLine> lines = new ArrayList<>();
         lines.add(HologramLine.create(LegacyAdventureUtil.decode("&b" + leaderboard.getDisplayName())));
         lines.add(HologramLine.create(Component.empty()));
@@ -40,6 +42,7 @@ public class LeaderboardHologram {
     public void remove() {
         if (this.hologram != null) {
             this.hologram.remove();
+            this.hologram = null;
         }
     }
 

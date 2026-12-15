@@ -7,13 +7,14 @@ import io.fairyproject.command.annotation.Arg;
 import io.fairyproject.command.annotation.Command;
 import io.fairyproject.command.annotation.CommandPresence;
 import io.fairyproject.container.InjectableComponent;
+import io.fairyproject.mc.scheduler.MCSchedulers;
 import lombok.RequiredArgsConstructor;
 import me.lotiny.misty.command.AbstractCommand;
 import me.lotiny.misty.command.MistyPresenceProvider;
 import me.lotiny.misty.manager.leaderboard.Leaderboard;
-import me.lotiny.misty.manager.leaderboard.LeaderboardHologram;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.utils.Message;
+import org.bukkit.Location;
 
 @InjectableComponent
 @RequiredArgsConstructor
@@ -38,16 +39,17 @@ public class HologramCommand extends AbstractCommand {
     @Command("create")
     public void onCreate(BukkitCommandContext context, @Arg("leaderboard") Leaderboard leaderboard) {
         mustBePlayer(context, player -> {
+            Location location = player.getLocation().clone();
             storageRegistry
                     .getLeaderboardHologramStorage()
                     .getAsync(leaderboard.getStatType().getData())
-                    .thenAccept(hologram -> {
+                    .thenAccept(hologram -> MCSchedulers.getGlobalScheduler().schedule(() -> {
                         if (hologram.getHologram() != null) {
-                            hologram.move(player.getLocation());
+                            hologram.move(location);
+                        } else {
+                            hologram.spawn();
                         }
-
-                        hologram.spawn();
-                    });
+                    }));
 
             player.sendRichMessage(Message.HOLOGRAM_CREATE.replace("<type>", leaderboard.getDisplayName()));
         });
@@ -56,11 +58,13 @@ public class HologramCommand extends AbstractCommand {
     @Command("delete")
     public void onDelete(BukkitCommandContext context, @Arg("leaderboard") Leaderboard leaderboard) {
         mustBePlayer(context, player -> {
-            LeaderboardHologram hologram = storageRegistry
+            storageRegistry
                     .getLeaderboardHologramStorage()
-                    .get(leaderboard.getStatType().getData());
-            storageRegistry.getLeaderboardHologramStorage().delete(hologram);
-            hologram.remove();
+                    .getAsync(leaderboard.getStatType().getData())
+                    .thenAccept(hologram -> {
+                        storageRegistry.getLeaderboardHologramStorage().deleteAsync(hologram);
+                        MCSchedulers.getGlobalScheduler().schedule(hologram::remove);
+                    });
 
             player.sendRichMessage(Message.HOLOGRAM_DELETE.replace("<type>", leaderboard.getDisplayName()));
         });

@@ -98,6 +98,8 @@ public class GameManagerImpl implements GameManager {
 
     private UUID settingToLoad;
 
+    private static final String HEALTH_DISPLAY_NAME = LegacyAdventureUtil.decodeAndLegacy("<red>❤");
+
     @Getter
     private CombatLoggerCooldown combatLoggerCooldown;
 
@@ -120,10 +122,34 @@ public class GameManagerImpl implements GameManager {
     }
 
     private void setupScoreboardTask() {
-        MCSchedulers.getAsyncScheduler()
+        MCSchedulers.getGlobalScheduler()
                 .scheduleAtFixedRate(
                         () -> {
-                            Bukkit.getOnlinePlayers().forEach(this::processPlayer);
+                            var onlinePlayers = Bukkit.getOnlinePlayers();
+                            if (onlinePlayers.isEmpty()) {
+                                return;
+                            }
+
+                            MainConfig mainConfig = Config.getMainConfig();
+                            boolean showHealthBelowName =
+                                    mainConfig.isHealthBelowName() && !scenarioManager.isEnabled("Secret Health");
+                            boolean nameTagEnabled = mainConfig.getNameTag().isEnabled();
+                            ScoreboardManager scoreboardManager =
+                                    showHealthBelowName ? Bukkit.getScoreboardManager() : null;
+
+                            for (Player player : onlinePlayers) {
+                                if (scoreboardManager != null) {
+                                    handlePlayerScoreboard(player, scoreboardManager);
+                                }
+                                visibilityService.update(player);
+                                if (nameTagEnabled) {
+                                    MCPlayer mcPlayer = MCPlayer.from(player);
+                                    if (mcPlayer != null) {
+                                        nameTagService.update(mcPlayer);
+                                    }
+                                }
+                            }
+
                             ApolloHook apolloHook = pluginHookManager.getApolloHook();
                             if (apolloHook != null) {
                                 teamManager.getTeams().values().forEach(apolloHook::refreshTeam);
@@ -133,28 +159,15 @@ public class GameManagerImpl implements GameManager {
                         2L);
     }
 
-    private void processPlayer(Player player) {
-        MCSchedulers.getGlobalScheduler().schedule(() -> {
-            handlePlayerScoreboard(player);
-            visibilityService.update(player);
-            MCPlayer mcPlayer = MCPlayer.from(player);
-            if (mcPlayer != null && Config.getMainConfig().getNameTag().isEnabled()) {
-                nameTagService.update(mcPlayer);
-            }
-        });
-    }
-
-    private void handlePlayerScoreboard(Player player) {
-        if (scenarioManager.isEnabled("Secret Health")
-                || !Config.getMainConfig().isHealthBelowName()) return;
-
-        ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
-        if (scoreboardManager != null) {
-            Scoreboard board = getOrCreateScoreboard(player, scoreboardManager);
-            Objective objective = getOrCreateObjective(board);
-
+    private void handlePlayerScoreboard(Player player, ScoreboardManager scoreboardManager) {
+        Scoreboard board = getOrCreateScoreboard(player, scoreboardManager);
+        Objective objective = board.getObjective(DisplaySlot.BELOW_NAME);
+        if (objective == null) {
+            objective =
+                    board.registerNewObjective("showHealth", Criteria.HEALTH, HEALTH_DISPLAY_NAME, RenderType.HEARTS);
             objective.setDisplaySlot(DisplaySlot.BELOW_NAME);
-            objective.setDisplayName(LegacyAdventureUtil.decodeAndLegacy("<red>❤"));
+        } else if (!HEALTH_DISPLAY_NAME.equals(objective.getDisplayName())) {
+            objective.setDisplayName(HEALTH_DISPLAY_NAME);
         }
     }
 
@@ -166,14 +179,6 @@ public class GameManagerImpl implements GameManager {
             return newBoard;
         }
         return board;
-    }
-
-    private Objective getOrCreateObjective(Scoreboard board) {
-        Objective objective = board.getObjective(DisplaySlot.BELOW_NAME);
-        if (objective == null) {
-            objective = board.registerNewObjective("showHealth", Criteria.HEALTH, "Health", RenderType.HEARTS);
-        }
-        return objective;
     }
 
     private void loadSettings() {

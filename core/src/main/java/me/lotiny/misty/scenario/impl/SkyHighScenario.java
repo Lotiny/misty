@@ -2,10 +2,11 @@ package me.lotiny.misty.scenario.impl;
 
 import com.cryptomorin.xseries.XBlock;
 import com.cryptomorin.xseries.XMaterial;
-import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.container.Autowired;
+import io.fairyproject.mc.scheduler.MCSchedulers;
+import io.fairyproject.scheduler.ScheduledTask;
 import me.lotiny.misty.api.event.BorderShrunkEvent;
 import me.lotiny.misty.api.event.PlayerScatterEvent;
 import me.lotiny.misty.api.game.GameManager;
@@ -21,14 +22,13 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.scheduler.BukkitTask;
 
 public class SkyHighScenario extends Scenario {
 
     @Autowired
     private static GameManager gameManager;
 
-    private BukkitTask task;
+    private ScheduledTask<?> task;
 
     @Override
     public String getName() {
@@ -46,7 +46,7 @@ public class SkyHighScenario extends Scenario {
                 .build();
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void handleBlockBreakEvent(BlockBreakEvent event) {
         Block block = event.getBlock();
 
@@ -78,9 +78,11 @@ public class SkyHighScenario extends Scenario {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void handleBorderShrunk(BorderShrunkEvent event) {
         if (event.getSize() == 500) {
-            task = Bukkit.getScheduler()
-                    .runTaskTimerAsynchronously(
-                            BukkitPlugin.INSTANCE,
+            if (task != null) {
+                task.cancel();
+            }
+            task = MCSchedulers.getGlobalScheduler()
+                    .scheduleAtFixedRate(
                             () -> {
                                 gameManager.getRegistry().getAlivePlayers().forEach(uuid -> {
                                     Player player = Bukkit.getPlayer(uuid);
@@ -91,13 +93,16 @@ public class SkyHighScenario extends Scenario {
                                     }
                                 });
                             },
-                            0,
-                            600);
+                            0L,
+                            600L);
         }
     }
 
     @Override
     public void onDisable() {
-        task.cancel();
+        if (task != null) {
+            task.cancel();
+            task = null;
+        }
     }
 }

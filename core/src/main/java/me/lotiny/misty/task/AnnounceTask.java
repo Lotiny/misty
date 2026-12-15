@@ -17,9 +17,9 @@ public class AnnounceTask extends AbstractScheduleTask {
     @Override
     public Runnable tick() {
         return () -> {
-            decrementSeconds();
-
             if (gameManager.getRegistry().getPlayers().isEmpty()) return;
+
+            decrementSeconds();
 
             if (getSeconds() == 0) {
                 setSeconds(interval);

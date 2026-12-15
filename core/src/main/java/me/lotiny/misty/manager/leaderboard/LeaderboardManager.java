@@ -40,10 +40,13 @@ public class LeaderboardManager {
                         () -> {
                             this.savePlayerData();
                             this.updateLeaderBoard();
-                            storageRegistry
+                            var holograms = storageRegistry
                                     .getLeaderboardHologramStorage()
-                                    .getAll()
-                                    .forEach(LeaderboardHologram::spawn);
+                                    .getAll();
+                            if (!holograms.isEmpty()) {
+                                MCSchedulers.getGlobalScheduler()
+                                        .schedule(() -> holograms.forEach(LeaderboardHologram::spawn));
+                            }
                         },
                         Duration.ofSeconds(5),
                         Duration.ofMinutes(10));
@@ -66,7 +69,7 @@ public class LeaderboardManager {
         long startTime = System.currentTimeMillis();
 
         leaderboardMap.forEach((statType, leaderBoard) -> {
-            leaderBoard.getPlayers().clear();
+            Map<Integer, LeaderboardPlayer> updated = new HashMap<>();
 
             storageRegistry.getProfileStorage().getTops(10, statType.getData()).forEach((place, profile) -> {
                 LeaderboardPlayer leaderBoardPlayer = new LeaderboardPlayer(
@@ -74,8 +77,11 @@ public class LeaderboardManager {
                         profile.getName(),
                         String.valueOf(profile.getStats(statType).getAmount()));
 
-                leaderBoard.getPlayers().put(place, leaderBoardPlayer);
+                updated.put(place, leaderBoardPlayer);
             });
+
+            leaderBoard.getPlayers().clear();
+            leaderBoard.getPlayers().putAll(updated);
         });
 
         long endTime = System.currentTimeMillis();
