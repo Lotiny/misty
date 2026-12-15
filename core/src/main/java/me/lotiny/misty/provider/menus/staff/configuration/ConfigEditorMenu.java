@@ -1,8 +1,6 @@
 package me.lotiny.misty.provider.menus.staff.configuration;
 
 import com.cryptomorin.xseries.XMaterial;
-import com.cryptomorin.xseries.XSound;
-import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.bukkit.gui.Gui;
 import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
@@ -14,14 +12,12 @@ import me.lotiny.misty.config.Config;
 import me.lotiny.misty.config.impl.UHCConfig;
 import me.lotiny.misty.provider.menus.MenuItem;
 import me.lotiny.misty.provider.menus.MistyMenu;
+import me.lotiny.misty.utils.DialogUtils;
 import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
-import me.lotiny.misty.utils.PlayerUtils;
 import net.kyori.adventure.text.Component;
-import net.wesjd.anvilgui.AnvilGUI;
 import org.bukkit.entity.Player;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -67,13 +63,10 @@ public class ConfigEditorMenu extends MistyMenu {
                 (player, clickType) -> {
                     if (!player.hasPermission(Permission.HOST_PERMISSION)) return;
                     playClick(player);
-                    player.closeInventory();
-
-                    new AnvilGUI.Builder()
-                            .onClick((slot, state) -> Collections.singletonList(AnvilGUI.ResponseAction.close()))
-                            .onClose(state -> handleRename(player, state.getText()))
-                            .text("Enter Config Name")
-                            .plugin(BukkitPlugin.INSTANCE)
+                    DialogUtils.textInput("Rename Config", "Config Name")
+                            .initial(setting.getConfigName())
+                            .confirmLabel("Rename")
+                            .onConfirm(name -> handleRename(player, name))
                             .open(player);
                 });
     }
@@ -87,7 +80,6 @@ public class ConfigEditorMenu extends MistyMenu {
         config.getGameConfig().get(setting.getConfigId()).setName(name);
         config.save();
 
-        PlayerUtils.playSound(player, XSound.ENTITY_EXPERIENCE_ORB_PICKUP);
         player.sendRichMessage(Message.CONFIG_EDIT_NAME.replace("<name>", name));
     }
 

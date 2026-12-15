@@ -62,8 +62,6 @@ dependencies {
     compileOnly("com.lunarclient:apollo-api:1.3.0")
     // Mojang Auth
     compileOnly("com.mojang:authlib:6.0.54")
-    // Anvil GUI
-    implementation("net.wesjd:anvilgui:1.10.13-SNAPSHOT")
     // ConfigLib
     implementation("de.exlll:configlib-yaml:4.8.1")
     implementation("de.exlll:configlib-paper:4.8.1")
@@ -89,7 +87,6 @@ tasks.withType<ShadowJar> {
     relocate("com.github.retrooper.packetevents", "io.fairyproject.libs.packetevents")
     relocate("io.github.retrooper.packetevents", "io.fairyproject.libs.packetevents")
 
-    relocate("net.wesjd.anvilgui", "${rootProperties("group")}.libs.anvilgui")
     relocate("de.exlll.configlib", "${rootProperties("group")}.libs.configlib")
 
     archiveClassifier.set("plugin")

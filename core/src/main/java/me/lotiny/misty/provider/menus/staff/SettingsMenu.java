@@ -1,8 +1,6 @@
 package me.lotiny.misty.provider.menus.staff;
 
 import com.cryptomorin.xseries.XMaterial;
-import com.cryptomorin.xseries.XSound;
-import io.fairyproject.bootstrap.bukkit.BukkitPlugin;
 import io.fairyproject.bukkit.gui.Gui;
 import io.fairyproject.bukkit.gui.pane.NormalPane;
 import io.fairyproject.bukkit.util.items.ItemBuilder;
@@ -16,18 +14,16 @@ import me.lotiny.misty.provider.menus.MistyMenu;
 import me.lotiny.misty.provider.menus.staff.border.BorderVisualMenu;
 import me.lotiny.misty.provider.menus.staff.configuration.ConfigMenu;
 import me.lotiny.misty.provider.menus.staff.configuration.SaveConfigsMenu;
+import me.lotiny.misty.utils.DialogUtils;
 import me.lotiny.misty.utils.Message;
 import me.lotiny.misty.utils.Permission;
-import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.Utilities;
 import net.kyori.adventure.text.Component;
-import net.wesjd.anvilgui.AnvilGUI;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class SettingsMenu extends MistyMenu {
@@ -90,43 +86,25 @@ public class SettingsMenu extends MistyMenu {
                 (clickedPlayer, clickType) -> {
                     if (!clickedPlayer.hasPermission(Permission.HOST_PERMISSION)) return;
                     playClick(clickedPlayer);
-                    clickedPlayer.closeInventory();
-
-                    new AnvilGUI.Builder()
-                            .onClick((slot, stateSnapshot) -> {
-                                String target = stateSnapshot.getText();
-                                if (!isValidName(target)) {
-                                    return List.of(
-                                            AnvilGUI.ResponseAction.replaceInputText("Try again!"),
-                                            AnvilGUI.ResponseAction.run(() -> PlayerUtils.playSound(
-                                                    clickedPlayer,
-                                                    XSound.ENTITY_WANDERING_TRADER_NO,
-                                                    XSound.ENTITY_VILLAGER_NO)));
-                                }
-                                return List.of(AnvilGUI.ResponseAction.close());
-                            })
-                            .onClose(stateSnapshot -> {
-                                String target = stateSnapshot.getText();
-                                if (!isValidName(target)) {
-                                    clickedPlayer.sendRichMessage(Message.WHITELIST_NAME_NOT_VALID);
-                                    return;
-                                }
-                                if (gameManager
-                                        .getRegistry()
-                                        .getWhitelistPlayers()
-                                        .contains(target)) {
-                                    clickedPlayer.sendRichMessage(
-                                            Message.WHITELIST_PLAYER_ALREADY_WHITELISTED.replace("<player>", target));
-                                    return;
-                                }
-                                gameManager.getRegistry().getWhitelistPlayers().add(target);
-                                PlayerUtils.playSound(clickedPlayer, XSound.ENTITY_EXPERIENCE_ORB_PICKUP);
-                                clickedPlayer.sendRichMessage(Message.WHITELIST_ADD.replace("<player>", target));
-                            })
-                            .text("Enter Player Name")
-                            .plugin(BukkitPlugin.INSTANCE)
+                    DialogUtils.textInput("Whitelist Add", "Player Name")
+                            .maxLength(16)
+                            .confirmLabel("Add")
+                            .onConfirm(target -> handleWhitelistAdd(clickedPlayer, target))
                             .open(clickedPlayer);
                 });
+    }
+
+    private void handleWhitelistAdd(Player player, String target) {
+        if (!isValidName(target)) {
+            player.sendRichMessage(Message.WHITELIST_NAME_NOT_VALID);
+            return;
+        }
+        if (gameManager.getRegistry().getWhitelistPlayers().contains(target)) {
+            player.sendRichMessage(Message.WHITELIST_PLAYER_ALREADY_WHITELISTED.replace("<player>", target));
+            return;
+        }
+        gameManager.getRegistry().getWhitelistPlayers().add(target);
+        player.sendRichMessage(Message.WHITELIST_ADD.replace("<player>", target));
     }
 
     private MenuItem buildWhitelistToggleButton() {
