@@ -5,7 +5,7 @@
 Misty is an open-sourced & powerful UHC plugin that come with many features.
 
 [![GNU General Public License v3.0](https://img.shields.io/badge/License-GPL_3.0-blue)](LICENSE)
-[![Java](https://img.shields.io/badge/Java-21-green)](https://github.com/Lotiny/misty)
+[![Java](https://img.shields.io/badge/Java-25-green)](https://github.com/Lotiny/misty)
 
 </div>
 

@@ -32,7 +32,7 @@ allprojects {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
@@ -42,6 +42,12 @@ subprojects {
     pluginManager.apply("io.fairyproject")
     pluginManager.apply("io.spring.dependency-management")
     pluginManager.apply("io.freefair.lombok")
+
+    extensions.configure<JavaPluginExtension> {
+        toolchain {
+            languageVersion.set(JavaLanguageVersion.of(25))
+        }
+    }
 
     // Configure dependencies
     dependencies {
