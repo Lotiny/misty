@@ -66,8 +66,10 @@ public class WorldManager {
         World world = LocationEx.LOBBY.getLocation().getWorld();
         if (world != null) {
             clearEntities(world);
-            world.setTime(1000);
-            Utilities.setGameRule(world, "advance_time", false);
+            if (world.getEnvironment() == World.Environment.NORMAL) {
+                world.setTime(1000);
+                Utilities.setGameRule(world, "advance_time", false);
+            }
         }
     }
 
@@ -79,10 +81,12 @@ public class WorldManager {
             clearEntities(world);
 
             world.setDifficulty(Difficulty.EASY);
-            world.setTime(0);
-            world.setThundering(false);
             Utilities.setGameRule(world, "natural_health_regeneration", false);
-            Utilities.setGameRule(world, "advance_time", false);
+            if (environment == World.Environment.NORMAL) {
+                world.setTime(0);
+                world.setThundering(false);
+                Utilities.setGameRule(world, "advance_time", false);
+            }
         }
 
         Utilities.broadcast("<white>Finished creating the world <#74D2ED>" + worldName + "<white>!");
