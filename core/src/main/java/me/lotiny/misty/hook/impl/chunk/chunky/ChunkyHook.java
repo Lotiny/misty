@@ -20,10 +20,10 @@ public class ChunkyHook implements PluginHook {
     private final WorldManager worldManager;
 
     private int size;
-    private String world;
-    private float progress;
-    private long chunks;
-    private boolean completed = true;
+    private volatile String world;
+    private volatile float progress;
+    private volatile long chunks;
+    private volatile boolean completed = true;
 
     private ChunkyAPI chunky;
 
@@ -36,40 +36,69 @@ public class ChunkyHook implements PluginHook {
         }
 
         chunky.onGenerationComplete(event -> {
-            String world = event.world();
+            String world = normalizeWorldName(event.world());
             String nether = gameManager.getRegistry().getNetherWorld();
             Utilities.broadcast("&aFinished loading the world &2" + world + "&a!");
             if (world.equals(gameManager.getRegistry().getUhcWorld())) {
-                MCSchedulers.getGlobalScheduler()
-                        .schedule(() -> fillWorld(nether, size / worldManager.getNetherScale()));
+                MCSchedulers.getGlobalScheduler().schedule(() -> {
+                    int scale = Math.max(1, worldManager.getNetherScale());
+                    int netherSize = Math.max(1, size / scale);
+                    if (Bukkit.getWorld(nether) == null || !fillWorld(nether, netherSize)) {
+                        log.warn(
+                                "Skipping nether pre-generation for '{}' (world not loaded or Chunky task failed to start).",
+                                nether);
+                        completeLoading();
+                    }
+                });
             } else if (world.equals(nether)) {
-                this.completed = true;
-
-                MainConfig config = Config.getMainConfig();
-                config.getWorld().setLoaded(true);
-                config.getWorld().setPlayed(false);
-                config.save();
-
-                Utilities.broadcast("&cServer rebooting in 5 seconds...");
-                Utilities.stop(100L);
+                MCSchedulers.getGlobalScheduler().schedule(this::completeLoading);
             }
         });
 
         chunky.onGenerationProgress(event -> {
-            this.world = event.world();
+            this.world = normalizeWorldName(event.world());
             this.progress = Math.round(event.progress() * 10f) / 10f;
             this.chunks = event.chunks();
         });
         log.info("Hooked 'Chunky' for Chunk Loader support.");
     }
 
-    public void fillWorld(String world, int size) {
-        chunky.startTask(world, "square", 0, 0, size, size, "concentric");
-
-        this.completed = false;
+    public boolean fillWorld(String world, int size) {
         if (world.equals(gameManager.getRegistry().getUhcWorld())) {
             this.size = size;
         }
+
+        this.world = world;
+        this.progress = 0f;
+        this.chunks = 0L;
+        this.completed = false;
+
+        boolean started = chunky.startTask(world, "square", 0, 0, size, size, "concentric");
+        if (!started) {
+            log.warn("Failed to start Chunky task for world '{}'.", world);
+            this.completed = true;
+        }
+        return started;
+    }
+
+    private void completeLoading() {
+        this.completed = true;
+
+        MainConfig config = Config.getMainConfig();
+        config.getWorld().setLoaded(true);
+        config.getWorld().setPlayed(false);
+        config.save();
+
+        Utilities.broadcast("&cServer rebooting in 5 seconds...");
+        Utilities.stop(100L);
+    }
+
+    private String normalizeWorldName(String worldName) {
+        if (worldName == null) {
+            return null;
+        }
+        int colon = worldName.indexOf(':');
+        return colon != -1 ? worldName.substring(colon + 1) : worldName;
     }
 
     public boolean isCompleted() {

@@ -77,16 +77,22 @@ public class WorldManager {
         Utilities.broadcast("<white>Started creating the world <#74D2ED>" + worldName + "<white>...");
         World world = Bukkit.createWorld(
                 new WorldCreator(worldName).environment(environment).type(worldType));
-        if (world != null) {
-            clearEntities(world);
+        if (world == null) {
+            log.warn(
+                    "Failed to create world '{}' (environment={}). If this is a Nether world, ensure 'allow-nether=true' in server.properties.",
+                    worldName,
+                    environment);
+            return;
+        }
 
-            world.setDifficulty(Difficulty.EASY);
-            Utilities.setGameRule(world, "natural_health_regeneration", false);
-            if (environment == World.Environment.NORMAL) {
-                world.setTime(0);
-                world.setThundering(false);
-                Utilities.setGameRule(world, "advance_time", false);
-            }
+        clearEntities(world);
+
+        world.setDifficulty(Difficulty.EASY);
+        Utilities.setGameRule(world, "natural_health_regeneration", false);
+        if (environment == World.Environment.NORMAL) {
+            world.setTime(0);
+            world.setThundering(false);
+            Utilities.setGameRule(world, "advance_time", false);
         }
 
         Utilities.broadcast("<white>Finished creating the world <#74D2ED>" + worldName + "<white>!");
@@ -105,8 +111,9 @@ public class WorldManager {
 
         clearEntities(world);
 
-        pluginHookManager.getChunkyHook().fillWorld(worldName, worldRadius);
-        Utilities.broadcast("<white>Started loading the world <#74D2ED>" + worldName + "<white>...");
+        if (pluginHookManager.getChunkyHook().fillWorld(worldName, worldRadius)) {
+            Utilities.broadcast("<white>Started loading the world <#74D2ED>" + worldName + "<white>...");
+        }
     }
 
     public void unloadWorld(World world) {
