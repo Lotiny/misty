@@ -1,4 +1,8 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import java.net.URI
+import java.nio.file.FileSystems
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 plugins {
     id("com.gradleup.shadow")
@@ -40,9 +44,18 @@ repositories {
     maven("https://libraries.minecraft.net/")
 }
 
+// Unrelocated Paper/Apollo Adventure bridge source set
+// Compiled without Fairy so net.kyori.adventure references stay unrelocated for Paper/Apollo APIs.
+val paperSourceSet = sourceSets.create("paper")
+
 // Dependencies
 dependencies {
     implementation(project(":api"))
+    compileOnly(paperSourceSet.output)
+
+    // Paper bridge dependencies (unrelocated net.kyori.adventure)
+    "paperCompileOnly"("io.papermc.paper:paper-api:26.3.build.+")
+    "paperCompileOnly"("com.lunarclient:apollo-api:1.3.0")
 
     // Paper dependency
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
@@ -92,4 +105,26 @@ tasks.withType<ShadowJar> {
     archiveClassifier.set("plugin")
     mergeServiceFiles()
     exclude("META-INF/maven/**")
+
+    dependsOn(paperSourceSet.classesTaskName)
+    inputs.files(paperSourceSet.output)
+
+    doLast {
+        val jarFile = archiveFile.get().asFile
+        val jarUri = URI.create("jar:${jarFile.toURI()}")
+        FileSystems.newFileSystem(jarUri, emptyMap<String, Any>()).use { fs ->
+            for (rootDir in paperSourceSet.output.classesDirs.files) {
+                if (!rootDir.exists()) continue
+                val rootPath = rootDir.toPath()
+                Files.walk(rootPath).use { stream ->
+                    stream.filter { Files.isRegularFile(it) }.forEach { file ->
+                        val rel = rootPath.relativize(file).toString().replace('\\', '/')
+                        val target = fs.getPath(rel)
+                        target.parent?.let { Files.createDirectories(it) }
+                        Files.copy(file, target, StandardCopyOption.REPLACE_EXISTING)
+                    }
+                }
+            }
+        }
+    }
 }

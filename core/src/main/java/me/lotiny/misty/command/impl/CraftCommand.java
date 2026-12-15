@@ -10,11 +10,10 @@ import me.lotiny.misty.api.customitem.CustomItem;
 import me.lotiny.misty.api.customitem.CustomItemRegistry;
 import me.lotiny.misty.command.AbstractCommand;
 import me.lotiny.misty.utils.ItemStackUtils;
-import net.kyori.adventure.text.Component;
+import me.lotiny.misty.utils.PaperAdventure;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.MenuType;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
@@ -30,7 +29,6 @@ public class CraftCommand extends AbstractCommand {
 
     private final CustomItemRegistry customItemRegistry;
 
-    @SuppressWarnings("UnstableApiUsage")
     @Command("#")
     public void onCommand(BukkitCommandContext context, @Arg("item") CustomItem craft) {
         mustBePlayer(context, player -> {
@@ -47,8 +45,7 @@ public class CraftCommand extends AbstractCommand {
                 return;
             }
 
-            InventoryView view = MenuType.CRAFTING.create(player, Component.text("Crafting"));
-            player.openInventory(view);
+            InventoryView view = PaperAdventure.openCraftingTable(player, "Crafting");
 
             Inventory inventory = view.getTopInventory();
             ItemStack[] contents = player.getInventory().getContents();

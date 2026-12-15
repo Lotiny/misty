@@ -30,9 +30,9 @@ import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.task.StartTask;
 import me.lotiny.misty.utils.GoldenHead;
 import me.lotiny.misty.utils.LocationEx;
+import me.lotiny.misty.utils.PaperAdventure;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.UHCUtils;
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
@@ -95,7 +95,7 @@ public class PlayerListener {
                             .getAsync(uuid.toString())
                             .thenAccept(profile -> profile.setName(player.getName()));
 
-                    event.joinMessage(null);
+                    PaperAdventure.setJoinMessage(event, null);
 
                     Players.clear(player);
                     LocationEx.LOBBY.teleport(player);
@@ -130,7 +130,7 @@ public class PlayerListener {
                     UUID uuid = player.getUniqueId();
                     Profile profile = storageRegistry.getProfile(uuid);
 
-                    event.quitMessage(null);
+                    PaperAdventure.setQuitMessage(event, null);
 
                     GameRegistry registry = gameManager.getRegistry();
                     practiceManager.getPlayers().remove(uuid);
@@ -246,15 +246,12 @@ public class PlayerListener {
                     event.setDroppedExp(0);
                     event.getDrops().clear();
 
-                    Component deathMessage = event.deathMessage();
-                    if (deathMessage != null) {
-                        practiceManager.broadcast(deathMessage);
-                    }
+                    practiceManager.broadcastDeathMessage(event);
                     if (killer != null) {
                         killer.getInventory().addItem(GoldenHead.getItem());
                     }
 
-                    event.deathMessage(null);
+                    PaperAdventure.setDeathMessage(event, null);
 
                     MCSchedulers.getGlobalScheduler()
                             .schedule(() -> player.spigot().respawn(), 5L);

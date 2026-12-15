@@ -4,7 +4,6 @@ import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;
 import io.fairyproject.Fairy;
 import io.fairyproject.bukkit.metadata.Metadata;
-import io.fairyproject.bukkit.util.LegacyAdventureUtil;
 import io.fairyproject.bukkit.visibility.VisibilityService;
 import io.fairyproject.container.Autowired;
 import io.fairyproject.container.DependsOn;
@@ -41,21 +40,17 @@ import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.task.AnnounceTask;
 import me.lotiny.misty.utils.GoldenHead;
 import me.lotiny.misty.utils.KeyEx;
+import me.lotiny.misty.utils.PaperAdventure;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.Snapshot;
 import me.lotiny.misty.utils.TeamEx;
 import me.lotiny.misty.utils.UHCUtils;
 import me.lotiny.misty.utils.Utilities;
 import me.lotiny.misty.utils.cooldown.CombatLoggerCooldown;
-import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-import org.bukkit.scoreboard.Criteria;
-import org.bukkit.scoreboard.DisplaySlot;
-import org.bukkit.scoreboard.Objective;
-import org.bukkit.scoreboard.RenderType;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
 
@@ -98,8 +93,6 @@ public class GameManagerImpl implements GameManager {
     private Game game;
 
     private UUID settingToLoad;
-
-    private static final Component HEALTH_DISPLAY_NAME = LegacyAdventureUtil.decode("<red>❤");
 
     @Getter
     private CombatLoggerCooldown combatLoggerCooldown;
@@ -162,14 +155,7 @@ public class GameManagerImpl implements GameManager {
 
     private void handlePlayerScoreboard(Player player, ScoreboardManager scoreboardManager) {
         Scoreboard board = getOrCreateScoreboard(player, scoreboardManager);
-        Objective objective = board.getObjective(DisplaySlot.BELOW_NAME);
-        if (objective == null) {
-            objective =
-                    board.registerNewObjective("showHealth", Criteria.HEALTH, HEALTH_DISPLAY_NAME, RenderType.HEARTS);
-            objective.setDisplaySlot(DisplaySlot.BELOW_NAME);
-        } else if (!HEALTH_DISPLAY_NAME.equals(objective.displayName())) {
-            objective.displayName(HEALTH_DISPLAY_NAME);
-        }
+        PaperAdventure.ensureHealthBelowName(board);
     }
 
     private Scoreboard getOrCreateScoreboard(Player player, ScoreboardManager scoreboardManager) {

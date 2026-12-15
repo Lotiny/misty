@@ -21,10 +21,10 @@ import me.lotiny.misty.hook.PluginHookManager;
 import me.lotiny.misty.hook.impl.rank.RankHook;
 import me.lotiny.misty.utils.KeyEx;
 import me.lotiny.misty.utils.Message;
+import me.lotiny.misty.utils.PaperAdventure;
 import me.lotiny.misty.utils.Permission;
 import me.lotiny.misty.utils.TeamEx;
 import me.lotiny.misty.utils.UHCUtils;
-import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerEvent;
@@ -173,7 +173,6 @@ public class ChatListener {
                         .replace("<player>", rankColor + player.getName())
                         .replace("<suffix>", rankSuffix));
 
-        event.renderer((source, sourceDisplayName, message, viewer) ->
-                LegacyAdventureUtil.decode(formatted, Placeholder.component("message", message)));
+        PaperAdventure.setChatRenderer(event, LegacyAdventureUtil.fromLegacy(formatted, '&'));
     }
 }

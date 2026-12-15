@@ -14,6 +14,7 @@ import me.lotiny.misty.game.registry.CombatLoggerImpl;
 import me.lotiny.misty.provider.hotbar.HotBar;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.utils.KeyEx;
+import me.lotiny.misty.utils.PaperAdventure;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.Snapshot;
 import me.lotiny.misty.utils.UHCUtils;
@@ -49,7 +50,7 @@ public class ConnectListener implements Listener {
                 .getAsync(uuid.toString())
                 .thenAccept(profile -> profile.setName(player.getName()));
 
-        event.joinMessage(null);
+        PaperAdventure.setJoinMessage(event, null);
 
         if (UHCUtils.getTeam(player) == null) {
             Team team = teamManager.createTeam(player);
@@ -110,7 +111,7 @@ public class ConnectListener implements Listener {
         UUID uuid = player.getUniqueId();
         Profile profile = storageRegistry.getProfile(uuid);
 
-        event.quitMessage(null);
+        PaperAdventure.setQuitMessage(event, null);
 
         boolean alive = UHCUtils.isAlive(uuid);
         if (alive) {

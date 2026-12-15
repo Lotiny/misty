@@ -11,6 +11,7 @@ import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.scenario.Scenario;
 import me.lotiny.misty.api.team.Team;
 import me.lotiny.misty.utils.ItemStackUtils;
+import me.lotiny.misty.utils.PaperAdventure;
 import me.lotiny.misty.utils.PlayerUtils;
 import me.lotiny.misty.utils.UHCUtils;
 import org.bukkit.Bukkit;
@@ -135,7 +136,7 @@ public class TrackerScenario extends Scenario {
     private void changeItemName(ItemStack stack, String name) {
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
-            meta.displayName(LegacyAdventureUtil.decode(name));
+            PaperAdventure.setDisplayName(meta, LegacyAdventureUtil.fromLegacy(name, '&'));
             stack.setItemMeta(meta);
         }
     }

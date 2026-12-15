@@ -15,6 +15,7 @@ import me.lotiny.misty.api.scenario.ScenarioManager;
 import me.lotiny.misty.utils.GoldenHead;
 import me.lotiny.misty.utils.ItemStackUtils;
 import me.lotiny.misty.utils.KeyEx;
+import me.lotiny.misty.utils.PaperAdventure;
 import me.lotiny.misty.utils.Snapshot;
 import me.lotiny.misty.utils.UHCUtils;
 import org.bukkit.Location;
@@ -66,7 +67,7 @@ public class CombatLoggerImpl implements CombatLogger {
         Metadata.provideForEntity(entity).put(COMBAT_LOGGER_KEY, this.playerUniqueId);
         gameManager.getRegistry().getCombatLoggers().put(entity.getUniqueId(), this);
 
-        entity.customName(LegacyAdventureUtil.decode(this.nameFormat));
+        PaperAdventure.setCustomName(entity, LegacyAdventureUtil.fromLegacy(this.nameFormat, '&'));
         entity.setCustomNameVisible(true);
         entity.setPersistent(true);
         entity.setCanPickupItems(false);

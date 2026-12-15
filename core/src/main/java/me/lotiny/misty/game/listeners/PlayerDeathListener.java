@@ -21,12 +21,11 @@ import me.lotiny.misty.provider.hotbar.HotBar;
 import me.lotiny.misty.storage.StorageRegistry;
 import me.lotiny.misty.utils.GoldenHead;
 import me.lotiny.misty.utils.KeyEx;
+import me.lotiny.misty.utils.PaperAdventure;
 import me.lotiny.misty.utils.Snapshot;
 import me.lotiny.misty.utils.TeamEx;
 import me.lotiny.misty.utils.UHCUtils;
 import me.lotiny.misty.utils.elo.EloUtils;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -126,10 +125,8 @@ public class PlayerDeathListener implements Listener {
 
     private void handleDeathMessageAndElo(
             PlayerDeathEvent event, Player player, Profile profile, Player killer, Profile killerProfile) {
-        Component originalMessage = event.deathMessage();
-        String deathMessage = originalMessage != null
-                ? PlainTextComponentSerializer.plainText().serialize(originalMessage)
-                : player.getName() + " died";
+        String originalMessage = PaperAdventure.getDeathMessagePlain(event);
+        String deathMessage = originalMessage != null ? originalMessage : player.getName() + " died";
 
         MetadataMap metadata = Metadata.provideForPlayer(player);
 
@@ -137,16 +134,20 @@ public class PlayerDeathListener implements Listener {
             UHCUtils.increaseGameKills(killer);
             killerProfile.getStats(StatType.KILLS).increase();
 
-            event.deathMessage(LegacyAdventureUtil.decode(deathMessage
-                            .replace(
-                                    player.getName(),
-                                    "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player)
-                                            + "<gray>]<#607B89>")
-                            .replace(
-                                    killer.getName(),
-                                    "<green>" + killer.getName() + "<gray>[<green>" + UHCUtils.getGameKills(killer)
-                                            + "<gray>]<#607B89>")
-                    + "<reset>"));
+            PaperAdventure.setDeathMessage(
+                    event,
+                    LegacyAdventureUtil.fromLegacy(
+                            deathMessage
+                                            .replace(
+                                                    player.getName(),
+                                                    "<red>" + player.getName() + "<gray>[<red>"
+                                                            + UHCUtils.getGameKills(player) + "<gray>]<#607B89>")
+                                            .replace(
+                                                    killer.getName(),
+                                                    "<green>" + killer.getName() + "<gray>[<green>"
+                                                            + UHCUtils.getGameKills(killer) + "<gray>]<#607B89>")
+                                    + "<reset>",
+                            '&'));
 
             if (gameManager.getGame().getSetting().getTeamSize() > 1) {
                 Team killerTeam = UHCUtils.getTeam(killer);
@@ -157,9 +158,14 @@ public class PlayerDeathListener implements Listener {
 
             updateElo(profile, killerProfile, metadata);
         } else {
-            event.deathMessage(LegacyAdventureUtil.decode(deathMessage.replace(
-                    player.getName(),
-                    "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player) + "<gray>]<#607B89>")));
+            PaperAdventure.setDeathMessage(
+                    event,
+                    LegacyAdventureUtil.fromLegacy(
+                            deathMessage.replace(
+                                    player.getName(),
+                                    "<red>" + player.getName() + "<gray>[<red>" + UHCUtils.getGameKills(player)
+                                            + "<gray>]<#607B89>"),
+                            '&'));
 
             updateEloNoKiller(profile, metadata);
         }

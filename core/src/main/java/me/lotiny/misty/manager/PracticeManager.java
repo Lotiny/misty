@@ -18,15 +18,18 @@ import me.lotiny.misty.kit.Kit;
 import me.lotiny.misty.provider.hotbar.HotBar;
 import me.lotiny.misty.utils.LocationEx;
 import me.lotiny.misty.utils.Message;
+import me.lotiny.misty.utils.PaperAdventure;
 import me.lotiny.misty.utils.Utilities;
-import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.PlayerDeathEvent;
 
 import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -106,13 +109,12 @@ public class PracticeManager {
         });
     }
 
-    public void broadcast(Component message) {
-        this.players.forEach(uuid -> {
-            Player player = Bukkit.getPlayer(uuid);
-            if (player != null) {
-                player.sendMessage(message);
-            }
-        });
+    public void broadcastDeathMessage(PlayerDeathEvent event) {
+        List<Player> recipients = this.players.stream()
+                .map(Bukkit::getPlayer)
+                .filter(Objects::nonNull)
+                .toList();
+        PaperAdventure.forwardDeathMessage(event, recipients);
     }
 
     public void setOpened(boolean opened, CommandSender sender) {

@@ -12,6 +12,7 @@ import me.lotiny.misty.api.game.GameManager;
 import me.lotiny.misty.api.game.GameState;
 import me.lotiny.misty.api.game.registry.GameRegistry;
 import me.lotiny.misty.utils.Message;
+import me.lotiny.misty.utils.PaperAdventure;
 import org.bukkit.event.Event;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 
@@ -42,7 +43,10 @@ public class WhitelistListener {
             }
 
             if (message != null) {
-                event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, LegacyAdventureUtil.decode(message));
+                PaperAdventure.disallow(
+                        event,
+                        AsyncPlayerPreLoginEvent.Result.KICK_OTHER,
+                        LegacyAdventureUtil.fromLegacy(message, '&'));
                 return;
             }
 
