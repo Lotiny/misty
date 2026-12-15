@@ -41,7 +41,7 @@ public class MistyCommand extends AbstractCommand {
         context.sendMessage(
                 MessageType.INFO,
                 " ",
-                "&aMisty &fversion &a" + BukkitPlugin.INSTANCE.getDescription().getVersion(),
+                "&aMisty &fversion &a" + BukkitPlugin.INSTANCE.getPluginMeta().getVersion(),
                 "&fAuthor: &aLotiny",
                 "&fWebsite: &ahttps://github.com/Lotiny",
                 " ");

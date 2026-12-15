@@ -52,7 +52,7 @@ public class MistyPlaceholderAPIExpansion extends PlaceholderExpansion {
 
     @Override
     public @NotNull String getVersion() {
-        return BukkitPlugin.INSTANCE.getDescription().getVersion();
+        return BukkitPlugin.INSTANCE.getPluginMeta().getVersion();
     }
 
     @Override

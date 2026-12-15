@@ -7,7 +7,6 @@ import io.fairyproject.bukkit.util.items.ItemBuilder;
 import io.fairyproject.mc.scheduler.MCSchedulers;
 import io.fairyproject.scheduler.ScheduledTask;
 import me.lotiny.misty.api.scenario.Scenario;
-import org.bukkit.Effect;
 import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -70,8 +69,7 @@ public class TimberScenario extends Scenario {
                                 Block wood = world.getBlockAt(v.getBlockX(), v.getBlockY(), v.getBlockZ());
 
                                 if (XTag.LOGS.isTagged(XMaterial.matchXMaterial(wood.getType()))) {
-                                    wood.breakNaturally();
-                                    wood.getWorld().playEffect(wood.getLocation(), Effect.STEP_SOUND, wood.getType());
+                                    wood.breakNaturally(true);
                                 }
 
                                 index[0]++;

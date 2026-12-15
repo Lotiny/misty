@@ -40,13 +40,8 @@ public class SoupScenario extends Scenario {
             Material bowl = XMaterial.BOWL.get();
             if (bowl == null) return;
 
-            if (health >= maxHealth - 7) {
-                player.setHealth(maxHealth);
-                PlayerUtils.getItemInHand(player).setType(bowl);
-            } else {
-                player.setHealth(health + 7);
-                PlayerUtils.getItemInHand(player).setType(bowl);
-            }
+            player.setHealth(Math.min(maxHealth, health + 7));
+            PlayerUtils.setItemInHand(player, PlayerUtils.getItemInHand(player).withType(bowl));
         }
     }
 }
